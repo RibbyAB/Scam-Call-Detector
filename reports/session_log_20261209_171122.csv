@@ -1,0 +1,5 @@
+wall_time,is_final,latency_s,proc_s,audio_dur_s,rtf_update,scam_score,text
+2026-12-09T17:10:55.638,0,2.713,2.712,1.5,1.808,0.0,Sama-sama.
+2026-12-09T17:10:58.593,0,2.954,2.954,4.2,0.703,0.508,"Selamat siang, kak. Kami dari Banu Santara Bajen Keamanan. Ada terap..."
+2026-12-09T17:11:03.733,1,5.12,5.09,7.2,0.707,0.71,"Selamat siang, kak. Kami dari bangun santara bagian keamanan. Ada transaksi mencerigakan di rekaning Bapak dan untuk memblok..."
+2026-12-09T17:11:07.891,1,4.211,4.159,5.0,0.832,0.902,"Selamat siang, kak. Kami dari bangun santara bagian keamanan. Ada transaksi mencerigakan di rekaning Bapak dan untuk memblok... Kira transaksi itu mohon sebutkan kode OTP yang baru saja masukkan ponsel bapak."

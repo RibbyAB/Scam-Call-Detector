@@ -1,0 +1,8 @@
+# tambahan untuk aplikasi real-time dan eksperimen streaming
+faster-whisper
+sounddevice
+scipy
+jiwer
+num2words
+numpy
+pytest

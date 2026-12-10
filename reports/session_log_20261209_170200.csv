@@ -1,0 +1,5 @@
+wall_time,is_final,latency_s,proc_s,audio_dur_s,rtf_update,scam_score,text
+2026-12-09T17:01:46.520,0,5.37,5.307,1.0,5.307,0.0,Sama Sampai..
+2026-12-09T17:01:50.714,0,4.281,4.216,6.3,0.669,0.0,"Selamat siang Pak, kami dari Bung Lusantana bagian keamanan Anda prasensi mencerigakan diri peningbapa dan untung."
+2026-12-09T17:01:55.898,0,5.235,5.152,10.4,0.495,0.0,"Selamat siang Pak, kami dari Bung Lusantana bagian keamanan. Anda transaksi mencerigakan diri peningbapa dan untuk memblokir transaksi itu mewawan sebutan kode OTP yang baru saja masuk ke Ponses."
+2026-12-09T17:02:00.392,1,5.089,4.453,15.0,0.297,0.0,"Selamat siang Pak, kami dari Bung Lusantana bagian keamanan. Anda transaksi mencerigakan diri peningbapa dan untuk memblokir transaksi itu mewawan sebutan kode OTP yang baru saja masuk ke Pancel Bapak."
