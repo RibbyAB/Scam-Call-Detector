@@ -24,6 +24,23 @@ def speech(sec, amp=0.1):
     return (RNG.standard_normal(int(sec * SR)) * amp).astype(np.float32)
 
 
+def talk(sec, peak=0.3, f0=120):
+    """Sinyal mirip ucapan: harmonik dengan modulasi suku kata (ada lembah energi, tidak datar)."""
+    t = np.arange(int(sec * SR)) / SR
+    x = sum(np.sin(2 * np.pi * f0 * k * t) / k for k in range(1, 12))
+    env = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 3.5 * t))
+    return (peak * x * env / np.max(np.abs(x))).astype(np.float32)
+
+
+def phrases(total_sec, phrase=2.3, dip=0.25, peak=0.3):
+    """Ucapan panjang tanpa henti, tapi dengan jeda napas pendek antar frasa (< endpoint 0,8 dtk), seperti orang bicara."""
+    parts, t = [], 0.0
+    while t < total_sec:
+        parts += [talk(phrase, peak), (RNG.standard_normal(int(dip * SR)) * 0.0003).astype(np.float32)]
+        t += phrase + dip
+    return np.concatenate(parts)
+
+
 def silence(sec):
     return (RNG.standard_normal(int(sec * SR)) * 0.0005).astype(np.float32)
 
@@ -62,9 +79,47 @@ def test_slow_backend_causes_backlog_and_higher_latency():
 
 
 def test_max_utterance_forces_finalization():
-    audio = pad_tail(speech(12.0), 1.2)
+    audio = pad_tail(phrases(12.0), 1.2)
     res = simulate_stream(audio, DummyBackend(delay=0.01), {"max_utt": 4.0})
     assert sum(u["is_final"] for u in res["updates"]) >= 3
+
+
+def _four_utterances(peak):
+    sil = lambda sec: (RNG.standard_normal(int(sec * SR)) * 0.0003).astype(np.float32)  # noqa: E731
+    return pad_tail(np.concatenate([sil(1.0), talk(4, peak), sil(1.3), talk(3, peak), sil(1.3),
+                                    talk(5, peak), sil(1.3), talk(3.5, peak), sil(1.5)]))
+
+
+def test_segmentation_robust_to_mic_gain_and_noise():
+    """Regresi: noise latar yang lebih keras dari asumsi awal pernah dianggap 'ucapan terus-menerus'
+    (ucapan baru ditutup paksa di max_utt = 15 dtk). Kini keempat ucapan harus terpisah."""
+    from src.eval.audio_conditions import CONDITIONS
+
+    for peak in (0.05, 0.2, 0.8):
+        for cond in ("clean", "phone", "noise20", "noise10", "phone_noise10"):
+            x = CONDITIONS[cond](_four_utterances(peak), np.random.default_rng(3)).astype(np.float32)
+            res = simulate_stream(x, DummyBackend(delay=0.02))
+            finals = [u for u in res["updates"] if u["is_final"]]
+            assert len(finals) == 4, (peak, cond, len(finals))
+            assert max(u["audio_dur"] for u in finals) < 8.0, (peak, cond)
+
+
+def test_speech_is_not_lost_at_5db_snr():
+    from src.eval.audio_conditions import CONDITIONS
+
+    x = CONDITIONS["noise5"](_four_utterances(0.2), np.random.default_rng(3)).astype(np.float32)
+    res = simulate_stream(x, DummyBackend(delay=0.02))
+    processed = sum(u["audio_dur"] for u in res["updates"] if u["is_final"])
+    assert processed > 0.9 * 15.5  # 15,5 dtk ucapan sungguhan; tidak boleh terbuang sebagai "diam"
+
+
+def test_backlog_grows_with_audio_length_when_model_is_slow():
+    """DummyBackend(rtf=...) meniru model yang makin lambat untuk buffer panjang."""
+    audio = pad_tail(phrases(8.0), 1.2)
+    fast = simulate_stream(audio, DummyBackend(delay=0.0, rtf=0.1), {"update_interval": 1.0})
+    slow = simulate_stream(audio, DummyBackend(delay=0.0, rtf=0.8), {"update_interval": 1.0})
+    assert slow["proc_total"] / slow["stream_sec"] > fast["proc_total"] / fast["stream_sec"]
+    assert max(u["latency"] for u in slow["updates"]) > 3 * max(u["latency"] for u in fast["updates"])
 
 
 def test_short_click_is_ignored():

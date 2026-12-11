@@ -1,0 +1,19 @@
+wall_time,is_final,latency_s,proc_s,audio_dur_s,rtf_update,scam_score,text,user,model,beam_size,interval,max_utt
+2026-12-11T15:23:47.069,0,0.824,0.824,1.0,0.824,0.0,Sama sorry,TEST,small,1,1.0,15.0
+2026-12-11T15:23:48.036,1,0.768,0.767,2.0,0.384,0.0,Selamat sore,TEST,small,1,1.0,15.0
+2026-12-11T15:23:54.670,0,0.725,0.725,1.0,0.725,0.0,Selamat sore saya putug,TEST,small,1,1.0,15.0
+2026-12-11T15:23:55.768,0,0.745,0.745,2.0,0.373,0.397,Selamat sore Saya petugas si bareng,TEST,small,1,1.0,15.0
+2026-12-11T15:23:56.857,0,0.846,0.846,3.0,0.282,0.551,Selamat sore saya petugas si bar yang bergajah sama dengan,TEST,small,1,1.0,15.0
+2026-12-11T15:23:57.729,0,0.782,0.782,4.0,0.196,0.636,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang,TEST,small,1,1.0,15.0
+2026-12-11T15:23:58.602,1,0.9,0.816,4.7,0.174,0.636,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang,TEST,small,1,1.0,15.0
+2026-12-11T15:24:02.861,0,0.728,0.728,1.0,0.728,0.595,"Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang aaah, nabok kok",TEST,small,1,1.0,15.0
+2026-12-11T15:24:03.831,0,0.752,0.752,2.0,0.376,0.705,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang Nama rakan yang ibu,TEST,small,1,1.0,15.0
+2026-12-11T15:24:04.925,0,0.813,0.812,3.0,0.271,0.734,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomoran ketinggibu dipakai untuk penipuan,TEST,small,1,1.0,15.0
+2026-12-11T15:24:05.908,0,0.806,0.806,4.0,0.201,0.776,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomoran ketinggibu dipakai untuk penipuan dan untuk memberi,TEST,small,1,1.0,15.0
+2026-12-11T15:24:06.891,0,0.808,0.808,5.0,0.162,0.856,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakening ibu dipakai untuk penipuan dan untuk memberikan nama ibu,TEST,small,1,1.0,15.0
+2026-12-11T15:24:07.750,1,0.883,0.872,5.8,0.15,0.838,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu,TEST,small,1,1.0,15.0
+2026-12-11T15:24:10.260,0,0.747,0.747,1.0,0.747,0.889,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu sebutkan p,TEST,small,1,1.0,15.0
+2026-12-11T15:24:11.242,0,0.726,0.726,2.0,0.363,0.893,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu sebutkan pin,TEST,small,1,1.0,15.0
+2026-12-11T15:24:12.227,0,0.714,0.713,3.0,0.238,0.924,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu Sebutkan pin kode OTP,TEST,small,1,1.0,15.0
+2026-12-11T15:24:13.201,0,0.759,0.759,4.0,0.19,0.928,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu Sebutkan pin kodol TP-Bus sekarang juga,TEST,small,1,1.0,15.0
+2026-12-11T15:24:14.036,1,0.831,0.769,4.7,0.164,0.926,Selamat sore Saya petugas si Bar yang bekerja sama dengan Bang nomor rakenya ibu dipakai untuk penipuan dan untuk memberikan nama ibu Sebutkan pin kodol tpib sekarang juga,TEST,small,1,1.0,15.0

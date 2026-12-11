@@ -9,6 +9,7 @@ Jalankan dari folder root project:
 Cara pakai: tunggu status "Siap", klik Mulai, lalu bicara (atau putar telepon lewat speaker).
 Teks abu-abu = sementara (partial), teks hitam = tetap. Saat Berhenti, log latency disimpan
 ke reports/session_log_*.csv (dipakai sebagai bukti pengukuran latency di laporan).
+Saat user testing, beri kode responden: python app/realtime_app.py --user U1  -> reports/session_log_U1_*.csv
 """
 import argparse
 import csv
@@ -21,19 +22,42 @@ from datetime import datetime
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.realtime.scam_scorer import ScamScorer  # noqa: E402
 from src.realtime.streaming_asr import SR, StreamingASR, load_backend  # noqa: E402
 
-LEVEL_COLOR = {"AMAN": "#1a7f37", "WASPADA": "#b7791f", "BAHAYA": "#c62828", "-": "#666666"}
+LEVEL_COLOR = {"AMAN": "#1a7f37", "WASPADA": "#b7791f", "BAHAYA": "#c62828", "-": "#666666", "OFF": "#b7791f"}
 LEVEL_TEXT = {
     "AMAN": "AMAN - belum ada tanda penipuan",
     "WASPADA": "WASPADA - ada tanda mencurigakan",
     "BAHAYA": "BAHAYA - kemungkinan besar penipuan",
     "-": "Menunggu cukup ucapan...",
+    "OFF": "Deteksi penipuan NONAKTIF - model teks belum ada (jalankan: python src/models/improved_baseline.py)",
 }
+SCAM_OFF = {"score": 0.0, "level": "OFF", "flags": [], "type": None}
+LOW_LEVEL = 0.008      # sama dengan abs_threshold mesin: di bawah ini suara tidak dianggap ucapan
+LATENCY_WARN_S = 3.0  # di atas ini label latency jadi oranye + peringatan model tertinggal
+
+
+def list_input_devices():
+    """Daftar mikrofon: ([(indeks, label)], indeks_default atau None)."""
+    import sounddevice as sd
+
+    apis = sd.query_hostapis()
+    out = []
+    for i, d in enumerate(sd.query_devices()):
+        if d["max_input_channels"] > 0:
+            out.append((i, f"{i}: {d['name']} [{apis[d['hostapi']]['name']}]"))
+    try:
+        default = int(sd.default.device[0])
+        default = default if default >= 0 else None
+    except Exception:  # noqa: BLE001
+        default = None
+    return out, default
 
 
 class App:
@@ -44,7 +68,9 @@ class App:
         self.stop_evt = threading.Event()
         self.backend = self.scorer = self.engine = self.stream = self.worker = None
         self.log_rows, self.recent_lat = [], []
+        self.devices, self.recent_level, self.test_stream = [], [], None
         self._build_ui()
+        self._refresh_devices()
         threading.Thread(target=self._load_models, daemon=True).start()
         self.root.after(100, self._poll)
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -53,7 +79,7 @@ class App:
     def _build_ui(self):
         r = self.root
         r.title("Scam Call Detector - Real-Time Speech Recognition")
-        r.geometry("820x640")
+        r.geometry("820x720")
         pad = {"padx": 12, "pady": 6}
 
         top = ttk.Frame(r)
@@ -62,6 +88,25 @@ class App:
         self.status.pack(side="left")
         self.model_lbl = ttk.Label(top, text="")
         self.model_lbl.pack(side="right")
+
+        dev = ttk.Frame(r)
+        dev.pack(fill="x", **pad)
+        ttk.Label(dev, text="Mikrofon:").pack(side="left")
+        self.dev_var = tk.StringVar()
+        self.dev_box = ttk.Combobox(dev, textvariable=self.dev_var, state="readonly", width=58)
+        self.dev_box.pack(side="left", padx=8)
+        self.btn_refresh = ttk.Button(dev, text="Segarkan", command=self._refresh_devices)
+        self.btn_refresh.pack(side="left")
+        self.btn_test = ttk.Button(dev, text="Tes mikrofon (3 dtk)", command=self.test_mic)
+        self.btn_test.pack(side="left", padx=8)
+
+        lv = ttk.Frame(r)
+        lv.pack(fill="x", padx=12, pady=(0, 4))
+        ttk.Label(lv, text="Level suara:").pack(side="left")
+        self.level_bar = ttk.Progressbar(lv, maximum=100, length=220)
+        self.level_bar.pack(side="left", padx=8)
+        self.level_lbl = ttk.Label(lv, text="-")
+        self.level_lbl.pack(side="left")
 
         self.text = tk.Text(r, height=12, wrap="word", font=("Segoe UI", 13), padx=8, pady=8)
         self.text.tag_configure("partial", foreground="#8a8a8a")
@@ -94,6 +139,70 @@ class App:
         ttk.Label(r, text="Latency = jeda dari ucapan terakhir yang diproses sampai teks tampil.",
                   foreground="#777").pack(anchor="w", padx=12, pady=(0, 8))
 
+    # ------------------------------------------------------------------ mikrofon
+    def _refresh_devices(self):
+        try:
+            self.devices, default = list_input_devices()
+        except Exception as e:  # noqa: BLE001
+            self.devices = []
+            self.dev_box.configure(values=[])
+            self.dev_var.set(f"(mikrofon tidak terbaca: {e})")
+            return
+        labels = [lbl for _, lbl in self.devices]
+        self.dev_box.configure(values=labels)
+        want = self.args.device if self.args.device is not None else default
+        pick = None
+        for i, lbl in self.devices:
+            if (isinstance(want, int) and i == want) or (isinstance(want, str) and want.lower() in lbl.lower()):
+                pick = lbl
+                break
+        self.dev_var.set(pick or (labels[0] if labels else "(tidak ada mikrofon)"))
+
+    def selected_device(self):
+        head = self.dev_var.get().split(":", 1)[0].strip()
+        return int(head) if head.isdigit() else self.args.device
+
+    def _level_callback(self, indata, frames, t, status):  # thread audio
+        self.ui_q.put(("level", float(np.sqrt(np.mean(indata ** 2)))))
+
+    def _set_level(self, rms):
+        self.recent_level = (self.recent_level + [rms])[-20:]  # ~2 dtk terakhir
+        self.level_bar["value"] = min(100.0, rms / 0.1 * 100)
+        hint = ""
+        if len(self.recent_level) >= 10 and max(self.recent_level) < LOW_LEVEL:
+            hint = "  <- belum ada suara terdengar (cek pilihan mikrofon / volume input Windows)"
+        self.level_lbl.config(text=f"{rms:.3f}{hint}")
+
+    def test_mic(self):
+        if self.stream is not None or self.test_stream is not None:
+            return
+        try:
+            import sounddevice as sd
+            self.recent_level.clear()
+            self.test_stream = sd.InputStream(samplerate=SR, channels=1, dtype="float32",
+                                              blocksize=int(SR * 0.1), device=self.selected_device(),
+                                              callback=self._level_callback)
+            self.test_stream.start()
+        except Exception as e:  # noqa: BLE001
+            self.test_stream = None
+            messagebox.showerror("Mikrofon gagal dibuka", f"{e}\n\nCoba pilih mikrofon lain (biasanya yang berlabel MME).")
+            return
+        self.btn_test.config(state="disabled")
+        self.status.config(text="Tes mikrofon: bicara sekarang...", fg="#666")
+        self.root.after(3000, self._stop_test)
+
+    def _stop_test(self):
+        if self.test_stream is not None:
+            try:
+                self.test_stream.stop()
+                self.test_stream.close()
+            except Exception:  # noqa: BLE001
+                pass
+            self.test_stream = None
+        self.btn_test.config(state="normal")
+        if self.stream is None and self.backend is not None:
+            self.status.config(text="Siap - klik Mulai", fg="#1a7f37")
+
     def _set_text(self, committed, partial):
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
@@ -108,7 +217,7 @@ class App:
         self.recent_lat.clear()
         self.lat_lbl.config(text="Latency: -")
         self.rtf_lbl.config(text="RTF update: -")
-        self._set_scam({"score": 0.0, "level": "-", "flags": [], "type": None})
+        self._set_scam(dict(SCAM_OFF) if self.scorer is None else {"score": 0.0, "level": "-", "flags": [], "type": None})
 
     def _set_scam(self, s):
         self.bar["value"] = s["score"] * 100
@@ -132,9 +241,14 @@ class App:
             self.scorer = None
             note = f" (deteksi penipuan nonaktif: {e})"
         self.ui_q.put(("ready", f"{self.backend.name} / {self.args.model}{note}"))
+        if self.scorer is None:
+            self.ui_q.put(("scam_off", None))
 
     # ------------------------------------------------------------------ record
     def start(self):
+        if self.test_stream is not None:
+            self._stop_test()
+        self.recent_level.clear()
         try:
             import sounddevice as sd
         except ImportError:
@@ -152,10 +266,11 @@ class App:
 
         def callback(indata, frames, t, status):  # thread audio: hanya taruh ke antrean
             self.audio_q.put((indata[:, 0].copy(), time.perf_counter()))
+            self._level_callback(indata, frames, t, status)
 
         try:
             self.stream = sd.InputStream(samplerate=SR, channels=1, dtype="float32",
-                                         blocksize=int(SR * 0.1), device=self.args.device, callback=callback)
+                                         blocksize=int(SR * 0.1), device=self.selected_device(), callback=callback)
             self.stream.start()
         except Exception as e:  # noqa: BLE001
             messagebox.showerror("Mikrofon gagal dibuka", f"{e}\n\nCoba: python app/realtime_app.py --list-devices")
@@ -164,6 +279,9 @@ class App:
         self.worker.start()
         self.btn_start.config(state="disabled")
         self.btn_stop.config(state="normal")
+        self.dev_box.config(state="disabled")
+        self.btn_test.config(state="disabled")
+        self.btn_refresh.config(state="disabled")
         self.status.config(text="● Recording - mendengarkan", fg="#c62828")
 
     def stop(self):
@@ -210,7 +328,7 @@ class App:
     def _emit(self, upd):
         latency = time.perf_counter() - upd.audio_end
         full = (upd.committed + " " + upd.partial).strip()
-        scam = self.scorer.score(full) if self.scorer else {"score": 0.0, "level": "-", "flags": [], "type": None}
+        scam = self.scorer.score(full) if self.scorer else dict(SCAM_OFF)
         self.ui_q.put(("update", {"upd": upd, "latency": latency, "scam": scam, "full": full}))
 
     # ------------------------------------------------------------------ UI polling
@@ -225,11 +343,18 @@ class App:
                 elif kind == "error":
                     self.status.config(text="Error", fg="#c62828")
                     messagebox.showerror("Error", data)
+                elif kind == "scam_off":
+                    self._set_scam(dict(SCAM_OFF))
+                elif kind == "level":
+                    self._set_level(data)
                 elif kind == "update":
                     self._on_update(data)
                 elif kind == "stopped":
                     self._save_log()
                     self.btn_start.config(state="normal")
+                    self.dev_box.config(state="readonly")
+                    self.btn_test.config(state="normal")
+                    self.btn_refresh.config(state="normal")
                     self.status.config(text="Siap - klik Mulai", fg="#1a7f37")
         except queue.Empty:
             pass
@@ -240,21 +365,27 @@ class App:
         self._set_text(upd.committed, upd.partial)
         self.recent_lat = (self.recent_lat + [lat])[-10:]
         self.lat_lbl.config(text=f"Latency: {lat:.2f} s (rata-rata 10 terakhir: {sum(self.recent_lat)/len(self.recent_lat):.2f} s)")
-        self.rtf_lbl.config(text=f"RTF update: {upd.rtf:.2f}")
+        slow = lat > LATENCY_WARN_S or upd.rtf > 1.0
+        self.lat_lbl.config(foreground="#c0392b" if slow else "")
+        self.rtf_lbl.config(text=f"RTF update: {upd.rtf:.2f}" + ("   ! model tertinggal dari suara" if slow else ""),
+                            foreground="#c0392b" if slow else "")
         self._set_scam(d["scam"])
         self.log_rows.append([datetime.now().isoformat(timespec="milliseconds"), int(upd.is_final),
                               round(lat, 3), round(upd.proc_time, 3), round(upd.audio_dur, 3),
-                              round(upd.rtf, 3), d["scam"]["score"], d["full"]])
+                              round(upd.rtf, 3), "n/a" if d["scam"]["level"] == "OFF" else d["scam"]["score"], d["full"],
+                              self.args.user, self.args.model, self.args.beam_size, self.args.interval, self.args.max_utt])
 
     def _save_log(self):
         if not self.log_rows:
             return
         out = ROOT / "reports"
         out.mkdir(exist_ok=True)
-        path = out / f"session_log_{datetime.now():%Y%m%d_%H%M%S}.csv"
+        who = f"{self.args.user}_" if self.args.user else ""
+        path = out / f"session_log_{who}{datetime.now():%Y%m%d_%H%M%S}.csv"
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["wall_time", "is_final", "latency_s", "proc_s", "audio_dur_s", "rtf_update", "scam_score", "text"])
+            w.writerow(["wall_time", "is_final", "latency_s", "proc_s", "audio_dur_s", "rtf_update", "scam_score", "text",
+                        "user", "model", "beam_size", "interval", "max_utt"])
             w.writerows(self.log_rows)
         self.model_lbl.config(text=f"log: {path.name}")
 
@@ -280,6 +411,7 @@ def main():
     ap.add_argument("--endpoint", type=float, default=0.8, help="detik jeda untuk menutup satu ucapan")
     ap.add_argument("--max-utt", type=float, default=15.0, help="batas panjang satu ucapan (detik)")
     ap.add_argument("--device", type=lambda s: int(s) if s.isdigit() else s, default=None, help="nomor/nama mikrofon")
+    ap.add_argument("--user", default="", help="kode responden saat user testing (mis. U1); masuk ke nama & isi log sesi")
     ap.add_argument("--list-devices", action="store_true")
     args = ap.parse_args()
 

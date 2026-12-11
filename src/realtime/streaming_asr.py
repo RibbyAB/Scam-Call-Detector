@@ -79,11 +79,12 @@ class DummyBackend:
     name = "dummy"
     WORDS = "halo selamat siang bu kami dari bank mohon sebutkan kode otp sekarang".split()
 
-    def __init__(self, delay=0.02, words_per_sec=2.5, **_):
-        self.delay, self.wps = delay, words_per_sec
+    def __init__(self, delay=0.02, words_per_sec=2.5, rtf=0.0, **_):
+        # rtf > 0: waktu proses = delay + rtf * durasi audio (meniru model asli yang makin lambat untuk audio panjang)
+        self.delay, self.wps, self.rtf = delay, words_per_sec, rtf
 
     def transcribe(self, audio: np.ndarray) -> str:
-        time.sleep(self.delay)
+        time.sleep(self.delay + self.rtf * len(audio) / SR)
         n = int(len(audio) / SR * self.wps)
         return " ".join(self.WORDS[i % len(self.WORDS)] for i in range(n))
 
@@ -129,8 +130,9 @@ class StreamingASR:
         min_speech=0.3,
         preroll=0.3,
         abs_threshold=0.008,
-        rel_threshold=3.0,
+        rel_threshold=2.5,  # 3.0 membuang ucapan pada SNR ~5 dB; <2.0 membuat jeda tak terdeteksi (uji sintetis)
         noise_init_cap=0.01,
+        noise_win=5.0,
         timer=time.perf_counter,
     ):
         self.backend = backend
@@ -142,6 +144,13 @@ class StreamingASR:
         self.abs_threshold = abs_threshold
         self.rel_threshold = rel_threshold
         self.noise_init_cap = noise_init_cap  # batas awal estimasi noise (agar audio yang langsung diawali ucapan tetap terdeteksi)
+        # Lantai noise = energi terendah dalam `noise_win` dtk terakhir (minimum statistics). Ucapan selalu punya
+        # lembah (antar kata/kalimat), noise latar tidak. Versi lama hanya boleh naik 0,2% per potongan, sehingga
+        # ruangan/mikrofon yang lebih keras dari `noise_init_cap` dianggap "ucapan terus-menerus" selama ~1 menit
+        # dan ucapan baru ditutup paksa di `max_utt` (latency membengkak).
+        self.noise_win = noise_win
+        self._hist: deque = deque()  # (durasi, rms) beberapa detik terakhir
+        self._hist_len = 0.0
         self.timer = timer
 
         self.committed: list[str] = []
@@ -166,6 +175,17 @@ class StreamingASR:
     def transcript(self) -> str:
         return " ".join(self.committed + ([self.partial] if self.partial else [])).strip()
 
+    def _update_noise_floor(self, dur, rms):
+        self._hist.append((dur, rms))
+        self._hist_len += dur
+        while len(self._hist) > 1 and self._hist_len - self._hist[0][0] >= self.noise_win:
+            self._hist_len -= self._hist.popleft()[0]
+        floor = min(v for _, v in self._hist)
+        if self._hist_len < self.noise_win:
+            # jendela belum penuh: batasi agar audio yang langsung diawali ucapan tetap terdeteksi
+            floor = min(floor, self.noise_init_cap)
+        return floor
+
     # ---- input
     def accept(self, samples, audio_end: float):
         """Masukkan satu potongan audio (float32, mono, 16 kHz). `audio_end` = waktu potongan ini selesai direkam."""
@@ -174,11 +194,7 @@ class StreamingASR:
             return
         dur = len(x) / SR
         rms = float(np.sqrt(np.mean(x * x)))
-        # estimasi noise lantai: ikuti nilai minimum, naik sangat pelan
-        if self._noise is None:
-            self._noise = min(rms, self.noise_init_cap)
-        else:
-            self._noise = min(rms, self._noise * 1.002 + 1e-7)
+        self._noise = self._update_noise_floor(dur, rms)
         thr = max(self.abs_threshold, self.rel_threshold * self._noise)
         is_speech = rms > thr
         self._last_audio_end = audio_end

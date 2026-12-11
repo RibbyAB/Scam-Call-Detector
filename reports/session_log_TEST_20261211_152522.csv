@@ -1,0 +1,21 @@
+wall_time,is_final,latency_s,proc_s,audio_dur_s,rtf_update,scam_score,text,user,model,beam_size,interval,max_utt
+2026-12-11T15:24:55.689,0,0.713,0.713,1.0,0.713,0.0,halo pa sama,TEST,small,1,1.0,15.0
+2026-12-11T15:24:56.685,0,0.73,0.73,2.0,0.365,0.0,"Halo Pak, Selamat pagi",TEST,small,1,1.0,15.0
+2026-12-11T15:24:57.676,0,0.737,0.737,3.0,0.246,0.34,"Halo Pak, Selamat pagi, kami dari",TEST,small,1,1.0,15.0
+2026-12-11T15:24:58.785,0,0.771,0.771,4.0,0.193,0.5,"Halo Pak, Selamat pagi, kami dari Petugas Mereka",TEST,small,1,1.0,15.0
+2026-12-11T15:24:59.781,0,0.782,0.782,5.0,0.156,0.566,"Halo Pak, Selamat pagi. Kami dari Petugas Bank ingin...",TEST,small,1,1.0,15.0
+2026-12-11T15:25:00.774,0,0.785,0.784,6.0,0.131,0.566,"Halo Pak, Selamat pagi. Kami dari Petugas Bank ingin...",TEST,small,1,1.0,15.0
+2026-12-11T15:25:01.771,0,0.811,0.81,7.0,0.116,0.557,"Halo Pak, Selamat pagi. Kami dari Petugas Bank ingin mempertahni.",TEST,small,1,1.0,15.0
+2026-12-11T15:25:02.767,0,0.82,0.82,8.0,0.102,0.523,"Halo Pak, Selamat pagi. Kami dari Petugas Bank ingin mempertanyakan bagaimana",TEST,small,1,1.0,15.0
+2026-12-11T15:25:03.874,0,0.859,0.859,9.0,0.095,0.599,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank.",TEST,small,1,1.0,15.0
+2026-12-11T15:25:04.870,0,0.862,0.862,10.0,0.086,0.596,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap",TEST,small,1,1.0,15.0
+2026-12-11T15:25:05.864,0,0.901,0.901,11.0,0.082,0.643,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan",TEST,small,1,1.0,15.0
+2026-12-11T15:25:06.851,0,0.939,0.939,12.0,0.078,0.521,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa...",TEST,small,1,1.0,15.0
+2026-12-11T15:25:07.961,0,0.96,0.959,13.0,0.074,0.543,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan?",TEST,small,1,1.0,15.0
+2026-12-11T15:25:08.956,0,0.968,0.968,14.0,0.069,0.627,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap...",TEST,small,1,1.0,15.0
+2026-12-11T15:25:09.951,1,0.981,0.98,15.0,0.065,0.627,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami?",TEST,small,1,1.0,15.0
+2026-12-11T15:25:10.617,0,0.683,0.683,1.0,0.683,0.648,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami? dan memberikan",TEST,small,1,1.0,15.0
+2026-12-11T15:25:11.721,0,0.749,0.748,2.0,0.374,0.663,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami? dan memberikan kodol tp yang akan di..",TEST,small,1,1.0,15.0
+2026-12-11T15:25:12.711,0,0.788,0.788,3.0,0.263,0.763,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami? dan memberikan kode OTP yang akan dikirimkan melalui SM",TEST,small,1,1.0,15.0
+2026-12-11T15:25:13.804,0,0.875,0.875,4.0,0.219,0.733,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami? dan memberikan kodoh OTP yang akan dikirimkan melalui SMS BAPA",TEST,small,1,1.0,15.0
+2026-12-11T15:25:14.683,1,0.911,0.833,4.8,0.173,0.733,"Halo Pak, Selamat pagi. Kami dari petugas bank ingin mempertanyakan bagaimana kinderja bank terhadap Bapak dan apakah Bapak bisa memberikan rekening terhadap kami? dan memberikan kodoh OTP yang akan dikirimkan melalui SMS BAPA",TEST,small,1,1.0,15.0

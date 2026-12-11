@@ -12,15 +12,22 @@ Contoh (dari folder root project):
 
 --limit N : ambil N rekaman seimbang antar kelas (0 = semua 60). Mulai dari 12 dulu; tiap rekaman x kondisi
             memerlukan beberapa kali inference.
-Referensi : kolom `spoken_text` di manual_calls.csv jika terisi (ucapan yang benar-benar terucap),
-            kalau kosong memakai kolom `text` (skrip).
+Referensi : `data/raw/manual/spoken_reference.csv` (kolom id, spoken_text) = ucapan yang BENAR-BENAR terucap di
+            rekaman (didengarkan & diketik manual). Kalau kosong untuk suatu rekaman, dipakai kolom `text` (skrip),
+            dan program menampilkan peringatan: pembicara sering menambah/mengubah kata dari skrip, sehingga WER
+            terhadap skrip LEBIH TINGGI daripada kesalahan ASR sebenarnya.
+Output    : reports/<tag>/ (tag otomatis dari model/beam/interval, atau --tag), berisi
+            streaming_eval_files.csv, streaming_eval_summary.csv, run_config.json.
+            Setiap konfigurasi punya folder sendiri, jadi hasil tidak saling menimpa.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import subprocess
 import sys
+import time
 import zlib
 from pathlib import Path
 
@@ -127,20 +134,35 @@ def main():
     ap.add_argument("--max-utt", type=float, default=15.0)
     ap.add_argument("--manual", default=str(ROOT / "data/raw/manual/manual_calls.csv"))
     ap.add_argument("--audio-dir", default=str(ROOT / "data/raw/audio"))
+    ap.add_argument("--reference", default=str(ROOT / "data/raw/manual/spoken_reference.csv"),
+                    help="CSV (id, spoken_text): transkrip ucapan yang sebenarnya terucap")
     ap.add_argument("--out-dir", default=str(ROOT / "reports"))
+    ap.add_argument("--tag", default=None, help="nama subfolder hasil (default: otomatis dari konfigurasi)")
     args = ap.parse_args()
 
     import jiwer
 
     df = pd.read_csv(args.manual, dtype=str, keep_default_na=False)
     df["id"] = df["id"].str.zfill(3)
+    ref_path = Path(args.reference)
+    if ref_path.exists():
+        sp = pd.read_csv(ref_path, dtype=str, keep_default_na=False)
+        sp["id"] = sp["id"].str.zfill(3)
+        df = df.drop(columns=["spoken_text"], errors="ignore").merge(sp[["id", "spoken_text"]], on="id", how="left")
+        df["spoken_text"] = df["spoken_text"].fillna("")
     if args.limit:
         df = df.groupby("modus", sort=False).head(math.ceil(args.limit / df["modus"].nunique()))
     if "spoken_text" in df:
-        ref_col = df["spoken_text"].where(df["spoken_text"].str.strip() != "", df["text"])
+        is_spoken = df["spoken_text"].str.strip() != ""
+        ref_col = df["spoken_text"].where(is_spoken, df["text"])
     else:
+        is_spoken = pd.Series(False, index=df.index)
         ref_col = df["text"]
-    df = df.assign(ref=ref_col.map(norm))
+    df = df.assign(ref=ref_col.map(norm), ref_source=np.where(is_spoken, "spoken", "script"))
+    n_script = int((df["ref_source"] == "script").sum())
+    if n_script:
+        print(f"!! PERINGATAN: {n_script} dari {len(df)} rekaman memakai SKRIP sebagai acuan WER (bukan ucapan sebenarnya).\n"
+              f"   WER akan terlihat lebih buruk dari kesalahan ASR sebenarnya. Isi {ref_path.name} untuk acuan yang benar.")
 
     conds = [c.strip() for c in args.conditions.split(",") if c.strip()]
     for c in conds:
@@ -174,7 +196,7 @@ def main():
             lat = [u["latency"] for u in res["updates"]]
             lat_pool[cond].extend(lat)
             row = {
-                "id": r.id, "modus": r.modus, "condition": cond, "backend": getattr(backend, "name", "?"),
+                "id": r.id, "modus": r.modus, "condition": cond, "ref_source": r.ref_source, "backend": getattr(backend, "name", "?"),
                 "model": args.model, "beam_size": args.beam_size, "compute_type": args.compute_type, "ref": r.ref, "hyp": hyp,
                 "wer": jiwer.wer(r.ref, hyp) if hyp else 1.0,
                 "cer": jiwer.cer(r.ref, hyp) if hyp else 1.0,
@@ -200,11 +222,13 @@ def main():
     for cond, g in res_df.groupby("condition", sort=False):
         pool = lat_pool[cond]
         s = {
-            "condition": cond, "files": len(g),
+            "condition": cond, "files": len(g), "ref_spoken_files": int((g["ref_source"] == "spoken").sum()),
             "WER": jiwer.wer(list(g["ref"]), [h if h else "-" for h in g["hyp"]]),
             "CER": jiwer.cer(list(g["ref"]), [h if h else "-" for h in g["hyp"]]),
             "latency_mean_s": float(np.mean(pool)) if pool else float("nan"),
+            "latency_median_s": float(np.median(pool)) if pool else float("nan"),
             "latency_p95_s": float(np.percentile(pool, 95)) if pool else float("nan"),
+            "pct_latency_le_2s": float(np.mean(np.array(pool) <= 2.0)) if pool else float("nan"),
             "first_word_s": float(g["first_word_latency"].mean()),
             "RTF_stream": float(g["proc_total"].sum() / g["stream_sec"].sum()),
         }
@@ -215,8 +239,13 @@ def main():
         summ.append(s)
     summ_df = pd.DataFrame(summ)
 
-    out = Path(args.out_dir)
+    tag = args.tag or f"{args.model}_beam{args.beam_size}_{args.compute_type}_int{args.interval:g}_utt{args.max_utt:g}"
+    out = Path(args.out_dir) / tag
     out.mkdir(parents=True, exist_ok=True)
+    (out / "run_config.json").write_text(json.dumps({
+        "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "backend": getattr(backend, "name", "?"), **vars(args),
+        "n_files": int(res_df["id"].nunique()), "conditions": conds,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
     res_df.to_csv(out / "streaming_eval_files.csv", index=False)
     summ_df.to_csv(out / "streaming_eval_summary.csv", index=False)
     pd.set_option("display.width", 200)
