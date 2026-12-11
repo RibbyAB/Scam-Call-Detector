@@ -1,4 +1,4 @@
-"""UI: upload audio / tempel teks -> transkrip -> hasil deteksi.
+"""UI: upload audio, mikrofon real-time, dan deteksi dari teks.
 
 Jalankan dari folder root project:
     streamlit run app/streamlit_app.py
@@ -6,6 +6,7 @@ Jalankan dari folder root project:
 import os
 import sys
 import tempfile
+from pathlib import Path
 
 # supaya `import src...` jalan walau streamlit dijalankan dari folder lain
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -15,7 +16,11 @@ import streamlit as st
 
 from src.inference.predict import bert_available, predict_bert, predict_text
 
-st.set_page_config(page_title="Scam Call Detector", page_icon="📞", layout="centered")
+st.set_page_config(
+    page_title="Scam Call Detector",
+    page_icon="📞",
+    layout="wide",
+)
 
 JENIS = {
     "cs_bank": "Mengaku petugas bank / instansi keuangan",
@@ -102,23 +107,145 @@ def show_result(res: dict):
         st.json(res["probabilitas"])
 
 
-st.title("📞 Scam Call Detector")
-st.caption("Deteksi telepon penipuan berbahasa Indonesia: audio → Whisper → model teks → hasil.")
+def show_microphone():
+    try:
+        from streamlit_webrtc import WebRtcMode, webrtc_streamer
+
+        from src.realtime.browser_audio import MODEL_SIZE, BrowserMicrophone, LiveResult
+    except ImportError:
+        st.error("Pasang dependensi mikrofon dengan `pip install -r requirements.txt`.")
+        return
+
+    if "live_microphone_sink" not in st.session_state:
+        st.session_state["live_microphone_sink"] = BrowserMicrophone()
+    microphone = st.session_state["live_microphone_sink"]
+    with st.container(key="microphone_panel", border=True, gap="small"):
+        st.subheader("Mikrofon")
+        st.caption("Klik **Mulai**, lalu izinkan browser mengakses mikrofon saat diminta.")
+        stream = webrtc_streamer(
+            key="live_microphone",
+            mode=WebRtcMode.SENDONLY,
+            media_stream_constraints={"video": False, "audio": True},
+            rtc_configuration={"iceServers": []},
+            sink_audio_track=microphone,
+            translations={
+                "start": "Mulai",
+                "stop": "Berhenti",
+                "select_device": "Pilih mikrofon",
+                "select_microphone": "Pilih mikrofon",
+                "mute_microphone": "Bisukan mikrofon",
+                "unmute_microphone": "Aktifkan suara mikrofon",
+            },
+        )
+        recording = microphone.recording
+        playing = stream.state.playing
+        refreshing = recording is not None and not recording.snapshot().finished
+
+        @st.fragment(run_every=0.1 if playing and refreshing else None)
+        def show_input_meter():
+            result = recording.snapshot() if recording is not None else LiveResult()
+            with st.container(key="input_meter", gap="xxsmall"):
+                with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+                    st.markdown("**Level suara**")
+                    if result.error:
+                        st.badge("Mikrofon bermasalah", color="red")
+                    elif result.finished:
+                        st.badge("Sesi selesai", icon=":material/check:", color="gray")
+                    elif recording is None and not playing:
+                        st.badge("Siap", color="gray")
+                    elif not playing:
+                        st.badge("Menyelesaikan transkripsi…", color="blue")
+                    elif result.ready:
+                        st.badge("Mendengarkan", icon=":material/graphic_eq:", color="green")
+                    else:
+                        st.badge(f"Memuat Faster-Whisper {MODEL_SIZE}…", color="blue")
+                st.progress(round(result.level * 100) if playing else 0)
+
+        show_input_meter()
+
+    @st.fragment(run_every=0.5 if refreshing else None)
+    def show_live_result():
+        result = recording.snapshot() if recording is not None else LiveResult()
+        if result.finished and refreshing:
+            st.rerun()
+
+        if result.error:
+            st.error(f"Pemrosesan mikrofon gagal. Klik Berhenti lalu coba lagi. {result.error}")
+
+        if result.dropped_audio:
+            st.warning("Beberapa potongan audio terlewat karena pemrosesan tertinggal.")
+
+        transcript_col, risk_col = st.columns([1.6, 1], gap="medium")
+        with transcript_col, st.container(key="transcript_panel", border=True):
+            st.subheader("Transkrip langsung")
+            with st.container(key="transcript_body", height=160, border=True, autoscroll=True):
+                if result.transcript:
+                    st.text(result.transcript)
+                elif result.finished:
+                    st.caption("Tidak ada ucapan yang terdeteksi pada sesi ini.")
+                else:
+                    st.caption("Ucapan akan muncul di sini saat mikrofon aktif.")
+            if result.transcript:
+                st.caption(f"Jeda pemrosesan {result.latency:.2f} dtk · RTF {result.rtf:.2f}")
+
+        with risk_col, st.container(key="risk_panel", border=True):
+            st.subheader("Deteksi penipuan")
+            if not result.scoring_available:
+                st.warning("Model deteksi belum ada. Jalankan `python src/models/train_baseline.py`.")
+            elif result.score and result.score["ready"]:
+                score = result.score
+                level = score["level"]
+                color = {"AMAN": "green", "WASPADA": "orange", "BAHAYA": "red"}[level]
+                st.badge(level, color=color)
+                st.metric("Skor penipuan", f"{score['score']:.0%}")
+                with st.container(key=f"risk_{level.lower()}"):
+                    st.progress(score["score"])
+                if score["type"]:
+                    st.write(JENIS.get(score["type"], score["type"]))
+                if score["flags"]:
+                    st.markdown("**Tanda bahaya**")
+                    for flag in score["flags"]:
+                        st.write(f"- {FLAGS.get(flag, flag)}")
+            elif result.finished:
+                st.caption("Ucapan pada sesi ini belum cukup untuk dinilai.")
+            else:
+                st.caption("Skor dan tanda bahaya muncul setelah ada cukup ucapan.")
+
+    show_live_result()
+
+
+st.html(Path(__file__).with_name("streamlit.css"))
+st.html(
+    '<header class="detector-hero">'
+    '<h1>Scam Call Detector</h1>'
+    '<p>Analisis percakapan telepon berbahasa Indonesia.</p>'
+    '</header>'
+)
 
 with st.sidebar:
     st.header("Pengaturan")
-    whisper_size = st.selectbox("Ukuran model Whisper", ["tiny", "base", "small", "medium"], index=2,
+    st.caption("Untuk analisis unggahan audio dan teks.")
+    whisper_size = st.selectbox("Ukuran Whisper untuk unggahan", ["tiny", "base", "small", "medium"], index=2,
                                 help="Makin besar makin akurat tapi makin lambat.")
     threshold = st.slider("Ambang skor penipuan", 0.1, 0.9, 0.5, 0.05,
                           help="Turunkan agar lebih sensitif (lebih banyak penipuan tertangkap, lebih banyak salah tuduh).")
     engine = "Baseline TF-IDF (jenis + tanda bahaya)"
     if bert_available():
         engine = st.radio("Model", ["Baseline TF-IDF (jenis + tanda bahaya)", "IndoBERT (hanya skor)"])
-    st.info("Model baseline ini dilatih dari 60 skrip nyata + data sintetis. Jangan dijadikan satu-satunya dasar keputusan.")
+    st.caption("Mikrofon real-time memakai Faster-Whisper base dan deteksi TF-IDF.")
+    st.info("Model baseline dilatih dari 60 skrip nyata dan data sintetis. Gunakan konteks percakapan sebelum mengambil keputusan.")
 
-tab_audio, tab_text = st.tabs(["🎙️ Upload audio", "✍️ Tempel teks"])
+tab_live, tab_audio, tab_text = st.tabs([
+    ":material/mic: Mikrofon real-time",
+    ":material/upload_file: Upload audio",
+    ":material/notes: Tempel teks",
+])
 
-with tab_audio:
+with tab_live:
+    show_microphone()
+
+with tab_audio, st.container(key="upload_panel", border=True):
+    st.subheader("Analisis rekaman")
     up = st.file_uploader("Rekaman telepon", type=["wav", "mp3", "m4a", "ogg", "flac"])
     if up is not None:
         st.audio(up)
@@ -140,7 +267,8 @@ with tab_audio:
         except Exception as e:
             st.error(str(e))
 
-with tab_text:
+with tab_text, st.container(key="text_panel", border=True):
+    st.subheader("Analisis transkrip")
     choice = st.selectbox("Contoh", ["(tulis sendiri)"] + list(EXAMPLES))
     default = EXAMPLES.get(choice, "")
     text_in = st.text_area("Teks percakapan", value=default, height=150, key=f"text_{choice}")

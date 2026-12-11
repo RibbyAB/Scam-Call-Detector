@@ -15,7 +15,7 @@ Deteksi telepon penipuan berbahasa Indonesia: audio -> Whisper -> model teks -> 
 6. IndoBERT: `python src/models/train_indobert.py --mode cv` lalu `--mode final` (notebook `04`)
 7. Evaluasi tanpa kebocoran: `python src/models/evaluate.py` (notebook `05`)
 8. Prediksi dari terminal: `python -m src.inference.predict "teks panggilan"` (tambahkan `--bert` untuk IndoBERT)
-9. Demo: `streamlit run app/streamlit_app.py` (tab audio butuh Whisper + ffmpeg; tab teks tidak)
+9. Demo: `streamlit run app/streamlit_app.py` (unggah audio, tempel teks, atau pakai mikrofon real-time)
 
 ## Setup
     python -m venv .venv
@@ -23,6 +23,11 @@ Deteksi telepon penipuan berbahasa Indonesia: audio -> Whisper -> model teks -> 
     pip install -r requirements.txt
 
 Semua script dijalankan dari folder root project. Whisper butuh `ffmpeg`.
+
+Untuk mikrofon real-time, buka **Local URL** di browser dan pilih tab **Mikrofon real-time**.
+Klik **Mulai**, izinkan mikrofon, lalu bicara ketika status **Mendengarkan** muncul.
+Model Faster-Whisper `base` diunduh pada pemakaian pertama dan memproses suara secara lokal.
+Jalankan `python src/models/train_baseline.py` untuk menyiapkan skor dan tanda bahaya.
 
 ## Protokol evaluasi (penting untuk laporan)
 - Unit evaluasi = 60 skrip nyata. Skrip manual dan transkrip Whisper-nya satu `group_id`, tidak pernah terpisah antara train dan test.
