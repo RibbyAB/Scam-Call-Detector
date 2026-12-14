@@ -17,7 +17,7 @@ import streamlit as st
 from src.inference.predict import bert_available, predict_bert, predict_text
 
 st.set_page_config(
-    page_title="Scam Call Detector",
+    page_title="HaloAman",
     page_icon="📞",
     layout="wide",
 )
