@@ -132,6 +132,10 @@ def main():
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--endpoint", type=float, default=0.8)
     ap.add_argument("--max-utt", type=float, default=15.0)
+    ap.add_argument("--soft-utt", type=float, default=None,
+                    help="tutup ucapan di jeda alami setelah N dtk (pengaman kecepatan; default mati, aplikasi live memakai 6)")
+    ap.add_argument("--max-duty", type=float, default=None,
+                    help="batas fraksi waktu model boleh sibuk, mis. 0.5 (default mati, aplikasi live memakai 0.5)")
     ap.add_argument("--manual", default=str(ROOT / "data/raw/manual/manual_calls.csv"))
     ap.add_argument("--audio-dir", default=str(ROOT / "data/raw/audio"))
     ap.add_argument("--reference", default=str(ROOT / "data/raw/manual/spoken_reference.csv"),
@@ -172,6 +176,10 @@ def main():
     backend = load_backend(args.backend, args.model, args.language,
                            beam_size=args.beam_size, compute_type=args.compute_type)
     engine_kw = dict(update_interval=args.interval, endpoint_silence=args.endpoint, max_utt=args.max_utt)
+    if args.soft_utt:
+        engine_kw["soft_utt"] = args.soft_utt
+    if args.max_duty:
+        engine_kw["max_duty"] = args.max_duty
 
     try:
         from src.realtime.scam_scorer import ScamScorer
@@ -240,6 +248,8 @@ def main():
     summ_df = pd.DataFrame(summ)
 
     tag = args.tag or f"{args.model}_beam{args.beam_size}_{args.compute_type}_int{args.interval:g}_utt{args.max_utt:g}"
+    if args.soft_utt or args.max_duty:  # tag berbeda agar tidak menimpa hasil eksperimen dengan pengaturan lama
+        tag += f"_soft{args.soft_utt or 0:g}_duty{args.max_duty or 0:g}"
     out = Path(args.out_dir) / tag
     out.mkdir(parents=True, exist_ok=True)
     (out / "run_config.json").write_text(json.dumps({

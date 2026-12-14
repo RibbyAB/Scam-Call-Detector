@@ -10,4 +10,8 @@ transformers
 datasets
 openai-whisper
 groq
-streamlit
+streamlit>=1.56
+streamlit-webrtc>=0.79.1
+faster-whisper
+cryptography<51; python_version < '3.11'
+aiortc>=1.17.2; python_version >= '3.11'

@@ -25,6 +25,10 @@ import numpy as np
 
 SR = 16000
 
+# Pengaturan untuk aplikasi live (Streamlit/browser). Sengaja TIDAK jadi default StreamingASR supaya hasil eksperimen
+# lama (reports/*) tetap bisa direproduksi. Untuk mengevaluasi pengaturan ini: streaming_eval.py --soft-utt 6 --max-duty 0.5
+LIVE_PRESET = dict(soft_utt=6.0, soft_silence=0.2, max_duty=0.5)
+
 
 # --------------------------------------------------------------------------- backends
 class FasterWhisperBackend:
@@ -134,6 +138,9 @@ class StreamingASR:
         noise_init_cap=0.01,
         noise_win=5.0,
         timer=time.perf_counter,
+        soft_utt=None,
+        soft_silence=0.2,
+        max_duty=None,
     ):
         self.backend = backend
         self.update_interval = update_interval
@@ -149,6 +156,16 @@ class StreamingASR:
         # ruangan/mikrofon yang lebih keras dari `noise_init_cap` dianggap "ucapan terus-menerus" selama ~1 menit
         # dan ucapan baru ditutup paksa di `max_utt` (latency membengkak).
         self.noise_win = noise_win
+        # Biaya transkripsi ulang seluruh buffer tumbuh kuadratik terhadap panjang ucapan (tiap update memproses ulang
+        # dari awal ucapan). Dua pengaman, keduanya nonaktif secara default:
+        #  - soft_utt: kalau ucapan sudah >= soft_utt dtk dan ada jeda >= soft_silence dtk, tutup di jeda alami itu
+        #    (buffer jadi pendek, biaya per update dibatasi). max_utt tetap batas keras.
+        #  - max_duty: model tidak boleh sibuk lebih dari fraksi ini; update berikutnya menunggu audio baru
+        #    sebanyak waktu_proses / max_duty. Tanpa ini, model yang lebih lambat dari audio memproses ulang
+        #    tanpa henti, antrean menumpuk, dan latency terus naik.
+        self.soft_utt = soft_utt
+        self.soft_silence = soft_silence
+        self.max_duty = max_duty
         self._hist: deque = deque()  # (durasi, rms) beberapa detik terakhir
         self._hist_len = 0.0
         self.timer = timer
@@ -169,6 +186,7 @@ class StreamingASR:
         self._speech_time = 0.0
         self._silence_run = 0.0
         self._utt_start = 0.0
+        self._min_new = self.update_interval
         self.partial = ""
 
     @property
@@ -230,13 +248,15 @@ class StreamingASR:
             return None
         buf_dur = self._buf_len / SR
         endpoint = self._silence_run >= self.endpoint_silence or buf_dur >= self.max_utt
+        if not endpoint and self.soft_utt and buf_dur >= self.soft_utt and self._silence_run >= self.soft_silence:
+            endpoint = True  # jeda alami di tengah ucapan panjang
         if endpoint:
             if self._speech_time < self.min_speech:  # bunyi singkat (klik/batuk), abaikan
                 self._reset_utt()
                 return None
             return self._transcribe(final=True)
         new_audio = (self._buf_len - self._last_len) / SR
-        if new_audio >= self.update_interval and self._speech_time >= self.min_speech:
+        if new_audio >= self._min_new and self._speech_time >= self.min_speech:
             return self._transcribe(final=False)
         return None
 
@@ -261,6 +281,8 @@ class StreamingASR:
             self._reset_utt()
         else:
             self.partial = text
+            if self.max_duty:
+                self._min_new = max(self.update_interval, proc / self.max_duty)
         return Update(
             partial=self.partial,
             committed=" ".join(self.committed),

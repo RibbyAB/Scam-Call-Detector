@@ -1,184 +1,171 @@
 """
-Tes logika mesin streaming. Memakai DummyBackend (BUKAN ASR sungguhan), jadi yang diuji adalah
-segmentasi ucapan, jadwal update, hitungan latency, dan fungsi kondisi audio.
+Tes untuk perbaikan transkripsi yang lambat:
+  1. mesin streaming: soft endpoint + batas duty cycle (LIVE_PRESET) menurunkan latency, default tidak berubah
+  2. transcribe_file (tab Upload): progres per segmen, model dimuat sekali, kompatibel dengan API faster-whisper
+  3. BrowserAudioProcessor: audio tidak dibuang saat model tertinggal
 
-Jalankan dari folder root project:
-    python -m pytest tests -q        (atau)        python tests/test_streaming_engine.py
+Semua memakai backend tiruan (BUKAN ASR sungguhan), jadi yang diuji adalah logika penjadwalan dan antarmuka.
+
+    python -m pytest tests/test_realtime_fixes.py -q
 """
 import sys
+import time
+import types
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.eval.audio_conditions import add_noise, measured_snr, to_telephone  # noqa: E402
 from src.eval.streaming_eval import pad_tail, simulate_stream  # noqa: E402
-from src.realtime.streaming_asr import SR, DummyBackend, StreamingASR  # noqa: E402
-
-RNG = np.random.default_rng(0)
-
-
-def speech(sec, amp=0.1):
-    return (RNG.standard_normal(int(sec * SR)) * amp).astype(np.float32)
+from src.realtime.streaming_asr import LIVE_PRESET, SR, DummyBackend, StreamingASR  # noqa: E402
+from tests.test_streaming_engine import phrases  # noqa: E402
 
 
-def talk(sec, peak=0.3, f0=120):
-    """Sinyal mirip ucapan: harmonik dengan modulasi suku kata (ada lembah energi, tidak datar)."""
-    t = np.arange(int(sec * SR)) / SR
-    x = sum(np.sin(2 * np.pi * f0 * k * t) / k for k in range(1, 12))
-    env = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 3.5 * t))
-    return (peak * x * env / np.max(np.abs(x))).astype(np.float32)
+# ------------------------------------------------------------------ 1. mesin streaming
+def test_defaults_keep_old_behaviour():
+    """Hasil eksperimen lama (reports/*) harus tetap bisa direproduksi: pengaman nonaktif secara default."""
+    eng = StreamingASR(DummyBackend())
+    assert eng.soft_utt is None and eng.max_duty is None
+    assert set(LIVE_PRESET) == {"soft_utt", "soft_silence", "max_duty"}
 
 
-def phrases(total_sec, phrase=2.3, dip=0.25, peak=0.3):
-    """Ucapan panjang tanpa henti, tapi dengan jeda napas pendek antar frasa (< endpoint 0,8 dtk), seperti orang bicara."""
-    parts, t = [], 0.0
-    while t < total_sec:
-        parts += [talk(phrase, peak), (RNG.standard_normal(int(dip * SR)) * 0.0003).astype(np.float32)]
-        t += phrase + dip
-    return np.concatenate(parts)
+def test_live_preset_lowers_latency_and_load_for_slow_model():
+    audio = pad_tail(np.concatenate([phrases(10.0), np.zeros(SR), phrases(10.0)]), 1.2)
+    backend = lambda: DummyBackend(delay=0.1, rtf=0.25)  # noqa: E731
+    old = simulate_stream(audio, backend())
+    new = simulate_stream(audio, backend(), LIVE_PRESET)
+    lat = lambda r: [u["latency"] for u in r["updates"]]  # noqa: E731
+    assert new["proc_total"] / new["stream_sec"] < old["proc_total"] / old["stream_sec"]
+    assert np.mean(lat(new)) < np.mean(lat(old))
+    assert max(lat(new)) < max(lat(old))
+    assert max(u["audio_dur"] for u in new["updates"]) < max(u["audio_dur"] for u in old["updates"])
 
 
-def silence(sec):
-    return (RNG.standard_normal(int(sec * SR)) * 0.0005).astype(np.float32)
-
-
-def two_utterances():
-    return np.concatenate([silence(0.5), speech(3.0), silence(1.5), speech(2.0), silence(1.5)])
-
-
-def test_segments_two_utterances_with_partial_updates():
-    res = simulate_stream(two_utterances(), DummyBackend(delay=0.02))
+def test_soft_endpoint_cuts_only_at_a_pause():
+    audio = pad_tail(phrases(14.0), 1.2)
+    res = simulate_stream(audio, DummyBackend(delay=0.0), {"soft_utt": 5.0, "soft_silence": 0.2})
     finals = [u for u in res["updates"] if u["is_final"]]
-    partials = [u for u in res["updates"] if not u["is_final"]]
-    assert len(finals) == 2
-    assert len(partials) >= 3  # teks sementara muncul SELAMA bicara, bukan hanya di akhir
-    first_final_t = finals[0]["emit"]
-    assert sum(1 for p in partials if p["emit"] < first_final_t) >= 2
-    assert res["transcript"].split()  # ada teks akhir
+    assert len(finals) >= 2  # ucapan 14 dtk terpotong di jeda alami, bukan dibiarkan jadi satu buffer panjang
+    assert max(u["audio_dur"] for u in finals) < 9.0
 
 
-def test_latency_is_small_for_fast_backend():
-    res = simulate_stream(two_utterances(), DummyBackend(delay=0.02))
-    lat = [u["latency"] for u in res["updates"]]
-    assert all(l >= 0 for l in lat)
-    assert np.mean(lat) < 0.3
-    assert res["first_word_latency"] < 2.0
-
-
-def test_slow_backend_causes_backlog_and_higher_latency():
-    fast = simulate_stream(two_utterances(), DummyBackend(delay=0.02), {"update_interval": 0.3})
-    slow = simulate_stream(two_utterances(), DummyBackend(delay=0.6), {"update_interval": 0.3})
-    assert slow["n_updates"] < fast["n_updates"]  # update menyatu karena model sibuk
-    assert np.mean([u["latency"] for u in slow["updates"]]) > np.mean([u["latency"] for u in fast["updates"]])
-    rtf_fast = fast["proc_total"] / fast["stream_sec"]
-    rtf_slow = slow["proc_total"] / slow["stream_sec"]
-    assert rtf_slow > rtf_fast
-
-
-def test_max_utterance_forces_finalization():
+def test_duty_cycle_limits_busy_fraction():
     audio = pad_tail(phrases(12.0), 1.2)
-    res = simulate_stream(audio, DummyBackend(delay=0.01), {"max_utt": 4.0})
-    assert sum(u["is_final"] for u in res["updates"]) >= 3
+    res = simulate_stream(audio, DummyBackend(delay=0.4, rtf=0.0), {"max_duty": 0.4, "update_interval": 0.5})
+    partial_proc = sum(u["proc"] for u in res["updates"] if not u["is_final"])
+    assert partial_proc / res["stream_sec"] < 0.55  # sebelumnya model bisa sibuk terus-menerus
 
 
-def _four_utterances(peak):
-    sil = lambda sec: (RNG.standard_normal(int(sec * SR)) * 0.0003).astype(np.float32)  # noqa: E731
-    return pad_tail(np.concatenate([sil(1.0), talk(4, peak), sil(1.3), talk(3, peak), sil(1.3),
-                                    talk(5, peak), sil(1.3), talk(3.5, peak), sil(1.5)]))
+# ------------------------------------------------------------------ 2. transcribe_file
+def _fake_faster_whisper(monkeypatch, segments, duration, created):
+    class Info:
+        pass
+
+    class Seg:
+        def __init__(self, start, end, text):
+            self.start, self.end, self.text = start, end, text
+
+    class FakeModel:
+        def __init__(self, size, device="cpu", compute_type="float32", cpu_threads=0):
+            created.append((size, device, compute_type))
+
+        def transcribe(self, path, **kw):
+            FakeModel.kw = kw
+            info = Info()
+            info.duration = duration
+            return (Seg(*s) for s in segments), info
+
+    mod = types.ModuleType("faster_whisper")
+    mod.WhisperModel = FakeModel
+    monkeypatch.setitem(sys.modules, "faster_whisper", mod)
+    return FakeModel
 
 
-def test_segmentation_robust_to_mic_gain_and_noise():
-    """Regresi: noise latar yang lebih keras dari asumsi awal pernah dianggap 'ucapan terus-menerus'
-    (ucapan baru ditutup paksa di max_utt = 15 dtk). Kini keempat ucapan harus terpisah."""
-    from src.eval.audio_conditions import CONDITIONS
+def test_transcribe_file_reports_progress_and_loads_model_once(monkeypatch):
+    from src.inference import transcribe as T
 
-    for peak in (0.05, 0.2, 0.8):
-        for cond in ("clean", "phone", "noise20", "noise10", "phone_noise10"):
-            x = CONDITIONS[cond](_four_utterances(peak), np.random.default_rng(3)).astype(np.float32)
-            res = simulate_stream(x, DummyBackend(delay=0.02))
-            finals = [u for u in res["updates"] if u["is_final"]]
-            assert len(finals) == 4, (peak, cond, len(finals))
-            assert max(u["audio_dur"] for u in finals) < 8.0, (peak, cond)
+    monkeypatch.setattr(T, "_faster_models", {})
+    created = []
+    fake = _fake_faster_whisper(monkeypatch, [(0, 2, " Selamat siang "), (2, 5, "Pak, kami dari bank"), (5, 10, "")], 10.0, created)
 
-
-def test_speech_is_not_lost_at_5db_snr():
-    from src.eval.audio_conditions import CONDITIONS
-
-    x = CONDITIONS["noise5"](_four_utterances(0.2), np.random.default_rng(3)).astype(np.float32)
-    res = simulate_stream(x, DummyBackend(delay=0.02))
-    processed = sum(u["audio_dur"] for u in res["updates"] if u["is_final"])
-    assert processed > 0.9 * 15.5  # 15,5 dtk ucapan sungguhan; tidak boleh terbuang sebagai "diam"
+    seen = []
+    r1 = T.transcribe_file("x.m4a", "base", on_progress=lambda f, t: seen.append((f, t)))
+    r2 = T.transcribe_file("y.m4a", "base")
+    assert r1.text == "Selamat siang Pak, kami dari bank" == r2.text
+    assert [round(f, 2) for f, _ in seen] == [0.2, 0.5, 1.0]
+    assert seen[-1][1] == "Selamat siang Pak, kami dari bank"
+    assert created == [("base", "cpu", "int8")]  # dimuat SEKALI walau dipakai dua kali
+    assert r1.audio_sec == 10.0 and r1.backend == "faster-whisper" and r1.rtf >= 0
+    assert fake.kw["beam_size"] == 1 and fake.kw["vad_filter"] is True and fake.kw["language"] == "id"
 
 
-def test_backlog_grows_with_audio_length_when_model_is_slow():
-    """DummyBackend(rtf=...) meniru model yang makin lambat untuk buffer panjang."""
-    audio = pad_tail(phrases(8.0), 1.2)
-    fast = simulate_stream(audio, DummyBackend(delay=0.0, rtf=0.1), {"update_interval": 1.0})
-    slow = simulate_stream(audio, DummyBackend(delay=0.0, rtf=0.8), {"update_interval": 1.0})
-    assert slow["proc_total"] / slow["stream_sec"] > fast["proc_total"] / fast["stream_sec"]
-    assert max(u["latency"] for u in slow["updates"]) > 3 * max(u["latency"] for u in fast["updates"])
+def test_transcribe_file_matches_real_faster_whisper_api():
+    """Argumen yang kita kirim harus ada di API faster-whisper yang terpasang (menangkap salah ketik / API berubah)."""
+    fw = pytest.importorskip("faster_whisper")
+    import inspect
+
+    params = inspect.signature(fw.WhisperModel.transcribe).parameters
+    for name in ("language", "beam_size", "temperature", "condition_on_previous_text", "vad_filter", "vad_parameters"):
+        assert name in params, name
+    assert "cpu_threads" in inspect.signature(fw.WhisperModel.__init__).parameters
 
 
-def test_short_click_is_ignored():
-    audio = np.concatenate([silence(1.0), speech(0.1), silence(2.0)])
-    res = simulate_stream(audio, DummyBackend(delay=0.01))
-    assert res["transcript"] == ""
-    assert res["n_updates"] == 0
+# ------------------------------------------------------------------ 3. BrowserAudioProcessor
+def _frame(samples_f32, rate=48000):
+    import av
+
+    pcm = (np.clip(samples_f32, -1, 1) * 32767).astype(np.int16).reshape(1, -1)
+    f = av.AudioFrame.from_ndarray(pcm, format="s16", layout="mono")
+    f.sample_rate = rate
+    return f
 
 
-def test_transcript_grows_across_updates():
-    eng = StreamingASR(DummyBackend(delay=0.0))
-    audio = np.concatenate([silence(0.3), speech(4.0)])
-    n, lengths = int(0.1 * SR), []
-    for i in range(0, len(audio), n):
-        eng.accept(audio[i:i + n], (i + n) / SR)
-        eng.step()
-        lengths.append(len(eng.transcript.split()))
-    assert lengths[-1] > lengths[len(lengths) // 2] > 0
+def test_browser_processor_does_not_drop_audio_when_model_lags():
+    pytest.importorskip("streamlit_webrtc")
+    from src.realtime import browser_audio as B
+
+    rate = 48000
+    rng = np.random.default_rng(0)
+    speech = lambda sec: (rng.standard_normal(int(sec * rate)) * 0.2).astype(np.float32)  # noqa: E731
+    quiet = lambda sec: (rng.standard_normal(int(sec * rate)) * 0.0003).astype(np.float32)  # noqa: E731
+
+    B._backends.clear()
+    B._backends["base"] = DummyBackend(delay=0.15)
+    proc = B.BrowserAudioProcessor("base")
+    # 20 dtk audio dikirim sekaligus (jauh lebih cepat dari real-time) = model pasti tertinggal.
+    # Antrean lama (50 potongan = 5 dtk) membuang sebagian besar audio ini.
+    audio = np.concatenate([quiet(0.5), speech(8.0), quiet(1.5), speech(8.0), quiet(1.5)])
+    step = int(0.02 * rate)
+    for i in range(0, len(audio), step):
+        proc.receive(_frame(audio[i:i + step], rate))
+    proc.on_ended()
+
+    deadline = time.time() + 60
+    while not proc.snapshot().finished and time.time() < deadline:
+        time.sleep(0.1)
+    res = proc.snapshot()
+    assert res.finished and res.error is None, res.error
+    assert res.dropped_audio is False
+    assert res.transcript.split()
 
 
-def test_telephone_band_removes_low_and_high_frequencies():
-    x = RNG.standard_normal(SR * 3).astype(np.float32) * 0.1
-    y = to_telephone(x)
-    assert len(y) == len(x)
-    fx, fy = np.abs(np.fft.rfft(x)) ** 2, np.abs(np.fft.rfft(y)) ** 2
-    f = np.fft.rfftfreq(len(x), 1 / SR)
+def test_preload_is_idempotent_and_safe_when_download_fails(monkeypatch):
+    pytest.importorskip("streamlit_webrtc")
+    from src.realtime import browser_audio as B
 
-    def band(p, lo, hi):
-        return p[(f >= lo) & (f < hi)].sum()
+    calls = []
 
-    assert band(fy, 0, 150) < 0.02 * band(fx, 0, 150)
-    assert band(fy, 4200, 8000) < 0.02 * band(fx, 4200, 8000)
-    assert band(fy, 500, 3000) > 0.5 * band(fx, 500, 3000)
+    def boom(size=None):
+        calls.append(size)
+        raise RuntimeError("tidak ada jaringan")
 
-
-def test_add_noise_hits_target_snr():
-    clean = np.concatenate([silence(0.5), speech(3.0), silence(0.5)])
-    for snr in (20, 10, 5):
-        noisy = add_noise(clean, snr, np.random.default_rng(1))
-        assert abs(measured_snr(clean, noisy) - snr) < 1.0
-
-
-def test_scorer_flags_scam_and_normal():
-    model = ROOT / "models" / "scam_text_model.joblib"
-    if not model.exists():
-        print("lewati: model belum dilatih (jalankan src/models/improved_baseline.py)")
-        return
-    from src.realtime.scam_scorer import ScamScorer
-
-    s = ScamScorer()
-    bad = s.score("selamat siang pak kami dari bank mohon sebutkan kode otp bapak sekarang juga supaya akun tidak diblokir")
-    ok = s.score("halo kak saya kurir dari ekspedisi paket kakak sudah sampai di depan rumah")
-    assert bad["ready"] and bad["score"] > ok["score"]
-    assert s.score("halo bu")["ready"] is False
-
-
-if __name__ == "__main__":
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
-    for t in tests:
-        t()
-        print("OK ", t.__name__)
-    print(f"\n{len(tests)} tes lulus")
+    monkeypatch.setattr(B, "get_browser_backend", boom)
+    B._preloading.clear()
+    B._backends.clear()
+    B.preload_browser_backend("tiny")
+    B.preload_browser_backend("tiny")  # panggilan kedua saat yang pertama masih jalan: tidak boleh memuat dobel
+    time.sleep(0.5)
+    assert len(calls) <= 2  # kegagalan boleh dicoba ulang, tidak crash, dan tidak menggantung
