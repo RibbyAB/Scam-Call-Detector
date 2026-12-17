@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],6.412,partial,3.19,3.19,1.0,3.19,,"Halo, ini dari pihak"
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],13.077,partial,3.428,3.427,7.4,0.463,0.912,kepolisian dan biaya cukai. Kami menemukan paket atas nama dan nomor KTP Anda yang berisi barang terlarang.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],20.156,partial,3.631,3.63,13.72,0.265,0.912,"Kasus ini sudah masuk daftar penyidikan, tetapi bisa dielesaikan secara kekeluargaan jika Anda kooperatif untuk mengamankan aset."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],27.699,partial,3.845,3.844,15.46,0.249,0.918,"Anda selama penyelidikan, silakan pindahkan seluruh saldo rekening ke rekening penitipan resmi yang akan saya kirimkan lewat WhatsApp."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],31.151,final,3.524,3.447,11.62,0.297,0.918,"Anda selama penyelidikan, silakan pindahkan seluruh saldo rekening ke rekening penitipan resmi yang akan saya kirimkan lewat WhatsApp."

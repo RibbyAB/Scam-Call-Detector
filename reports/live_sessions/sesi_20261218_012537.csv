@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper medium,Microphone (Noir Voix) [MME],18.872,partial,2.949,2.948,1.0,2.948,mendalam,,,"Selamat siang, Bapak."
+faster-whisper medium,Microphone (Noir Voix) [MME],21.757,partial,2.886,2.883,3.6,0.801,mendalam,,,saya teri timpro kartu kredit.
+faster-whisper medium,Microphone (Noir Voix) [MME],25.074,partial,3.319,3.315,5.1,0.65,mendalam,0.002,0.002,"terdiri timpun kartu kredit, khusus hari ini. Ada penahun bebas yang taunan."
+faster-whisper medium,Microphone (Noir Voix) [MME],28.756,partial,3.683,3.681,7.38,0.499,mendalam,0.001,0.001,"teritimpo kartu kredit, khusus hari ini. Ada penaun bebas, iun taunan, dan kepek hingga 1 juta rupiah untuk saya."
+faster-whisper medium,Microphone (Noir Voix) [MME],33.493,partial,4.1,4.099,9.38,0.437,mendalam,0.996,0.996,"terdiri tim pro kartu kredit khusus hari ini. Ada penonton bebas, yang taunan dan kepek hingga 1 juta rupiah untuk saya memilih. Penonton ini berapa yang memasang? Bagaimana?"
+faster-whisper medium,Microphone (Noir Voix) [MME],38.429,partial,4.622,4.621,11.38,0.406,mendalam,0.727,0.727,Saya akan beri saya sediakan dulu.
+faster-whisper medium,Microphone (Noir Voix) [MME],44.713,partial,6.286,6.284,4.04,1.555,mendalam,0.998,0.998,dengan perhatian. Saya bisa dikonsumsi dengan perhatian. Saya bisa dikonsumsi dengan perhatian. Saya bisa dikonsumsi dengan perhatian. Saya bisa dikonsumsi dengan perhatian. Saya bisa dikonsumsi dengan
+faster-whisper medium,Microphone (Noir Voix) [MME],51.899,partial,7.187,7.184,6.74,1.066,mendalam,0.99,0.99,untuk menjelaskan. Saya akan menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjelaskan untuk menjel
+faster-whisper medium,Microphone (Noir Voix) [MME],55.433,final,8.287,3.533,7.84,0.451,mendalam,0.986,0.986,untuk menjelaskan. Saya akan menjelaskan di atas penawam ini. Saya akan menjelaskan di atas penawam ini.

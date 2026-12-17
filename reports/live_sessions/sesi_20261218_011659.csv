@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],6.72,partial,3.303,3.303,1.0,3.303,mendalam,,,Halo!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],10.775,partial,3.552,3.55,4.3,0.826,mendalam,0.002,0.002,selamat siang. Nomor Bapak terpilih mendapatkan limit.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],14.737,partial,3.62,3.617,1.5,2.411,mendalam,0.002,0.002,…
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],19.336,partial,3.944,3.767,5.4,0.698,mendalam,0.912,0.912,dan bunga 0 % untuk proses pencairan hari ini mohon foto KTP no more.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],23.062,partial,3.533,3.53,1.5,2.353,mendalam,0.997,0.997,disebutkan kode verifikasi yang …
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],27.247,final,3.922,3.532,4.8,0.736,mendalam,0.999,0.999,Sebutkan kode verifikasi yang baru masuk ke SMS Bapak.

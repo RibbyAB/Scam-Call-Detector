@@ -88,6 +88,16 @@ class LiveResult:
     error: str | None = None
 
 
+class _ArrayFrame:
+    """Pembungkus array numpy agar bisa diproses _buffer() seperti frame PyAV."""
+
+    def __init__(self, samples):
+        self._samples = np.asarray(samples, dtype=np.float32).reshape(-1)
+
+    def to_ndarray(self):
+        return self._samples
+
+
 class BrowserAudioProcessor:
     """One processor per WebRTC connection, including its final transcript."""
 
@@ -114,6 +124,15 @@ class BrowserAudioProcessor:
                     self._worker.start()
                 self._buffer(self._resampler.resample(frame))
 
+    def push(self, samples):
+        """Masukkan audio float32 mono 16 kHz secara langsung (dipakai mikrofon komputer, tanpa WebRTC)."""
+        with self._lock:
+            if not self._ended.is_set():
+                if self._worker is None:
+                    self._worker = Thread(target=self._process, daemon=True)
+                    self._worker.start()
+                self._buffer([_ArrayFrame(samples)])
+
     def on_ended(self):
         with self._lock:
             if self._ended.is_set():
@@ -122,7 +141,11 @@ class BrowserAudioProcessor:
                 if self._worker is None:
                     self._result = replace(self._result, finished=True)
                 else:
-                    self._buffer(self._resampler.resample(None), final=True)
+                    try:
+                        tail = self._resampler.resample(None)
+                    except Exception:  # noqa: BLE001  (resampler belum pernah dipakai: mode mikrofon komputer)
+                        tail = []
+                    self._buffer(tail, final=True)
             finally:
                 self._ended.set()
 

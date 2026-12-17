@@ -13,5 +13,10 @@ groq
 streamlit>=1.56
 streamlit-webrtc>=0.79.1
 faster-whisper
+sounddevice
 cryptography<51; python_version < '3.11'
 aiortc>=1.17.2; python_version >= '3.11'
+jiwer
+scipy
+pytest
+soxr

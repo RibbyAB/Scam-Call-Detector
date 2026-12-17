@@ -1,0 +1,11 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],5.265,partial,0.935,0.934,1.0,0.934,,"Lava sore, bapak."
+faster-whisper small,Microphone (Noir Voix) [MME],7.176,partial,0.959,0.959,2.9,0.331,0.403,"Selamat sore bapak, saya dari Atmic Clinic ingin mengonfirm"
+faster-whisper small,Microphone (Noir Voix) [MME],9.29,partial,1.046,1.046,4.9,0.213,0.428,mengonfirmasi bahwa rinjan biaya korontok...
+faster-whisper small,Microphone (Noir Voix) [MME],10.264,final,0.946,0.946,4.0,0.237,0.462,mengonfirmasi bahwa rinjan biaya koron telekom.
+faster-whisper small,Microphone (Noir Voix) [MME],11.703,partial,0.885,0.885,1.0,0.885,0.459,Kodron minggu lalu.
+faster-whisper small,Microphone (Noir Voix) [MME],13.507,partial,0.881,0.88,2.8,0.314,0.387,Terima kasih.
+faster-whisper small,Microphone (Noir Voix) [MME],15.481,partial,1.064,1.063,4.6,0.231,0.257,"Kalo raming gula lalu sudah bisa diambil di meja resepsi Onisat, kunjungan beri."
+faster-whisper small,Microphone (Noir Voix) [MME],17.564,partial,1.146,1.145,6.6,0.174,0.229,"Kodron Minggul Lalu sudah bisa diambil di major resepsionisat, kunjungan berikutnya. Tidak ada pembayaran apalagi."
+faster-whisper small,Microphone (Noir Voix) [MME],19.669,partial,1.25,1.249,8.6,0.145,0.323,"meja resepsionisat, kunjungan berikutnya. Tidak ada pembayaran yang perlu ditransfer lewat telepon hari ini."
+faster-whisper small,Microphone (Noir Voix) [MME],21.239,final,1.221,1.221,8.06,0.151,0.287,"meja resepsionisat, kunjungan berikutnya. Tidak ada pembayaran yang perlu ditransfer lewat telepon hari ini. Terima kasih."

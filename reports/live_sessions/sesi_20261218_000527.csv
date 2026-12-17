@@ -1,0 +1,5 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],8.27,partial,3.254,3.254,1.0,3.254,,Selamat sore!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],15.178,partial,3.53,3.529,7.6,0.464,0.808,saya dari bagian verifikasi keamanan bank. Kami melihat ada percobaan masuk ke aplikasi mobile banking Anda dari perangkat telepon.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],22.356,partial,3.619,3.618,14.46,0.25,0.752,"baru 10 menit lalu. Kami tidak akan meminta kode OTP atau PIN Anda, mohon konfirmasi saja apakah benar Anda baru saja mencoba lho."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],25.754,final,3.399,3.395,11.26,0.302,0.767,"baru 10 menit lalu. Kami tidak akan meminta kode OTP atau PIN Anda, mohon konfirmasi saja apakah benar Anda baru saja mencoba login?"

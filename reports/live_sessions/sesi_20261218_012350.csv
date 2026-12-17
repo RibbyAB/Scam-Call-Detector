@@ -1,0 +1,8 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper medium,Microphone (Noir Voix) [MME],5.932,partial,2.478,2.477,1.0,2.477,cepat,,,"Selamat sorry, isit."
+faster-whisper medium,Microphone (Noir Voix) [MME],8.684,partial,2.803,2.75,3.4,0.809,cepat,,,"sore, saya dari bagian verifikasi keamanan bangkam yang melihat"
+faster-whisper medium,Microphone (Noir Voix) [MME],11.66,partial,2.977,2.973,6.2,0.479,cepat,0.49,0.547,"bank, kami melihat ada percobaan masuk ke aplikasi mobile banking."
+faster-whisper medium,Microphone (Noir Voix) [MME],14.6,partial,2.941,2.937,7.04,0.417,cepat,0.48,0.48,kami melihat ada percobaan masuk ke aplikasi mobile banking Anda dari perangkat baru 10 menit lalu.
+faster-whisper medium,Microphone (Noir Voix) [MME],18.268,partial,3.681,3.666,9.94,0.369,cepat,0.49,0.494,Kami tidak akan mencoba membuat percobaan untuk memperbaiki perangkat baru.
+faster-whisper medium,Microphone (Noir Voix) [MME],21.409,partial,3.143,3.138,6.94,0.452,cepat,0.484,0.484,"meminta kodol OTP atau pinanda, mohon konfirmasi saja apakah bentar."
+faster-whisper medium,Microphone (Noir Voix) [MME],24.402,final,3.378,2.991,7.48,0.4,cepat,0.408,0.408,"meminta kodotp atau pin Anda, mohon konfirmasi saja apakah bentar Anda baru saja mencoba login"

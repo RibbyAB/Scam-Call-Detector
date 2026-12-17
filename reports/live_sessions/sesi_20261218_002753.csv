@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],3.569,partial,0.853,0.853,1.0,0.853,,Selamat sore wep.
+faster-whisper small,Microphone (Noir Voix) [MME],5.48,partial,0.962,0.961,2.8,0.343,0.492,"bapak, saya dari ATB Click ini."
+faster-whisper small,Microphone (Noir Voix) [MME],7.555,partial,1.037,1.036,4.63,0.224,0.37,"atpin kliknik, ingin mengonfirmasi bahwa rinci..."
+faster-whisper small,Microphone (Noir Voix) [MME],9.603,partial,1.055,1.055,5.59,0.189,0.41,.kliqnik ingin mengonfirmasi bahwa ringkian biaya kontrol minggu lalu
+faster-whisper small,Microphone (Noir Voix) [MME],11.668,partial,1.149,1.149,7.23,0.159,0.202,kliknik ingin mengonfirmasi bahwa ringkian biaya control minggu lalu sudah bisa diambil di meja resepsioni.
+faster-whisper small,Microphone (Noir Voix) [MME],13.681,partial,1.162,1.161,9.23,0.126,0.22,kontrol minggu lalu sudah bisa diambil di meja resepsion saat kunjungan berikutnya.
+faster-whisper small,Microphone (Noir Voix) [MME],15.678,partial,1.132,1.131,8.01,0.141,0.262,resepsiun saat kunjungan berikutnya. Tidak ada pembayaran yang perlu ditransfer.
+faster-whisper small,Microphone (Noir Voix) [MME],17.683,partial,1.164,1.163,7.17,0.162,0.259,lewat telepon hari ini. Terima kasih.
+faster-whisper small,Microphone (Noir Voix) [MME],18.665,final,0.981,0.977,3.67,0.266,0.266,lewat telefon hari ini. Terima kasih.

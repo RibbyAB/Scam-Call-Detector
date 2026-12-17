@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],5.963,partial,3.256,3.256,1.0,3.256,cepat,,,"Halo, selamat siya."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],9.275,partial,3.392,3.308,4.2,0.788,cepat,0.456,0.456,siang kami dari trip rekrutmen perusahaan mendapatkan CVN.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],12.682,partial,3.407,3.402,7.3,0.466,cepat,0.51,0.51,CV anda dari platform pencarian kerja kami ingin menjadwal
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],16.092,partial,3.43,3.37,7.78,0.433,cepat,0.434,0.434,yang menjadwalkan wawancara online besok pagi.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],19.568,partial,3.477,3.473,8.05,0.431,cepat,0.428,0.428,ingin menjadwalkan wawancara online besok pagi nanti detail tautan meeting dan formulir konfirmasi kehadirannya
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],23.008,final,3.467,3.436,11.55,0.297,cepat,0.484,0.484,ingin menjadwalkan wawancara online besok pagi nanti detail tautan meeting dan formulir konfirmasi kehadirannya akan kami kirim melalui WhatsApp ya

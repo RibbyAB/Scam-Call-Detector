@@ -1,0 +1,4 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],7.761,partial,3.242,3.242,1.0,3.242,,Selamat siang!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],14.484,partial,3.462,3.462,7.5,0.462,0.212,"Ibu Sarie. Saya dari Klinik Sehat ingin mengonfirmasi jadwal pemeriksaan Yigi Ibu besok hari Jumat, pukul 10."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],21.654,final,3.73,3.73,13.96,0.267,0.145,"Ibu Sarie, saya dari Klinik Sehat ingin mengonfirmasi jadwal pemeriksaan gigi ibu besok hari Jumat pukul 10 pagi dengan dokter Rina. Apakah ibu bisa hadir sesuai jadwal atau perlu kami jadwalkan ulang?"

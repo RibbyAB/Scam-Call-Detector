@@ -1,0 +1,9 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],6.957,partial,1.056,1.055,1.0,1.055,mendalam,,,Halo maapai.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],9.608,partial,1.222,1.22,3.0,0.407,mendalam,0.003,0.003,"maaf, ini saya tolong jangan panik"
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],12.029,partial,1.446,1.445,5.0,0.289,mendalam,0.037,0.037,"maapah ini saya tolong ngejangan panik, saya bersenang selesai kan ditolak dan HP saya"
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],14.648,partial,1.802,1.794,7.1,0.253,mendalam,0.909,0.909,"di tolong adon HP saya jatuh, jadi saya pakai nomor temen dulu"
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],17.266,partial,1.506,1.492,6.82,0.219,mendalam,0.984,0.984,"selesai kan ditolong adon HP saya jatuh, jadi saya pakai nomor temen dulu nah sekarang ini saya di dirikan terpolisi, tapi harus"
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],19.81,partial,1.529,1.526,9.42,0.162,mendalam,0.994,0.994,"kan ditolong adon HP saya jatuh, jadi saya pakai nomor temen dulu nah sekarang ini saya di dirikan terpolisi tapi harus ditembush dulu jadi kalau bisa kirim"
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],22.651,partial,1.722,1.711,11.92,0.144,mendalam,0.996,0.996,temen saya ini
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],26.402,final,4.168,2.562,2.82,0.908,mendalam,0.994,0.994,dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan dikantikan di

@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],3.747,partial,1.172,1.172,1.0,1.172,,
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],6.421,partial,1.363,1.362,3.5,0.389,,Tastastastastas Halo
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],9.316,final,1.742,1.741,6.0,0.29,0.538,"Tuh, tuh, tuh, tuh, hello, wadit tak lagi, Anjing"
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],12.723,partial,1.546,1.545,1.0,1.545,0.433,iya sabar
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],15.585,partial,1.281,1.278,4.1,0.312,0.523,diusah
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],17.148,final,1.563,1.554,5.5,0.283,0.535,diusahbar

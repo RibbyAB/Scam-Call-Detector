@@ -1,0 +1,1685 @@
+id,kondisi,reference,system_output,jenis,kategori
+001,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+001,Baseline (tempo normal),siang,siang,Correct,Kata umum
+001,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+001,Baseline (tempo normal),kami,kami,Correct,Kata umum
+001,Baseline (tempo normal),dari,dari,Correct,Kata umum
+001,Baseline (tempo normal),bank,bang,Substitution,Nama orang / instansi / merek
+001,Baseline (tempo normal),nusantara,nusantara,Correct,Nama orang / instansi / merek
+001,Baseline (tempo normal),bagian,bagian,Correct,Kata umum
+001,Baseline (tempo normal),keamanan,keamanan,Correct,Kata umum
+001,Baseline (tempo normal),ada,ada,Correct,Kata umum
+001,Baseline (tempo normal),transaksi,transaksi,Correct,Kata umum
+001,Baseline (tempo normal),mencurigakan,mencurigakan,Correct,Kata umum
+001,Baseline (tempo normal),di,di,Correct,Partikel / sapaan pendek
+001,Baseline (tempo normal),rekening,rekeni,Substitution,Istilah serapan / asing
+001,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+001,Baseline (tempo normal),,dan,Insertion,Sisipan (tidak ada di acuan)
+001,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+001,Baseline (tempo normal),memblokir,memblokir,Correct,Kata umum
+001,Baseline (tempo normal),transaksi,transaksi,Correct,Kata umum
+001,Baseline (tempo normal),itu,itu,Correct,Kata umum
+001,Baseline (tempo normal),mohon,mohon,Correct,Kata umum
+001,Baseline (tempo normal),sebutkan,sebutkan,Correct,Kata umum
+001,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+001,Baseline (tempo normal),otp,otp,Correct,Istilah serapan / asing
+001,Baseline (tempo normal),yang,yang,Correct,Kata umum
+001,Baseline (tempo normal),baru,baru,Correct,Kata umum
+001,Baseline (tempo normal),saja,saja,Correct,Kata umum
+001,Baseline (tempo normal),masuk,masuk,Correct,Kata umum
+001,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+001,Baseline (tempo normal),ponsel,ponsel,Correct,Kata umum
+001,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+002,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+002,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+002,Tempo cepat,ini,ini,Correct,Kata umum
+002,Tempo cepat,,betul,Insertion,Sisipan (tidak ada di acuan)
+002,Tempo cepat,,gas,Insertion,Sisipan (tidak ada di acuan)
+002,Tempo cepat,petugas,dari,Substitution,Kata umum
+002,Tempo cepat,bank,bank,Correct,Nama orang / instansi / merek
+002,Tempo cepat,,central,Insertion,Sisipan (tidak ada di acuan)
+002,Tempo cepat,sentosa,asia,Substitution,Nama orang / instansi / merek
+002,Tempo cepat,kartu,kartu,Correct,Kata umum
+002,Tempo cepat,atm,atm,Correct,Istilah serapan / asing
+002,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+002,Tempo cepat,akan,akan,Correct,Kata umum
+002,Tempo cepat,kami,kami,Correct,Kata umum
+002,Tempo cepat,blokir,blokin,Substitution,Kata umum
+002,Tempo cepat,hari,hari,Correct,Kata umum
+002,Tempo cepat,ini,ini,Correct,Kata umum
+002,Tempo cepat,jika,jika,Correct,Kata umum
+002,Tempo cepat,tidak,tidak,Correct,Kata umum
+002,Tempo cepat,diverifikasi,di verifikasi,Penulisan terpisah/gabung,Kata umum
+002,Tempo cepat,tolong,tolong,Correct,Kata umum
+002,Tempo cepat,sebutkan,sebutkan,Correct,Kata umum
+002,Tempo cepat,nomor,nomor,Correct,Kata umum
+002,Tempo cepat,kartu,kartu,Correct,Kata umum
+002,Tempo cepat,dan,dan,Correct,Kata umum
+002,Tempo cepat,pin,pin,Correct,Istilah serapan / asing
+002,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+002,Tempo cepat,sekarang,sekarang,Correct,Kata umum
+002,Tempo cepat,supaya,supaya,Correct,Kata umum
+002,Tempo cepat,tidak,tidak,Correct,Kata umum
+002,Tempo cepat,terblokir,terblokir,Correct,Kata umum
+003,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+003,Baseline (tempo normal),pagi,pagi,Correct,Kata umum
+003,Baseline (tempo normal),saya,saya,Correct,Kata umum
+003,Baseline (tempo normal),dari,dari,Correct,Kata umum
+003,Baseline (tempo normal),otoritas,autoritas,Substitution,Nama orang / instansi / merek
+003,Baseline (tempo normal),jasa,jasa,Correct,Nama orang / instansi / merek
+003,Baseline (tempo normal),keuangan,keuangan,Correct,Nama orang / instansi / merek
+003,Baseline (tempo normal),rekening,rekening,Correct,Istilah serapan / asing
+003,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+003,Baseline (tempo normal),terindikasi,terindikasi,Correct,Kata umum
+003,Baseline (tempo normal),pencucian,pencucian,Correct,Kata umum
+003,Baseline (tempo normal),uang,uang,Correct,Kata umum
+003,Baseline (tempo normal),segera,segera,Correct,Kata umum
+003,Baseline (tempo normal),pindahkan,pindahkan,Correct,Kata umum
+003,Baseline (tempo normal),dana,danda,Substitution,Kata umum
+003,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+003,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+003,Baseline (tempo normal),rekening,rekening,Correct,Istilah serapan / asing
+003,Baseline (tempo normal),aman,aman,Correct,Kata umum
+003,Baseline (tempo normal),yang,yang,Correct,Kata umum
+003,Baseline (tempo normal),akan,akan,Correct,Kata umum
+003,Baseline (tempo normal),saya,saya,Correct,Kata umum
+003,Baseline (tempo normal),berikan,berikan,Correct,Kata umum
+003,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+003,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+003,Baseline (tempo normal),rekening,rekening,Correct,Istilah serapan / asing
+003,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+003,Baseline (tempo normal),,akan,Insertion,Sisipan (tidak ada di acuan)
+003,Baseline (tempo normal),dibekukan,dibekukan,Correct,Kata umum
+004,Tempo cepat,pak,pak,Correct,Partikel / sapaan pendek
+004,Tempo cepat,ini,ini,Correct,Kata umum
+004,Tempo cepat,customer,kasyanlas,Substitution,Istilah serapan / asing
+004,Tempo cepat,service,service,Correct,Istilah serapan / asing
+004,Tempo cepat,bank,bang,Substitution,Nama orang / instansi / merek
+004,Tempo cepat,nusantara,nusantara,Correct,Nama orang / instansi / merek
+004,Tempo cepat,ada,ada,Correct,Kata umum
+004,Tempo cepat,perubahan,perubahan,Correct,Kata umum
+004,Tempo cepat,tarif,tarif,Correct,Kata umum
+004,Tempo cepat,transfer,transfer,Correct,Istilah serapan / asing
+004,Tempo cepat,bulanan,berlianan,Substitution,Kata umum
+004,Tempo cepat,menjadi,menjadi,Correct,Kata umum
+004,Tempo cepat,seratus,seratus,Correct,Angka / nominal
+004,Tempo cepat,lima,lima,Correct,Angka / nominal
+004,Tempo cepat,puluh,puluh,Correct,Angka / nominal
+004,Tempo cepat,ribu,ribu,Correct,Angka / nominal
+004,Tempo cepat,,rupiah,Insertion,Sisipan (tidak ada di acuan)
+004,Tempo cepat,,dan,Insertion,Sisipan (tidak ada di acuan)
+004,Tempo cepat,kalau,kalau,Correct,Kata umum
+004,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+004,Tempo cepat,tidak,tidak,Correct,Kata umum
+004,Tempo cepat,setuju,setuju,Correct,Kata umum
+004,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+004,Tempo cepat,harus,harus,Correct,Kata umum
+004,Tempo cepat,memasang,memasang,Correct,Kata umum
+004,Tempo cepat,aplikasi,aplikasi,Correct,Istilah serapan / asing
+004,Tempo cepat,dari,dari,Correct,Kata umum
+004,Tempo cepat,tautan,tautan,Correct,Kata umum
+004,Tempo cepat,yang,yang,Correct,Kata umum
+004,Tempo cepat,saya,saya,Correct,Kata umum
+004,Tempo cepat,kirim,kirim,Correct,Kata umum
+004,Tempo cepat,lewat,melawat,Substitution,Kata umum
+004,Tempo cepat,whatsapp,whatsapp,Correct,Nama orang / instansi / merek
+005,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+005,Tempo cepat,kak,ka,Substitution,Nama orang / instansi / merek
+005,Tempo cepat,ini,ini,Correct,Kata umum
+005,Tempo cepat,dari,dari,Correct,Kata umum
+005,Tempo cepat,bank,bang,Substitution,Istilah serapan / asing
+005,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+005,Tempo cepat,buruan,buruan,Correct,Kata umum
+005,Tempo cepat,kak,ka,Substitution,Nama orang / instansi / merek
+005,Tempo cepat,ada,ada,Correct,Kata umum
+005,Tempo cepat,yang,yang,Correct,Kata umum
+005,Tempo cepat,coba,coba,Correct,Kata umum
+005,Tempo cepat,login,login,Correct,Kata umum
+005,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+005,Tempo cepat,mobile,mobile,Correct,Kata umum
+005,Tempo cepat,,banggi,Insertion,Sisipan (tidak ada di acuan)
+005,Tempo cepat,banking,kaka,Substitution,Istilah serapan / asing
+005,Tempo cepat,kakak,nih,Substitution,Nama orang / instansi / merek
+005,Tempo cepat,cepat,cepat,Correct,Kata umum
+005,Tempo cepat,sebutin,sebutin,Correct,Kata umum
+005,Tempo cepat,kode,kode,Correct,Istilah serapan / asing
+005,Tempo cepat,yang,yang,Correct,Kata umum
+005,Tempo cepat,masuk,masuk,Correct,Kata umum
+005,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+005,Tempo cepat,sms,sms,Correct,Istilah serapan / asing
+005,Tempo cepat,biar,biar,Correct,Kata umum
+005,Tempo cepat,saya,saya,Correct,Kata umum
+005,Tempo cepat,batalin,batalin,Correct,Kata umum
+005,Tempo cepat,nggak,ga,Substitution,Kata umum
+005,Tempo cepat,ada,ada,Correct,Kata umum
+005,Tempo cepat,waktu,waktu,Correct,Kata umum
+005,Tempo cepat,lagi,lagi,Correct,Kata umum
+005,Tempo cepat,nih,nih,Correct,Kata umum
+006,Tempo cepat,selamat,selamat,Correct,Kata umum
+006,Tempo cepat,sore,sore,Correct,Kata umum
+006,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+006,Tempo cepat,kami,kami,Correct,Kata umum
+006,Tempo cepat,dari,dari,Correct,Kata umum
+006,Tempo cepat,tim,tim,Correct,Kata umum
+006,Tempo cepat,kartu,kartu,Correct,Kata umum
+006,Tempo cepat,kredit,kredit,Correct,Istilah serapan / asing
+006,Tempo cepat,bank,bang,Substitution,Nama orang / instansi / merek
+006,Tempo cepat,mandala,mandala,Correct,Nama orang / instansi / merek
+006,Tempo cepat,limit,limit,Correct,Kata umum
+006,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+006,Tempo cepat,naik,naik,Correct,Kata umum
+006,Tempo cepat,jadi,jadi,Correct,Kata umum
+006,Tempo cepat,lima,lima,Correct,Angka / nominal
+006,Tempo cepat,puluh,puluh,Correct,Angka / nominal
+006,Tempo cepat,juta,juta,Correct,Angka / nominal
+006,Tempo cepat,,dan,Insertion,Sisipan (tidak ada di acuan)
+006,Tempo cepat,cukup,cukup,Correct,Kata umum
+006,Tempo cepat,konfirmasi,konfirmasi,Correct,Kata umum
+006,Tempo cepat,nomor,nomor,Correct,Kata umum
+006,Tempo cepat,kartu,kartu,Correct,Kata umum
+006,Tempo cepat,tanggal,tanggal,Correct,Kata umum
+006,Tempo cepat,,kada,Insertion,Sisipan (tidak ada di acuan)
+006,Tempo cepat,kedaluwarsa,lwarsa,Substitution,Kata umum
+006,Tempo cepat,dan,dan,Correct,Kata umum
+006,Tempo cepat,tiga,tiga,Correct,Angka / nominal
+006,Tempo cepat,digit,dikit,Substitution,Kata umum
+006,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+006,Tempo cepat,belakang,belakang,Correct,Kata umum
+006,Tempo cepat,kartu,kartu,Correct,Kata umum
+007,Baseline (tempo normal),pak,pak,Correct,Partikel / sapaan pendek
+007,Baseline (tempo normal),saya,saya,Correct,Kata umum
+007,Baseline (tempo normal),dari,dari,Correct,Kata umum
+007,Baseline (tempo normal),bagian,bagian,Correct,Kata umum
+007,Baseline (tempo normal),it,it,Correct,Partikel / sapaan pendek
+007,Baseline (tempo normal),bank,bang,Substitution,Istilah serapan / asing
+007,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+007,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+007,Baseline (tempo normal),mengalami,mengalami,Correct,Kata umum
+007,Baseline (tempo normal),gangguan,gongguan,Substitution,Kata umum
+007,Baseline (tempo normal),keamanan,keamanan,Correct,Kata umum
+007,Baseline (tempo normal),mohon,mohon,Correct,Kata umum
+007,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+007,Baseline (tempo normal),matikan,matikan,Correct,Kata umum
+007,Baseline (tempo normal),telepon,telefon,Substitution,Kata umum
+007,Baseline (tempo normal),ini,ini,Correct,Kata umum
+007,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+007,Baseline (tempo normal),hubungi,hubungi,Correct,Kata umum
+007,Baseline (tempo normal),pihak,pihak,Correct,Kata umum
+007,Baseline (tempo normal),bank,bang,Substitution,Istilah serapan / asing
+007,Baseline (tempo normal),lain,lain,Correct,Kata umum
+007,Baseline (tempo normal),dan,dan,Correct,Kata umum
+007,Baseline (tempo normal),bacakan,baca kan,Penulisan terpisah/gabung,Kata umum
+007,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+007,Baseline (tempo normal),verifikasi,verifikasi,Correct,Istilah serapan / asing
+007,Baseline (tempo normal),yang,yang,Correct,Kata umum
+007,Baseline (tempo normal),masuk,masuk,Correct,Kata umum
+008,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+008,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+008,Baseline (tempo normal),siang,siang,Correct,Kata umum
+008,Baseline (tempo normal),kami,kami,Correct,Kata umum
+008,Baseline (tempo normal),petugas,bertugas,Substitution,Kata umum
+008,Baseline (tempo normal),bank,bang,Substitution,Nama orang / instansi / merek
+008,Baseline (tempo normal),nusantara,nusantara,Correct,Nama orang / instansi / merek
+008,Baseline (tempo normal),ada,ada,Correct,Kata umum
+008,Baseline (tempo normal),tagihan,tagian,Substitution,Kata umum
+008,Baseline (tempo normal),kartu,kartu,Correct,Kata umum
+008,Baseline (tempo normal),kredit,kredit,Correct,Istilah serapan / asing
+008,Baseline (tempo normal),atas,atas,Correct,Kata umum
+008,Baseline (tempo normal),nama,nama,Correct,Kata umum
+008,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+008,Baseline (tempo normal),yang,yang,Correct,Kata umum
+008,Baseline (tempo normal),belum,belum,Correct,Kata umum
+008,Baseline (tempo normal),dibayar,dibayar,Correct,Kata umum
+008,Baseline (tempo normal),delapan,delapan,Correct,Angka / nominal
+008,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+008,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+008,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+008,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+008,Baseline (tempo normal),merasa,merasa,Correct,Kata umum
+008,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+008,Baseline (tempo normal),pernah,pernah,Correct,Kata umum
+008,Baseline (tempo normal),memakainya,memakainya,Correct,Kata umum
+008,Baseline (tempo normal),silakan,silakan,Correct,Kata umum
+008,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+008,Baseline (tempo normal),jaminan,jaminan,Correct,Kata umum
+008,Baseline (tempo normal),sementara,sementara,Correct,Kata umum
+008,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+008,Baseline (tempo normal),rekening,rekening,Correct,Istilah serapan / asing
+008,Baseline (tempo normal),verifikasi,verifikasi,Correct,Istilah serapan / asing
+008,Baseline (tempo normal),kami,kami,Correct,Kata umum
+009,Baseline (tempo normal),,halo,Insertion,Sisipan (tidak ada di acuan)
+009,Baseline (tempo normal),,ibu,Insertion,Sisipan (tidak ada di acuan)
+009,Baseline (tempo normal),,selamat,Insertion,Sisipan (tidak ada di acuan)
+009,Baseline (tempo normal),bu,sore,Substitution,Partikel / sapaan pendek
+009,Baseline (tempo normal),saya,saya,Correct,Kata umum
+009,Baseline (tempo normal),petugas,petugas,Correct,Kata umum
+009,Baseline (tempo normal),siber,sibar,Substitution,Kata umum
+009,Baseline (tempo normal),yang,yang,Correct,Kata umum
+009,Baseline (tempo normal),bekerja sama,bekerjasama,Penulisan terpisah/gabung,Kata umum
+009,Baseline (tempo normal),dengan,dengan,Correct,Kata umum
+009,Baseline (tempo normal),bank,bang,Substitution,Istilah serapan / asing
+009,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+009,Baseline (tempo normal),rekening,rekening,Correct,Istilah serapan / asing
+009,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+009,Baseline (tempo normal),dipakai,dipakai,Correct,Kata umum
+009,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+009,Baseline (tempo normal),penipuan,penipuan,Correct,Kata umum
+009,Baseline (tempo normal),,dan,Insertion,Sisipan (tidak ada di acuan)
+009,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+009,Baseline (tempo normal),membersihkan,membercikan,Substitution,Kata umum
+009,Baseline (tempo normal),nama,nama,Correct,Kata umum
+009,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+009,Baseline (tempo normal),sebutkan,sebutkan,Correct,Kata umum
+009,Baseline (tempo normal),pin dan,pindan,Penulisan terpisah/gabung,Istilah serapan / asing
+009,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+009,Baseline (tempo normal),otp,otp,Correct,Istilah serapan / asing
+009,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+009,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+009,Baseline (tempo normal),juga,juga,Correct,Kata umum
+010,Tempo cepat,selamat,samasama,Substitution,Kata umum
+010,Tempo cepat,malam,lompah,Substitution,Kata umum
+010,Tempo cepat,pak,,Deletion,Nama orang / instansi / merek
+010,Tempo cepat,kami,kami,Correct,Kata umum
+010,Tempo cepat,dari,dari,Correct,Kata umum
+010,Tempo cepat,bank,bang,Substitution,Nama orang / instansi / merek
+010,Tempo cepat,sentosa,sentosa,Correct,Nama orang / instansi / merek
+010,Tempo cepat,poin,poin,Correct,Kata umum
+010,Tempo cepat,reward,reward,Correct,Kata umum
+010,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+010,Tempo cepat,akan,akan,Correct,Kata umum
+010,Tempo cepat,hangus,hangus,Correct,Kata umum
+010,Tempo cepat,malam,malam,Correct,Kata umum
+010,Tempo cepat,ini,ini,Correct,Kata umum
+010,Tempo cepat,klik,klik,Correct,Kata umum
+010,Tempo cepat,tautan,tautan,Correct,Kata umum
+010,Tempo cepat,yang,yang,Correct,Kata umum
+010,Tempo cepat,kami,kami,Correct,Kata umum
+010,Tempo cepat,kirim,kirim,Correct,Kata umum
+010,Tempo cepat,dan,dan,Correct,Kata umum
+010,Tempo cepat,masukkan,masukkan,Correct,Kata umum
+010,Tempo cepat,username,username,Correct,Kata umum
+010,Tempo cepat,serta,serta,Correct,Kata umum
+010,Tempo cepat,password,password,Correct,Istilah serapan / asing
+010,Tempo cepat,mobile,mobil,Substitution,Kata umum
+010,Tempo cepat,banking,banging,Substitution,Istilah serapan / asing
+010,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+010,Tempo cepat,untuk,untuk,Correct,Kata umum
+010,Tempo cepat,menukarnya,menukarnya,Correct,Kata umum
+011,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+011,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+011,Baseline (tempo normal),nasabah,nasibah,Substitution,Kata umum
+011,Baseline (tempo normal),prioritas,prioritas,Correct,Kata umum
+011,Baseline (tempo normal),ya,ya,Correct,Partikel / sapaan pendek
+011,Baseline (tempo normal),saya,saya,Correct,Kata umum
+011,Baseline (tempo normal),dari,dari,Correct,Kata umum
+011,Baseline (tempo normal),bank,bang,Substitution,Nama orang / instansi / merek
+011,Baseline (tempo normal),mandala,mandala,Correct,Nama orang / instansi / merek
+011,Baseline (tempo normal),,dan,Insertion,Sisipan (tidak ada di acuan)
+011,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+011,Baseline (tempo normal),upgrade,upgrade,Correct,Istilah serapan / asing
+011,Baseline (tempo normal),kartu,kartu,Correct,Kata umum
+011,Baseline (tempo normal),gratis,gratis,Correct,Kata umum
+011,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+011,Baseline (tempo normal),hanya,hanya,Correct,Kata umum
+011,Baseline (tempo normal),perlu,perlu,Correct,Kata umum
+011,Baseline (tempo normal),menyebutkan,menyebutkan,Correct,Kata umum
+011,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+011,Baseline (tempo normal),yang,yang,Correct,Kata umum
+011,Baseline (tempo normal),kami,kami,Correct,Kata umum
+011,Baseline (tempo normal),kirim,kirimkan,Substitution,Kata umum
+011,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+011,Baseline (tempo normal),sms,sms,Correct,Istilah serapan / asing
+011,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+011,Baseline (tempo normal),diberitahukan,diberitahukan,Correct,Kata umum
+011,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+011,Baseline (tempo normal),siapasiapa,siapasiapa,Correct,Kata umum
+011,Baseline (tempo normal),ya,ya,Correct,Partikel / sapaan pendek
+011,Baseline (tempo normal),bu,ibu,Substitution,Nama orang / instansi / merek
+012,Tempo cepat,pak,sorepa,Substitution,Nama orang / instansi / merek
+012,Tempo cepat,ada,ada,Correct,Kata umum
+012,Tempo cepat,pendebetan,pendepetan,Substitution,Kata umum
+012,Tempo cepat,mencurigakan,mencurigakan,Correct,Kata umum
+012,Tempo cepat,,sebesar,Insertion,Sisipan (tidak ada di acuan)
+012,Tempo cepat,dua,dua,Correct,Angka / nominal
+012,Tempo cepat,puluh,puluh,Correct,Angka / nominal
+012,Tempo cepat,juta,juta,Correct,Angka / nominal
+012,Tempo cepat,,rupiah,Insertion,Sisipan (tidak ada di acuan)
+012,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+012,Tempo cepat,rekening,rekening,Correct,Istilah serapan / asing
+012,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+012,Tempo cepat,kami,kami,Correct,Kata umum
+012,Tempo cepat,bantu,bantu,Correct,Kata umum
+012,Tempo cepat,,batu,Insertion,Sisipan (tidak ada di acuan)
+012,Tempo cepat,batalkan,akang,Substitution,Kata umum
+012,Tempo cepat,sekarang,sekarang,Correct,Kata umum
+012,Tempo cepat,,ya,Insertion,Sisipan (tidak ada di acuan)
+012,Tempo cepat,tetapi,tetapi,Correct,Kata umum
+012,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+012,Tempo cepat,harus,harus,Correct,Kata umum
+012,Tempo cepat,memindahkan,memindahkan,Correct,Kata umum
+012,Tempo cepat,saldo,saldo,Correct,Kata umum
+012,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+012,Tempo cepat,rekening,rekening,Correct,Istilah serapan / asing
+012,Tempo cepat,penampung,penampung,Correct,Kata umum
+012,Tempo cepat,sementara,sementara,Correct,Kata umum
+012,Tempo cepat,dulu,dulu,Correct,Kata umum
+012,Tempo cepat,cepat,cepat,Correct,Kata umum
+012,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+012,Tempo cepat,pak,pak,Correct,Nama orang / instansi / merek
+012,Tempo cepat,waktunya,waktunya,Correct,Kata umum
+012,Tempo cepat,tinggal,tinggal,Correct,Kata umum
+012,Tempo cepat,lima,lima,Correct,Angka / nominal
+012,Tempo cepat,menit,menit,Correct,Kata umum
+013,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+013,Baseline (tempo normal),siang,siang,Correct,Kata umum
+013,Baseline (tempo normal),ini,ini,Correct,Kata umum
+013,Baseline (tempo normal),verifikasi,verifikasi,Correct,Istilah serapan / asing
+013,Baseline (tempo normal),dari,dari,Correct,Kata umum
+013,Baseline (tempo normal),bagian,bagian,Correct,Kata umum
+013,Baseline (tempo normal),kepatuhan,kepatuhan,Correct,Kata umum
+013,Baseline (tempo normal),bank,bank,Correct,Istilah serapan / asing
+013,Baseline (tempo normal),data,data,Correct,Istilah serapan / asing
+013,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+013,Baseline (tempo normal),belum,belum,Correct,Kata umum
+013,Baseline (tempo normal),diperbarui,diperbarui,Correct,Kata umum
+013,Baseline (tempo normal),sesuai,sesuai,Correct,Kata umum
+013,Baseline (tempo normal),aturan,arturan,Substitution,Kata umum
+013,Baseline (tempo normal),baru,baru,Correct,Kata umum
+013,Baseline (tempo normal),mohon,mohon,Correct,Kata umum
+013,Baseline (tempo normal),sebutkan,sebutkan,Correct,Kata umum
+013,Baseline (tempo normal),nama,nama,Correct,Kata umum
+013,Baseline (tempo normal),ibu,ibu,Correct,Kata umum
+013,Baseline (tempo normal),kandung,kandung,Correct,Kata umum
+013,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+013,Baseline (tempo normal),ktp,ktp,Correct,Kata umum
+013,Baseline (tempo normal),dan,dan,Correct,Kata umum
+013,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+013,Baseline (tempo normal),otp,otp,Correct,Istilah serapan / asing
+013,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+013,Baseline (tempo normal),pembaruan,pembaruhan,Substitution,Kata umum
+013,Baseline (tempo normal),data,data,Correct,Istilah serapan / asing
+014,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+014,Baseline (tempo normal),kak,kak,Correct,Nama orang / instansi / merek
+014,Baseline (tempo normal),saya,saya,Correct,Kata umum
+014,Baseline (tempo normal),dari,dari,Correct,Kata umum
+014,Baseline (tempo normal),layanan,layanan,Correct,Kata umum
+014,Baseline (tempo normal),pelanggan,pelanggan,Correct,Kata umum
+014,Baseline (tempo normal),bank,bang,Substitution,Istilah serapan / asing
+014,Baseline (tempo normal),biaya,biar,Substitution,Kata umum
+014,Baseline (tempo normal),admin,admin,Correct,Istilah serapan / asing
+014,Baseline (tempo normal),kakak,kakak,Correct,Nama orang / instansi / merek
+014,Baseline (tempo normal),mau,mau,Correct,Kata umum
+014,Baseline (tempo normal),dikembalikan,dikembalikan,Correct,Kata umum
+014,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+014,Baseline (tempo normal),ratus,ratus,Correct,Angka / nominal
+014,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+014,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+014,Baseline (tempo normal),kakak,kalau,Substitution,Nama orang / instansi / merek
+014,Baseline (tempo normal),tinggal,tinggal,Correct,Kata umum
+014,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+014,Baseline (tempo normal),atm,atm,Correct,Istilah serapan / asing
+014,Baseline (tempo normal),terdekat,terdekat,Correct,Kata umum
+014,Baseline (tempo normal),lalu,lalu,Correct,Kata umum
+014,Baseline (tempo normal),ikuti,ikuti,Correct,Kata umum
+014,Baseline (tempo normal),instruksi,instruksi,Correct,Kata umum
+014,Baseline (tempo normal),saya,saya,Correct,Kata umum
+014,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+014,Baseline (tempo normal),telepon,teleponnya,Substitution,Kata umum
+014,Baseline (tempo normal),ya,dan,Substitution,Partikel / sapaan pendek
+014,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+014,Baseline (tempo normal),ditutup,ditutup,Correct,Kata umum
+015,Baseline (tempo normal),pak,halapak,Substitution,Partikel / sapaan pendek
+015,Baseline (tempo normal),kami,kami,Correct,Kata umum
+015,Baseline (tempo normal),dari,dari,Correct,Kata umum
+015,Baseline (tempo normal),otoritas,autoritas,Substitution,Nama orang / instansi / merek
+015,Baseline (tempo normal),jasa,jasa,Correct,Nama orang / instansi / merek
+015,Baseline (tempo normal),keuangan,keuangan,Correct,Nama orang / instansi / merek
+015,Baseline (tempo normal),ada,adalah,Substitution,Kata umum
+015,Baseline (tempo normal),laporan,laporan,Correct,Kata umum
+015,Baseline (tempo normal),bahwa,bahwa,Correct,Kata umum
+015,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+015,Baseline (tempo normal),punya,punya,Correct,Kata umum
+015,Baseline (tempo normal),pinjaman,pinjaman,Correct,Kata umum
+015,Baseline (tempo normal),di,di,Correct,Partikel / sapaan pendek
+015,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+015,Baseline (tempo normal),,illegal,Insertion,Sisipan (tidak ada di acuan)
+015,Baseline (tempo normal),ilegal,dan,Substitution,Kata umum
+015,Baseline (tempo normal),supaya,supaya,Correct,Kata umum
+015,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+015,Baseline (tempo normal),diproses,di proses,Penulisan terpisah/gabung,Kata umum
+015,Baseline (tempo normal),hukum,hukum,Correct,Kata umum
+015,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+015,Baseline (tempo normal),harus,harus,Correct,Kata umum
+015,Baseline (tempo normal),membayar,membaik,Substitution,Kata umum
+015,Baseline (tempo normal),denda,denda,Correct,Kata umum
+015,Baseline (tempo normal),administrasi,administrasi,Correct,Kata umum
+015,Baseline (tempo normal),hari,hari,Correct,Kata umum
+015,Baseline (tempo normal),ini,ini,Correct,Kata umum
+015,Baseline (tempo normal),juga,juga,Correct,Kata umum
+015,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+015,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+016,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+016,Baseline (tempo normal),bu,bu,Correct,Nama orang / instansi / merek
+016,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+016,Baseline (tempo normal),ponsel,ponsel,Correct,Kata umum
+016,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+016,Baseline (tempo normal),terpilih,terpilih,Correct,Kata umum
+016,Baseline (tempo normal),sebagai,sebagai,Correct,Kata umum
+016,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+016,Baseline (tempo normal),undian,undian,Correct,Kata umum
+016,Baseline (tempo normal),tahunan,tahunan,Correct,Kata umum
+016,Baseline (tempo normal),dari,dari,Correct,Kata umum
+016,Baseline (tempo normal),nusantara,nusantara,Correct,Nama orang / instansi / merek
+016,Baseline (tempo normal),mart,marj,Substitution,Nama orang / instansi / merek
+016,Baseline (tempo normal),dengan,dengan,Correct,Kata umum
+016,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+016,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+016,Baseline (tempo normal),puluh,puluh,Correct,Angka / nominal
+016,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+016,Baseline (tempo normal),,ribu,Insertion,Sisipan (tidak ada di acuan)
+016,Baseline (tempo normal),rupiah,rupiah,Correct,Kata umum
+016,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+016,Baseline (tempo normal),pencairan,pencairan,Correct,Kata umum
+016,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+016,Baseline (tempo normal),cukup,cukup,Correct,Kata umum
+016,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+016,Baseline (tempo normal),biaya,biaya,Correct,Kata umum
+016,Baseline (tempo normal),administrasi,administrasi,Correct,Kata umum
+016,Baseline (tempo normal),,sebesar,Insertion,Sisipan (tidak ada di acuan)
+016,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+016,Baseline (tempo normal),ratus,ratus,Correct,Angka / nominal
+016,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+016,Baseline (tempo normal),hari,hari,Correct,Kata umum
+016,Baseline (tempo normal),ini,ini,Correct,Kata umum
+017,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+017,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+017,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+017,Baseline (tempo normal),bapak,bapak,Correct,Kata umum
+017,Baseline (tempo normal),memenangkan,memenangkan,Correct,Kata umum
+017,Baseline (tempo normal),mobil,mobil,Correct,Kata umum
+017,Baseline (tempo normal),dari,dari,Correct,Kata umum
+017,Baseline (tempo normal),program,program,Correct,Kata umum
+017,Baseline (tempo normal),kuis,qi,Substitution,Nama orang / instansi / merek
+017,Baseline (tempo normal),telekomunikasi,telekomunikasi,Correct,Nama orang / instansi / merek
+017,Baseline (tempo normal),sentosa,sentosa,Correct,Nama orang / instansi / merek
+017,Baseline (tempo normal),mohon,mau,Substitution,Kata umum
+017,Baseline (tempo normal),sebutkan,ngecebuka,Substitution,Kata umum
+017,Baseline (tempo normal),nama,nama,Correct,Kata umum
+017,Baseline (tempo normal),lengkap,lengkap,Correct,Kata umum
+017,Baseline (tempo normal),alamat,alamat,Correct,Kata umum
+017,Baseline (tempo normal),dan,dan,Correct,Kata umum
+017,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+017,Baseline (tempo normal),ktp,ktp,Correct,Kata umum
+017,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+017,Baseline (tempo normal),pengurusan,pengursahan,Substitution,Kata umum
+017,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+018,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+018,Baseline (tempo normal),siang,siang,Correct,Kata umum
+018,Baseline (tempo normal),kami,kami,Correct,Kata umum
+018,Baseline (tempo normal),dari,dari,Correct,Kata umum
+018,Baseline (tempo normal),panitia,panitya,Substitution,Kata umum
+018,Baseline (tempo normal),undian,undian,Correct,Kata umum
+018,Baseline (tempo normal),bank,bang,Substitution,Nama orang / instansi / merek
+018,Baseline (tempo normal),mandala,mandala,Correct,Nama orang / instansi / merek
+018,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+018,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+018,Baseline (tempo normal),tabungan,tabungan,Correct,Kata umum
+018,Baseline (tempo normal),emas,emas,Correct,Kata umum
+018,Baseline (tempo normal),senilai,senilai,Correct,Kata umum
+018,Baseline (tempo normal),seratus,seratus,Correct,Angka / nominal
+018,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+018,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+018,Baseline (tempo normal),sebelum,sebelum,Correct,Kata umum
+018,Baseline (tempo normal),diproses,di proses,Penulisan terpisah/gabung,Kata umum
+018,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+018,Baseline (tempo normal),wajib,wajib,Correct,Kata umum
+018,Baseline (tempo normal),membayar,membaik,Substitution,Kata umum
+018,Baseline (tempo normal),pajak,paja,Substitution,Kata umum
+018,Baseline (tempo normal),hadiah,khadia,Substitution,Kata umum
+018,Baseline (tempo normal),sepuluh,sepuluh,Correct,Angka / nominal
+018,Baseline (tempo normal),persen,persen,Correct,Kata umum
+018,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+018,Baseline (tempo normal),rekening,rekaning,Substitution,Istilah serapan / asing
+018,Baseline (tempo normal),kami,kami,Correct,Kata umum
+019,Baseline (tempo normal),kak,kak,Correct,Partikel / sapaan pendek
+019,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+019,Baseline (tempo normal),ya,ya,Correct,Partikel / sapaan pendek
+019,Baseline (tempo normal),kakak,kakak,Correct,Nama orang / instansi / merek
+019,Baseline (tempo normal),,mau,Insertion,Sisipan (tidak ada di acuan)
+019,Baseline (tempo normal),menang,menang,Correct,Kata umum
+019,Baseline (tempo normal),giveaway,giveaway,Correct,Istilah serapan / asing
+019,Baseline (tempo normal),dari,dari,Correct,Kata umum
+019,Baseline (tempo normal),marketplace,marketplace,Correct,Kata umum
+019,Baseline (tempo normal),,belan,Insertion,Sisipan (tidak ada di acuan)
+019,Baseline (tempo normal),,jaku,Insertion,Sisipan (tidak ada di acuan)
+019,Baseline (tempo normal),belanjaku,hadianya,Substitution,Nama orang / instansi / merek
+019,Baseline (tempo normal),hadiahnya,adalah,Substitution,Kata umum
+019,Baseline (tempo normal),ponsel,ponsel,Correct,Kata umum
+019,Baseline (tempo normal),terbaru,terbaru,Correct,Kata umum
+019,Baseline (tempo normal),tinggal,tinggal,Correct,Kata umum
+019,Baseline (tempo normal),bayar,bayar,Correct,Kata umum
+019,Baseline (tempo normal),ongkir,ongkir,Correct,Kata umum
+019,Baseline (tempo normal),dua,dua,Correct,Angka / nominal
+019,Baseline (tempo normal),ratus,ratus,Correct,Angka / nominal
+019,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+019,Baseline (tempo normal),aja,aja,Correct,Kata umum
+019,Baseline (tempo normal),ke,karena,Substitution,Partikel / sapaan pendek
+019,Baseline (tempo normal),rekening,kening,Substitution,Istilah serapan / asing
+019,Baseline (tempo normal),saya,saya,Correct,Kata umum
+019,Baseline (tempo normal),nanti,nanti,Correct,Kata umum
+019,Baseline (tempo normal),langsung,langsung,Correct,Kata umum
+019,Baseline (tempo normal),dikirim,dikirim,Correct,Kata umum
+020,Baseline (tempo normal),,selamat,Insertion,Sisipan (tidak ada di acuan)
+020,Baseline (tempo normal),,siang,Insertion,Sisipan (tidak ada di acuan)
+020,Baseline (tempo normal),bu,ibu,Substitution,Partikel / sapaan pendek
+020,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+020,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+020,Baseline (tempo normal),keluar,keluar,Correct,Kata umum
+020,Baseline (tempo normal),sebagai,sebagai,Correct,Kata umum
+020,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+020,Baseline (tempo normal),pertama,pertama,Correct,Kata umum
+020,Baseline (tempo normal),undian,undian,Correct,Kata umum
+020,Baseline (tempo normal),berhadiah,berhadiah,Correct,Kata umum
+020,Baseline (tempo normal),sepeda,speda,Substitution,Kata umum
+020,Baseline (tempo normal),motor,motor,Correct,Kata umum
+020,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+020,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+020,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+020,Baseline (tempo normal),konfirmasi,konfirmasi,Correct,Kata umum
+020,Baseline (tempo normal),hari,hari,Correct,Kata umum
+020,Baseline (tempo normal),ini,ini,Correct,Kata umum
+020,Baseline (tempo normal),,hadiah,Insertion,Sisipan (tidak ada di acuan)
+020,Baseline (tempo normal),,yang,Insertion,Sisipan (tidak ada di acuan)
+020,Baseline (tempo normal),hadiahnya,di,Substitution,Kata umum
+020,Baseline (tempo normal),dialihkan,alihkan,Substitution,Kata umum
+020,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+020,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+020,Baseline (tempo normal),lain,lain,Correct,Kata umum
+020,Baseline (tempo normal),sebutkan,sebutkan,Correct,Kata umum
+020,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+020,Baseline (tempo normal),yang,yang,Correct,Kata umum
+020,Baseline (tempo normal),kami,kami,Correct,Kata umum
+020,Baseline (tempo normal),kirim,kirim,Correct,Kata umum
+020,Baseline (tempo normal),lewat,melalat,Substitution,Kata umum
+020,Baseline (tempo normal),sms,sms,Correct,Istilah serapan / asing
+021,Baseline (tempo normal),selamat,salamat,Substitution,Kata umum
+021,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+021,Baseline (tempo normal),anda,anda,Correct,Kata umum
+021,Baseline (tempo normal),terpilih,terpilih,Correct,Kata umum
+021,Baseline (tempo normal),menerima,menerima,Correct,Kata umum
+021,Baseline (tempo normal),bantuan,bantuan,Correct,Kata umum
+021,Baseline (tempo normal),dana,dana,Correct,Kata umum
+021,Baseline (tempo normal),sosial,sosial,Correct,Kata umum
+021,Baseline (tempo normal),tiga,tiga,Correct,Angka / nominal
+021,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+021,Baseline (tempo normal),rupiah,rupiah,Correct,Kata umum
+021,Baseline (tempo normal),dari,dari,Correct,Kata umum
+021,Baseline (tempo normal),program,program,Correct,Kata umum
+021,Baseline (tempo normal),pemerintah,pemerintah,Correct,Kata umum
+021,Baseline (tempo normal),cairkan,saherkan,Substitution,Kata umum
+021,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+021,Baseline (tempo normal),cukup,cukup,Correct,Kata umum
+021,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+021,Baseline (tempo normal),biaya,biaya,Correct,Kata umum
+021,Baseline (tempo normal),,aktifasi,Insertion,Sisipan (tidak ada di acuan)
+021,Baseline (tempo normal),aktivasi,sebesar,Substitution,Kata umum
+021,Baseline (tempo normal),seratus,seratus,Correct,Angka / nominal
+021,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+021,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+021,Baseline (tempo normal),dan,dan,Correct,Kata umum
+021,Baseline (tempo normal),kirim,kirim,Correct,Kata umum
+021,Baseline (tempo normal),foto,foto,Correct,Kata umum
+021,Baseline (tempo normal),ktp,ktp,Correct,Kata umum
+021,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+022,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+022,Baseline (tempo normal),ini,ini,Correct,Kata umum
+022,Baseline (tempo normal),dari,dari,Correct,Kata umum
+022,Baseline (tempo normal),toko,toko,Correct,Nama orang / instansi / merek
+022,Baseline (tempo normal),elektronik,electronic,Substitution,Nama orang / instansi / merek
+022,Baseline (tempo normal),jaya,jaya,Correct,Nama orang / instansi / merek
+022,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+022,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+022,Baseline (tempo normal),mendapat,mendapat,Correct,Kata umum
+022,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+022,Baseline (tempo normal),televisi,televisi,Correct,Kata umum
+022,Baseline (tempo normal),hasil,hasil,Correct,Kata umum
+022,Baseline (tempo normal),undian,undian,Correct,Kata umum
+022,Baseline (tempo normal),pelanggan,pelanggan,Correct,Kata umum
+022,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+022,Baseline (tempo normal),mengambilnya,mengambilnya,Correct,Kata umum
+022,Baseline (tempo normal),klik,klik,Correct,Kata umum
+022,Baseline (tempo normal),tautan,tautan,Correct,Kata umum
+022,Baseline (tempo normal),yang,yang,Correct,Kata umum
+022,Baseline (tempo normal),saya,saya,Correct,Kata umum
+022,Baseline (tempo normal),kirim,kirim,Correct,Kata umum
+022,Baseline (tempo normal),dan,dan,Correct,Kata umum
+022,Baseline (tempo normal),isi,isi,Correct,Kata umum
+022,Baseline (tempo normal),data,data,Correct,Istilah serapan / asing
+022,Baseline (tempo normal),kartu,kartu,Correct,Kata umum
+022,Baseline (tempo normal),debit,debit,Correct,Istilah serapan / asing
+022,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+022,Baseline (tempo normal),sebagai,sebagai,Correct,Kata umum
+022,Baseline (tempo normal),jaminan,jaminan,Correct,Kata umum
+023,Baseline (tempo normal),bu,bu,Correct,Partikel / sapaan pendek
+023,Baseline (tempo normal),saya,saya,Correct,Kata umum
+023,Baseline (tempo normal),dari,dari,Correct,Kata umum
+023,Baseline (tempo normal),kantor,kantor,Correct,Kata umum
+023,Baseline (tempo normal),pos,pus,Substitution,Kata umum
+023,Baseline (tempo normal),pusat,pusat,Correct,Kata umum
+023,Baseline (tempo normal),ada,ada,Correct,Kata umum
+023,Baseline (tempo normal),kiriman,kiriman,Correct,Kata umum
+023,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+023,Baseline (tempo normal),luar,luar,Correct,Kata umum
+023,Baseline (tempo normal),negeri,negeri,Correct,Kata umum
+023,Baseline (tempo normal),atas,atas,Correct,Kata umum
+023,Baseline (tempo normal),nama,nama,Correct,Kata umum
+023,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+023,Baseline (tempo normal),senilai,senilai,Correct,Kata umum
+023,Baseline (tempo normal),ratusan,ratusan,Correct,Kata umum
+023,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+023,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+023,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+023,Baseline (tempo normal),harus,harus,Correct,Kata umum
+023,Baseline (tempo normal),membayar,membayar,Correct,Kata umum
+023,Baseline (tempo normal),bea,bayar,Substitution,Kata umum
+023,Baseline (tempo normal),cukai,cukai,Correct,Kata umum
+023,Baseline (tempo normal),dua,dua,Correct,Angka / nominal
+023,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+023,Baseline (tempo normal),dulu,dulu,Correct,Kata umum
+023,Baseline (tempo normal),supaya,supaya,Correct,Kata umum
+023,Baseline (tempo normal),barangnya,barangnya,Correct,Kata umum
+023,Baseline (tempo normal),,bisa,Insertion,Sisipan (tidak ada di acuan)
+023,Baseline (tempo normal),dilepas,dilepas,Correct,Kata umum
+024,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+024,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+024,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+024,Baseline (tempo normal),memenangkan,memenangkan,Correct,Kata umum
+024,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+024,Baseline (tempo normal),umrah,umrah,Correct,Kata umum
+024,Baseline (tempo normal),gratis,gratis,Correct,Kata umum
+024,Baseline (tempo normal),dari,dari,Correct,Kata umum
+024,Baseline (tempo normal),travel,travel,Correct,Kata umum
+024,Baseline (tempo normal),barokah,baroka,Substitution,Nama orang / instansi / merek
+024,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+024,Baseline (tempo normal),beri,beli,Substitution,Kata umum
+024,Baseline (tempo normal),tahu,tahu,Correct,Kata umum
+024,Baseline (tempo normal),keluarga,keluarga,Correct,Kata umum
+024,Baseline (tempo normal),dulu,dulu,Correct,Kata umum
+024,Baseline (tempo normal),supaya,supaya,Correct,Kata umum
+024,Baseline (tempo normal),,hadiah,Insertion,Sisipan (tidak ada di acuan)
+024,Baseline (tempo normal),hadiahnya,yang,Substitution,Kata umum
+024,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+024,Baseline (tempo normal),hangus,hangus,Correct,Kata umum
+024,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+024,Baseline (tempo normal),bayar,bayar,Correct,Kata umum
+024,Baseline (tempo normal),biaya,beya,Substitution,Kata umum
+024,Baseline (tempo normal),pendaftaran,pendaftaran,Correct,Kata umum
+024,Baseline (tempo normal),,sebesar,Insertion,Sisipan (tidak ada di acuan)
+024,Baseline (tempo normal),tiga,tiga,Correct,Angka / nominal
+024,Baseline (tempo normal),ratus,ratus,Correct,Angka / nominal
+024,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+024,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+025,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+025,Baseline (tempo normal),kak,kak,Correct,Nama orang / instansi / merek
+025,Baseline (tempo normal),kartu,kartu,Correct,Kata umum
+025,Baseline (tempo normal),sim,sim,Correct,Kata umum
+025,Baseline (tempo normal),kakak,kakak,Correct,Nama orang / instansi / merek
+025,Baseline (tempo normal),terpilih,terpilih,Correct,Kata umum
+025,Baseline (tempo normal),dapat,dapat,Correct,Kata umum
+025,Baseline (tempo normal),bonus,bonus,Correct,Kata umum
+025,Baseline (tempo normal),pulsa,pusa,Substitution,Kata umum
+025,Baseline (tempo normal),satu,satu,Correct,Angka / nominal
+025,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+025,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+025,Baseline (tempo normal),dari,dari,Correct,Kata umum
+025,Baseline (tempo normal),operator,operator,Correct,Kata umum
+025,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+025,Baseline (tempo normal),,claim,Insertion,Sisipan (tidak ada di acuan)
+025,Baseline (tempo normal),klaim,tersebut,Substitution,Kata umum
+025,Baseline (tempo normal),sebutkan,sebutkan,Correct,Kata umum
+025,Baseline (tempo normal),kode verifikasi,kodeverifikasi,Penulisan terpisah/gabung,Istilah serapan / asing
+025,Baseline (tempo normal),yang,yang,Correct,Kata umum
+025,Baseline (tempo normal),masuk,masuk,Correct,Kata umum
+025,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+025,Baseline (tempo normal),whatsapp,whatsapp,Correct,Nama orang / instansi / merek
+025,Baseline (tempo normal),kakak,kakak,Correct,Nama orang / instansi / merek
+025,Baseline (tempo normal),ya,ya,Correct,Partikel / sapaan pendek
+026,Baseline (tempo normal),pak,pak,Correct,Partikel / sapaan pendek
+026,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+026,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+026,Baseline (tempo normal),jadi,jadi,Correct,Kata umum
+026,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+026,Baseline (tempo normal),cabutan,cabutan,Correct,Kata umum
+026,Baseline (tempo normal),berhadiah,berhadiah,Correct,Kata umum
+026,Baseline (tempo normal),tujuh,tujuh,Correct,Angka / nominal
+026,Baseline (tempo normal),puluh,puluh,Correct,Angka / nominal
+026,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+026,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+026,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+026,Baseline (tempo normal),dari,dari,Correct,Kata umum
+026,Baseline (tempo normal),supermarket,supermakat,Substitution,Nama orang / instansi / merek
+026,Baseline (tempo normal),sejahtera,sejatrah,Substitution,Nama orang / instansi / merek
+026,Baseline (tempo normal),hadiah,hadiah,Correct,Kata umum
+026,Baseline (tempo normal),hanya,hanya,Correct,Kata umum
+026,Baseline (tempo normal),bisa,bisa,Correct,Kata umum
+026,Baseline (tempo normal),diambil,diambil,Correct,Kata umum
+026,Baseline (tempo normal),lewat,laut,Substitution,Kata umum
+026,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+026,Baseline (tempo normal),jadi,jadi,Correct,Kata umum
+026,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+026,Baseline (tempo normal),bayar,bayar,Correct,Kata umum
+026,Baseline (tempo normal),biaya,biar,Substitution,Kata umum
+026,Baseline (tempo normal),pengiriman,pengliman,Substitution,Kata umum
+026,Baseline (tempo normal),dulu,duluz,Substitution,Kata umum
+026,Baseline (tempo normal),seratus,seratus,Correct,Angka / nominal
+026,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+026,Baseline (tempo normal),puluh,puluh,Correct,Angka / nominal
+026,Baseline (tempo normal),ribu,ribu,Correct,Angka / nominal
+026,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+027,Baseline (tempo normal),selamat,sama,Substitution,Kata umum
+027,Baseline (tempo normal),sore,suaribu,Substitution,Kata umum
+027,Baseline (tempo normal),bu,,Deletion,Nama orang / instansi / merek
+027,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+027,Baseline (tempo normal),terpilih,terpilih,Correct,Kata umum
+027,Baseline (tempo normal),jadi,jadi,Correct,Kata umum
+027,Baseline (tempo normal),penerima,penerima,Correct,Kata umum
+027,Baseline (tempo normal),beasiswa,biasiswa,Substitution,Kata umum
+027,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+027,Baseline (tempo normal),anak,anak,Correct,Kata umum
+027,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+027,Baseline (tempo normal),dari,dari,Correct,Kata umum
+027,Baseline (tempo normal),yayasan,yaihan,Substitution,Kata umum
+027,Baseline (tempo normal),pendidikan,penidikan,Substitution,Kata umum
+027,Baseline (tempo normal),syaratnya,syaratnya,Correct,Kata umum
+027,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+027,Baseline (tempo normal),hanya,hanya,Correct,Kata umum
+027,Baseline (tempo normal),perlu,perlu,Correct,Kata umum
+027,Baseline (tempo normal),membayar,membalik,Substitution,Kata umum
+027,Baseline (tempo normal),biaya,biayas,Substitution,Kata umum
+027,Baseline (tempo normal),seleksi,vaksin,Substitution,Kata umum
+027,Baseline (tempo normal),satu,satu,Correct,Angka / nominal
+027,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+027,Baseline (tempo normal),hari,hari,Correct,Kata umum
+027,Baseline (tempo normal),ini,ini,Correct,Kata umum
+027,Baseline (tempo normal),juga,juga,Correct,Kata umum
+028,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+028,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+028,Baseline (tempo normal),kami,kami,Correct,Kata umum
+028,Baseline (tempo normal),dari,dari,Correct,Kata umum
+028,Baseline (tempo normal),panitia,panitya,Substitution,Kata umum
+028,Baseline (tempo normal),undian,union,Substitution,Kata umum
+028,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+028,Baseline (tempo normal),,dometkung,Insertion,Sisipan (tidak ada di acuan)
+028,Baseline (tempo normal),dompetku,dan,Substitution,Nama orang / instansi / merek
+028,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+028,Baseline (tempo normal),menang,menang,Correct,Kata umum
+028,Baseline (tempo normal),cashback,cashback,Correct,Istilah serapan / asing
+028,Baseline (tempo normal),,sebesar,Insertion,Sisipan (tidak ada di acuan)
+028,Baseline (tempo normal),sepuluh,sepuluh,Correct,Angka / nominal
+028,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+028,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+028,Baseline (tempo normal),silakan,silahkan,Substitution,Kata umum
+028,Baseline (tempo normal),login,login,Correct,Kata umum
+028,Baseline (tempo normal),lewat,lewatautan,Substitution,Kata umum
+028,Baseline (tempo normal),tautan,,Deletion,Kata umum
+028,Baseline (tempo normal),ini,ini,Correct,Kata umum
+028,Baseline (tempo normal),dan,dan,Correct,Kata umum
+028,Baseline (tempo normal),masukkan,masukkan,Correct,Kata umum
+028,Baseline (tempo normal),pin,pin,Correct,Istilah serapan / asing
+028,Baseline (tempo normal),dompet,domet,Substitution,Kata umum
+028,Baseline (tempo normal),digital,digital,Correct,Kata umum
+028,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+028,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+028,Baseline (tempo normal),menerimanya,menerimanya,Correct,Kata umum
+029,Baseline (tempo normal),,halo,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),kak,kak,Correct,Partikel / sapaan pendek
+029,Baseline (tempo normal),,mau,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),,mengingatkan,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),,bahwa,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),ini,ini,Correct,Kata umum
+029,Baseline (tempo normal),,adalah,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),giveaway,giveaway,Correct,Istilah serapan / asing
+029,Baseline (tempo normal),terakhir,terakhir,Correct,Kata umum
+029,Baseline (tempo normal),hari,hari,Correct,Kata umum
+029,Baseline (tempo normal),ini,ini,Correct,Kata umum
+029,Baseline (tempo normal),,dan,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),kakak,kakak,Correct,Kata umum
+029,Baseline (tempo normal),,merupakan,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),pemenang,pemenang,Correct,Kata umum
+029,Baseline (tempo normal),voucher,voucher,Correct,Istilah serapan / asing
+029,Baseline (tempo normal),belanja,belanja,Correct,Kata umum
+029,Baseline (tempo normal),,sebecar,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),lima,lima,Correct,Angka / nominal
+029,Baseline (tempo normal),juta,juta,Correct,Angka / nominal
+029,Baseline (tempo normal),,rupiah,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),cepat,cepat,Correct,Kata umum
+029,Baseline (tempo normal),konfirmasi,konfirmasi,Correct,Kata umum
+029,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+029,Baseline (tempo normal),kirim,kirim,Correct,Kata umum
+029,Baseline (tempo normal),nomor,nomor,Correct,Kata umum
+029,Baseline (tempo normal),,ke,Insertion,Sisipan (tidak ada di acuan)
+029,Baseline (tempo normal),rekening,nih,Substitution,Istilah serapan / asing
+029,Baseline (tempo normal),dan,dan,Correct,Kata umum
+029,Baseline (tempo normal),kode,kode,Correct,Istilah serapan / asing
+029,Baseline (tempo normal),otp,otp,Correct,Istilah serapan / asing
+029,Baseline (tempo normal),sebelum,sebelum,Correct,Kata umum
+029,Baseline (tempo normal),hadiahnya,hadiahnya,Correct,Kata umum
+029,Baseline (tempo normal),hangus,hangus,Correct,Kata umum
+030,Tempo cepat,selamat,selamat,Correct,Kata umum
+030,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+030,Tempo cepat,dalam,dalam,Correct,Kata umum
+030,Tempo cepat,rangka,rangkaulantan,Substitution,Kata umum
+030,Tempo cepat,ulang,,Deletion,Kata umum
+030,Tempo cepat,tahun,,Deletion,Kata umum
+030,Tempo cepat,perusahaan,perusahaan,Correct,Kata umum
+030,Tempo cepat,kami,kami,Correct,Kata umum
+030,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+030,Tempo cepat,terpilih,terpilih,Correct,Kata umum
+030,Tempo cepat,menerima,menerima,Correct,Kata umum
+030,Tempo cepat,emas,emas,Correct,Kata umum
+030,Tempo cepat,,sebentar,Insertion,Sisipan (tidak ada di acuan)
+030,Tempo cepat,lima,lima,Correct,Angka / nominal
+030,Tempo cepat,puluh,puluh,Correct,Angka / nominal
+030,Tempo cepat,gram,gram,Correct,Kata umum
+030,Tempo cepat,,dan,Insertion,Sisipan (tidak ada di acuan)
+030,Tempo cepat,untuk,untuk,Correct,Kata umum
+030,Tempo cepat,pengiriman,pengiriman,Correct,Kata umum
+030,Tempo cepat,aman,aman,Correct,Kata umum
+030,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+030,Tempo cepat,wajib,wajib,Correct,Kata umum
+030,Tempo cepat,transfer,transfer,Correct,Istilah serapan / asing
+030,Tempo cepat,asuransi,asuransi,Correct,Kata umum
+030,Tempo cepat,dua,dua,Correct,Angka / nominal
+030,Tempo cepat,ratus,ratus,Correct,Angka / nominal
+030,Tempo cepat,ribu,ribu,Correct,Angka / nominal
+030,Tempo cepat,,rupiah,Insertion,Sisipan (tidak ada di acuan)
+030,Tempo cepat,dan,dan,Correct,Kata umum
+030,Tempo cepat,ini,ini,Correct,Kata umum
+030,Tempo cepat,rahasia,rahasia,Correct,Kata umum
+030,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+030,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+030,Tempo cepat,,dan,Insertion,Sisipan (tidak ada di acuan)
+030,Tempo cepat,jangan,jangan,Correct,Kata umum
+030,Tempo cepat,bilang,bilang,Correct,Kata umum
+030,Tempo cepat,siapasiapa,siapasiapa,Correct,Kata umum
+031,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+031,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+031,Baseline (tempo normal),menunggak,mendungang,Substitution,Kata umum
+031,Baseline (tempo normal),tiga,tiga,Correct,Angka / nominal
+031,Baseline (tempo normal),hari,hari,Correct,Kata umum
+031,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+031,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+031,Baseline (tempo normal),dilunasi,dilunasi,Correct,Kata umum
+031,Baseline (tempo normal),hari,hari,Correct,Kata umum
+031,Baseline (tempo normal),ini,ini,Correct,Kata umum
+031,Baseline (tempo normal),kami,kami,Correct,Kata umum
+031,Baseline (tempo normal),sebarkan,sebarkan,Correct,Kata umum
+031,Baseline (tempo normal),data,data,Correct,Istilah serapan / asing
+031,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+031,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+031,Baseline (tempo normal),seluruh,seluruh,Correct,Kata umum
+031,Baseline (tempo normal),kontak,kontak,Correct,Kata umum
+031,Baseline (tempo normal),di,di,Correct,Partikel / sapaan pendek
+031,Baseline (tempo normal),ponsel,ponsel,Correct,Kata umum
+031,Baseline (tempo normal),anda,anda,Correct,Nama orang / instansi / merek
+032,Baseline (tempo normal),heh,hei,Substitution,Kata umum
+032,Baseline (tempo normal),mana,mana,Correct,Kata umum
+032,Baseline (tempo normal),uang,wampir,Substitution,Kata umum
+032,Baseline (tempo normal),pinjaman,zaman,Substitution,Kata umum
+032,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+032,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+032,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+032,Baseline (tempo normal),,di,Insertion,Sisipan (tidak ada di acuan)
+032,Baseline (tempo normal),jatuh,jatuh,Correct,Kata umum
+032,Baseline (tempo normal),tempo,temponya,Substitution,Kata umum
+032,Baseline (tempo normal),kami,kami,Correct,Kata umum
+032,Baseline (tempo normal),tahu,tahu,Correct,Kata umum
+032,Baseline (tempo normal),alamat,alamat,Correct,Kata umum
+032,Baseline (tempo normal),rumah,rumah,Correct,Kata umum
+032,Baseline (tempo normal),dan,dan,Correct,Kata umum
+032,Baseline (tempo normal),tempat,tempat,Correct,Kata umum
+032,Baseline (tempo normal),kerja,kerja,Correct,Kata umum
+032,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+032,Baseline (tempo normal),bayar,beir,Substitution,Kata umum
+032,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+032,Baseline (tempo normal),atau,atau,Correct,Kata umum
+032,Baseline (tempo normal),kami,kami,Correct,Kata umum
+032,Baseline (tempo normal),datangi,datangi,Correct,Kata umum
+033,Tempo cepat,selamat,salam,Substitution,Kata umum
+033,Tempo cepat,siang bu,siangbu,Penulisan terpisah/gabung,Kata umum
+033,Tempo cepat,saya,saya,Correct,Kata umum
+033,Tempo cepat,dari,dari,Correct,Kata umum
+033,Tempo cepat,bagian,bagian,Correct,Kata umum
+033,Tempo cepat,penagihan,penegahan,Substitution,Kata umum
+033,Tempo cepat,dana,dan,Substitution,Nama orang / instansi / merek
+033,Tempo cepat,cepat,acepat,Substitution,Nama orang / instansi / merek
+033,Tempo cepat,foto,foto,Correct,Kata umum
+033,Tempo cepat,ktp,ktp,Correct,Kata umum
+033,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+033,Tempo cepat,,juga,Insertion,Sisipan (tidak ada di acuan)
+033,Tempo cepat,sudah,sudah,Correct,Kata umum
+033,Tempo cepat,kami,kami,Correct,Kata umum
+033,Tempo cepat,pasang,pasang,Correct,Kata umum
+033,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+033,Tempo cepat,grup,grup,Correct,Kata umum
+033,Tempo cepat,dan,dan,Correct,Kata umum
+033,Tempo cepat,keluarga,keluarga,Correct,Kata umum
+033,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+033,Tempo cepat,akan,akan,Correct,Kata umum
+033,Tempo cepat,kami,kami,Correct,Kata umum
+033,Tempo cepat,hubungi,hubungi,Correct,Kata umum
+033,Tempo cepat,satu,satu,Correct,Angka / nominal
+033,Tempo cepat,per,per,Correct,Kata umum
+033,Tempo cepat,satu,satu,Correct,Angka / nominal
+033,Tempo cepat,kalau,kalau,Correct,Kata umum
+033,Tempo cepat,tagihan,tajian,Substitution,Kata umum
+033,Tempo cepat,dua,dua,Correct,Angka / nominal
+033,Tempo cepat,juta,juta,Correct,Angka / nominal
+033,Tempo cepat,,ini,Insertion,Sisipan (tidak ada di acuan)
+033,Tempo cepat,tidak,tidak,Correct,Kata umum
+033,Tempo cepat,lunas,dilunasih,Substitution,Kata umum
+033,Tempo cepat,sore,sore,Correct,Kata umum
+033,Tempo cepat,ini,ini,Correct,Kata umum
+034,Tempo cepat,pak,pak,Correct,Partikel / sapaan pendek
+034,Tempo cepat,pinjaman,pinjaman,Correct,Kata umum
+034,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+034,Tempo cepat,tiga,tiga,Correct,Angka / nominal
+034,Tempo cepat,ratus,ratus,Correct,Angka / nominal
+034,Tempo cepat,ribu,ribu,Correct,Angka / nominal
+034,Tempo cepat,sekarang,sekarang,Correct,Kata umum
+034,Tempo cepat,jadi,jadi,Correct,Kata umum
+034,Tempo cepat,empat,empat,Correct,Angka / nominal
+034,Tempo cepat,juta,juta,Correct,Angka / nominal
+034,Tempo cepat,karena,karena,Correct,Kata umum
+034,Tempo cepat,denda,denda,Correct,Kata umum
+034,Tempo cepat,kalau,kalau,Correct,Kata umum
+034,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+034,Tempo cepat,tidak,tidak,Correct,Kata umum
+034,Tempo cepat,transfer,transfer,Correct,Istilah serapan / asing
+034,Tempo cepat,hari,hari,Correct,Kata umum
+034,Tempo cepat,ini,ini,Correct,Kata umum
+034,Tempo cepat,kami,kami,Correct,Kata umum
+034,Tempo cepat,,akan,Insertion,Sisipan (tidak ada di acuan)
+034,Tempo cepat,laporkan,naporkan,Substitution,Kata umum
+034,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+034,Tempo cepat,atasan,atasan,Correct,Kata umum
+034,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+035,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+035,Baseline (tempo normal),pikir,pikir,Correct,Kata umum
+035,Baseline (tempo normal),bisa,bisa,Correct,Kata umum
+035,Baseline (tempo normal),kabur,kabur,Correct,Kata umum
+035,Baseline (tempo normal),kami,kamu,Substitution,Kata umum
+035,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+035,Baseline (tempo normal),punya,punya,Correct,Kata umum
+035,Baseline (tempo normal),semua,semua,Correct,Kata umum
+035,Baseline (tempo normal),kontak,kontak,Correct,Kata umum
+035,Baseline (tempo normal),teman,teman,Correct,Kata umum
+035,Baseline (tempo normal),dan,dan,Correct,Kata umum
+035,Baseline (tempo normal),,keluarga,Insertion,Sisipan (tidak ada di acuan)
+035,Baseline (tempo normal),keluargamu,kamu,Substitution,Kata umum
+035,Baseline (tempo normal),satu,satu,Correct,Angka / nominal
+035,Baseline (tempo normal),jam,jam,Correct,Kata umum
+035,Baseline (tempo normal),lagi,lagi,Correct,Kata umum
+035,Baseline (tempo normal),mereka,mereka,Correct,Kata umum
+035,Baseline (tempo normal),akan,akan,Correct,Kata umum
+035,Baseline (tempo normal),menerima,menerima,Correct,Kata umum
+035,Baseline (tempo normal),pesan,pesan,Correct,Kata umum
+035,Baseline (tempo normal),bahwa,bahwa,Correct,Kata umum
+035,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+035,Baseline (tempo normal),penipu,penipu,Correct,Kata umum
+036,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+036,Baseline (tempo normal),kak,kak,Correct,Nama orang / instansi / merek
+036,Baseline (tempo normal),ini,ini,Correct,Kata umum
+036,Baseline (tempo normal),dari,dari,Correct,Kata umum
+036,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+036,Baseline (tempo normal),pinjaman,pinjaman,Correct,Kata umum
+036,Baseline (tempo normal),uang,uang,Correct,Nama orang / instansi / merek
+036,Baseline (tempo normal),kilat,kilat,Correct,Nama orang / instansi / merek
+036,Baseline (tempo normal),kakak,kakak,Correct,Kata umum
+036,Baseline (tempo normal),punya,punya,Correct,Kata umum
+036,Baseline (tempo normal),tagihan,tagihan,Correct,Kata umum
+036,Baseline (tempo normal),jatuh,jatuh,Correct,Kata umum
+036,Baseline (tempo normal),tempo,tempok,Substitution,Kata umum
+036,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+036,Baseline (tempo normal),mau,mau,Correct,Kata umum
+036,Baseline (tempo normal),bayar,bayar,Correct,Kata umum
+036,Baseline (tempo normal),dulu,dulu,Correct,Kata umum
+036,Baseline (tempo normal),biaya,biaya,Correct,Kata umum
+036,Baseline (tempo normal),perpanjangan,perpanjangan,Correct,Kata umum
+036,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+036,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+036,Baseline (tempo normal),ke rekening,kerekening,Penulisan terpisah/gabung,Partikel / sapaan pendek
+036,Baseline (tempo normal),pribadi,pribadi,Correct,Kata umum
+036,Baseline (tempo normal),saya,saya,Correct,Kata umum
+036,Baseline (tempo normal),nanti,nanti,Correct,Kata umum
+036,Baseline (tempo normal),tagihannya,tagihannya,Correct,Kata umum
+036,Baseline (tempo normal),kami,kami,Correct,Kata umum
+036,Baseline (tempo normal),tahan,tahan,Correct,Kata umum
+037,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+037,Baseline (tempo normal),sore,sore,Correct,Kata umum
+037,Baseline (tempo normal),kami,kami,Correct,Kata umum
+037,Baseline (tempo normal),tim,tim,Correct,Kata umum
+037,Baseline (tempo normal),hukum,hukum,Correct,Kata umum
+037,Baseline (tempo normal),dana,dan,Substitution,Nama orang / instansi / merek
+037,Baseline (tempo normal),cepat,najepat,Substitution,Nama orang / instansi / merek
+037,Baseline (tempo normal),anda,ada,Substitution,Kata umum
+037,Baseline (tempo normal),akan,akan,Correct,Kata umum
+037,Baseline (tempo normal),kami,kami,Correct,Kata umum
+037,Baseline (tempo normal),laporkan,laporkan,Correct,Kata umum
+037,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+037,Baseline (tempo normal),polisi,polisi,Correct,Kata umum
+037,Baseline (tempo normal),atas,atas,Correct,Kata umum
+037,Baseline (tempo normal),penggelapan,menggelapan,Substitution,Kata umum
+037,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+037,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+037,Baseline (tempo normal),membayar,membayar,Correct,Kata umum
+037,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+037,Baseline (tempo normal),juga,juga,Correct,Kata umum
+037,Baseline (tempo normal),ini,ini,Correct,Kata umum
+037,Baseline (tempo normal),,merupakan,Insertion,Sisipan (tidak ada di acuan)
+037,Baseline (tempo normal),peringatan,peningatan,Substitution,Kata umum
+037,Baseline (tempo normal),terakhir,terakhir,Correct,Kata umum
+038,Tempo cepat,bu,bu,Correct,Partikel / sapaan pendek
+038,Tempo cepat,anak,anak,Correct,Kata umum
+038,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+038,Tempo cepat,meminjam,memijam,Substitution,Kata umum
+038,Tempo cepat,uang,muang,Substitution,Kata umum
+038,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+038,Tempo cepat,aplikasi,aplikasi,Correct,Istilah serapan / asing
+038,Tempo cepat,kami,kami,Correct,Kata umum
+038,Tempo cepat,dan,dan,Correct,Kata umum
+038,Tempo cepat,menjadikan,menjadikan,Correct,Kata umum
+038,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+038,Tempo cepat,,sebagai,Insertion,Sisipan (tidak ada di acuan)
+038,Tempo cepat,penjamin,penjamin,Correct,Kata umum
+038,Tempo cepat,kalau,kalau,Correct,Kata umum
+038,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+038,Tempo cepat,tidak,tidak,Correct,Kata umum
+038,Tempo cepat,,lalu,Insertion,Sisipan (tidak ada di acuan)
+038,Tempo cepat,melunasi,nasi,Substitution,Kata umum
+038,Tempo cepat,lima,lima,Correct,Angka / nominal
+038,Tempo cepat,juta,juta,Correct,Angka / nominal
+038,Tempo cepat,hari,hari,Correct,Kata umum
+038,Tempo cepat,ini,ini,Correct,Kata umum
+038,Tempo cepat,kami,kami,Correct,Kata umum
+038,Tempo cepat,umumkan,umumkan,Correct,Kata umum
+038,Tempo cepat,ke,ketetangan,Substitution,Partikel / sapaan pendek
+038,Tempo cepat,tetangga,,Deletion,Kata umum
+038,Tempo cepat,dan,dan,Correct,Kata umum
+038,Tempo cepat,di,ke,Substitution,Partikel / sapaan pendek
+038,Tempo cepat,media,media,Correct,Kata umum
+038,Tempo cepat,sosial,sosial,Correct,Kata umum
+039,Baseline (tempo normal),heh,hei,Substitution,Kata umum
+039,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+039,Baseline (tempo normal),purapura,purapura,Correct,Kata umum
+039,Baseline (tempo normal),,gak,Insertion,Sisipan (tidak ada di acuan)
+039,Baseline (tempo normal),nggak,tau,Substitution,Kata umum
+039,Baseline (tempo normal),tahu,deh,Substitution,Kata umum
+039,Baseline (tempo normal),utang,utang,Correct,Kata umum
+039,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+039,Baseline (tempo normal),sudah,udah,Substitution,Kata umum
+039,Baseline (tempo normal),sebulan,sebulan,Correct,Kata umum
+039,Baseline (tempo normal),foto,foto,Correct,Kata umum
+039,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+039,Baseline (tempo normal),sudah,udah,Substitution,Kata umum
+039,Baseline (tempo normal),kami,kami,Correct,Kata umum
+039,Baseline (tempo normal),edit,edit,Correct,Kata umum
+039,Baseline (tempo normal),dan,dan,Correct,Kata umum
+039,Baseline (tempo normal),siap,siap,Correct,Kata umum
+039,Baseline (tempo normal),disebar,disebar,Correct,Kata umum
+039,Baseline (tempo normal),bayar,bayar,Correct,Kata umum
+039,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+039,Baseline (tempo normal),atau,atau,Correct,Kata umum
+039,Baseline (tempo normal),jangan,jangan,Correct,Kata umum
+039,Baseline (tempo normal),salahkan,salahin,Substitution,Kata umum
+039,Baseline (tempo normal),kami,kami,Correct,Kata umum
+040,Tempo cepat,pak,pak,Correct,Partikel / sapaan pendek
+040,Tempo cepat,saya,saya,Correct,Kata umum
+040,Tempo cepat,dari,dari,Correct,Kata umum
+040,Tempo cepat,bagian,bagian,Correct,Kata umum
+040,Tempo cepat,penagihan,penagihan,Correct,Kata umum
+040,Tempo cepat,kami,kami,Correct,Kata umum
+040,Tempo cepat,tidak,tidak,Correct,Kata umum
+040,Tempo cepat,bisa,bisa,Correct,Kata umum
+040,Tempo cepat,menunggu,menunggu,Correct,Kata umum
+040,Tempo cepat,lagi,lagi,Correct,Kata umum
+040,Tempo cepat,,nih,Insertion,Sisipan (tidak ada di acuan)
+040,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+040,Tempo cepat,transfer,terasa,Substitution,Istilah serapan / asing
+040,Tempo cepat,sekarang,sekarang,Correct,Kata umum
+040,Tempo cepat,ke rekening,kerekening,Penulisan terpisah/gabung,Partikel / sapaan pendek
+040,Tempo cepat,ini,ini,Correct,Kata umum
+040,Tempo cepat,atau,atau,Correct,Kata umum
+040,Tempo cepat,kami,kami,Correct,Kata umum
+040,Tempo cepat,kirimkan,sekirminan,Substitution,Kata umum
+040,Tempo cepat,surat,surat,Correct,Kata umum
+040,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+040,Tempo cepat,kantor,kantor,Correct,Kata umum
+040,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+040,Tempo cepat,dan,dan,Correct,Kata umum
+040,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+040,Tempo cepat,istri,isi,Substitution,Kata umum
+040,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+041,Tempo cepat,kak,kak,Correct,Partikel / sapaan pendek
+041,Tempo cepat,kamu,kamu,Correct,Kata umum
+041,Tempo cepat,belum,belum,Correct,Kata umum
+041,Tempo cepat,bayar,bayar,Correct,Kata umum
+041,Tempo cepat,,sisi,Insertion,Sisipan (tidak ada di acuan)
+041,Tempo cepat,cicilan,lain,Substitution,Kata umum
+041,Tempo cepat,kedua,kedua,Correct,Kata umum
+041,Tempo cepat,kalau,kalau,Correct,Kata umum
+041,Tempo cepat,besok,besok,Correct,Kata umum
+041,Tempo cepat,belum,belum,Correct,Kata umum
+041,Tempo cepat,masuk,masuk,Correct,Kata umum
+041,Tempo cepat,semua,semua,Correct,Kata umum
+041,Tempo cepat,kontak,kotak,Substitution,Kata umum
+041,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+041,Tempo cepat,hp,hape,Substitution,Partikel / sapaan pendek
+041,Tempo cepat,kamu,kamu,Correct,Kata umum
+041,Tempo cepat,bakal,bakal,Correct,Kata umum
+041,Tempo cepat,dapat,dapat,Correct,Kata umum
+041,Tempo cepat,pesan,pesan,Correct,Kata umum
+041,Tempo cepat,kalau,kalau,Correct,Kata umum
+041,Tempo cepat,kamu,kamu,Correct,Kata umum
+041,Tempo cepat,penipu,penipu,Correct,Kata umum
+041,Tempo cepat,jadi,jadi,Correct,Kata umum
+041,Tempo cepat,buruan,berdoan,Substitution,Kata umum
+041,Tempo cepat,transfer,transfer,Correct,Istilah serapan / asing
+041,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+042,Baseline (tempo normal),selamat,salam,Substitution,Kata umum
+042,Baseline (tempo normal),pagi,pag,Substitution,Kata umum
+042,Baseline (tempo normal),bu,ibu,Substitution,Nama orang / instansi / merek
+042,Baseline (tempo normal),saya,saya,Correct,Kata umum
+042,Baseline (tempo normal),dari,dari,Correct,Kata umum
+042,Baseline (tempo normal),bagian,bagian,Correct,Kata umum
+042,Baseline (tempo normal),penagihan,penegahan,Substitution,Kata umum
+042,Baseline (tempo normal),bunga,bunga,Correct,Kata umum
+042,Baseline (tempo normal),pinjaman,pinjaman,Correct,Kata umum
+042,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+042,Baseline (tempo normal),seratus,seratus,Correct,Angka / nominal
+042,Baseline (tempo normal),persen,,Deletion,Kata umum
+042,Baseline (tempo normal),per,per,Correct,Kata umum
+042,Baseline (tempo normal),minggu,minggu,Correct,Kata umum
+042,Baseline (tempo normal),dan,dan,Correct,Kata umum
+042,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+042,Baseline (tempo normal),menumpuk,menumpuk,Correct,Kata umum
+042,Baseline (tempo normal),segera,segera,Correct,Kata umum
+042,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+042,Baseline (tempo normal),pelunasan,perlongasan,Substitution,Kata umum
+042,Baseline (tempo normal),ke,kerakini,Substitution,Partikel / sapaan pendek
+042,Baseline (tempo normal),rekening,,Deletion,Istilah serapan / asing
+042,Baseline (tempo normal),yang,yang,Correct,Kata umum
+042,Baseline (tempo normal),saya,saya,Correct,Kata umum
+042,Baseline (tempo normal),kirim,kirim,Correct,Kata umum
+042,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+042,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+042,Baseline (tempo normal),kami,kami,Correct,Kata umum
+042,Baseline (tempo normal),datangi,datangin,Substitution,Kata umum
+042,Baseline (tempo normal),rumah,rumah,Correct,Kata umum
+042,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+042,Baseline (tempo normal),bersama,bersama,Correct,Kata umum
+042,Baseline (tempo normal),petugas,petugas,Correct,Kata umum
+043,Baseline (tempo normal),kamu,kamu,Correct,Kata umum
+043,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+043,Baseline (tempo normal),kami,kami,Correct,Kata umum
+043,Baseline (tempo normal),peringatkan,peringatan,Substitution,Kata umum
+043,Baseline (tempo normal),tiga,tiga,Correct,Angka / nominal
+043,Baseline (tempo normal),kali,kali,Correct,Kata umum
+043,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+043,Baseline (tempo normal),data,data,Correct,Istilah serapan / asing
+043,Baseline (tempo normal),,pribadi,Insertion,Sisipan (tidak ada di acuan)
+043,Baseline (tempo normal),pribadimu,kamu,Substitution,Kata umum
+043,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+043,Baseline (tempo normal),masuk,masuk,Correct,Kata umum
+043,Baseline (tempo normal),daftar,daftar,Correct,Kata umum
+043,Baseline (tempo normal),hitam,hitam,Correct,Kata umum
+043,Baseline (tempo normal),dan,dan,Correct,Kata umum
+043,Baseline (tempo normal),kami,kami,Correct,Kata umum
+043,Baseline (tempo normal),bagikan,bagikan,Correct,Kata umum
+043,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+043,Baseline (tempo normal),semua,semua,Correct,Kata umum
+043,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+043,Baseline (tempo normal),pinjaman,pinjaman,Correct,Kata umum
+043,Baseline (tempo normal),lunasi,unasi,Substitution,Kata umum
+043,Baseline (tempo normal),sekarang,sekarang,Correct,Kata umum
+044,Baseline (tempo normal),pak,pak,Correct,Partikel / sapaan pendek
+044,Baseline (tempo normal),kami,kami,Correct,Kata umum
+044,Baseline (tempo normal),dari,dari,Correct,Kata umum
+044,Baseline (tempo normal),lembaga,lembaga,Correct,Kata umum
+044,Baseline (tempo normal),penagihan,penagihan,Correct,Kata umum
+044,Baseline (tempo normal),resmi,resmi,Correct,Kata umum
+044,Baseline (tempo normal),ada,ada,Correct,Kata umum
+044,Baseline (tempo normal),surat,surat,Correct,Kata umum
+044,Baseline (tempo normal),penyitaan,penyitahan,Substitution,Kata umum
+044,Baseline (tempo normal),atas,atas,Correct,Kata umum
+044,Baseline (tempo normal),nama,nama,Correct,Kata umum
+044,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+044,Baseline (tempo normal),hindari,hindari,Correct,Kata umum
+044,Baseline (tempo normal),proses,proses,Correct,Kata umum
+044,Baseline (tempo normal),itu,itu,Correct,Kata umum
+044,Baseline (tempo normal),dengan,dengan,Correct,Kata umum
+044,Baseline (tempo normal),membayar,membayar,Correct,Kata umum
+044,Baseline (tempo normal),tunggakan,tunggakan,Correct,Kata umum
+044,Baseline (tempo normal),hari,hari,Correct,Kata umum
+044,Baseline (tempo normal),ini,ini,Correct,Kata umum
+044,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+044,Baseline (tempo normal),transfer,transfer,Correct,Istilah serapan / asing
+044,Baseline (tempo normal),ke,keadikaning,Substitution,Partikel / sapaan pendek
+044,Baseline (tempo normal),rekening,,Deletion,Istilah serapan / asing
+044,Baseline (tempo normal),kami,kami,Correct,Kata umum
+045,Tempo cepat,halo,uteng,Substitution,Partikel / sapaan pendek
+045,Tempo cepat,utang,,Deletion,Kata umum
+045,Tempo cepat,kamu,kamu,Correct,Kata umum
+045,Tempo cepat,masih,masih,Correct,Kata umum
+045,Tempo cepat,dua,dua,Correct,Angka / nominal
+045,Tempo cepat,juta,juta,Correct,Angka / nominal
+045,Tempo cepat,,rp,Insertion,Sisipan (tidak ada di acuan)
+045,Tempo cepat,delapan,delapan,Correct,Angka / nominal
+045,Tempo cepat,ratus,ratus,Correct,Angka / nominal
+045,Tempo cepat,,nol,Insertion,Sisipan (tidak ada di acuan)
+045,Tempo cepat,kalau,kalau,Correct,Kata umum
+045,Tempo cepat,sore,suara,Substitution,Kata umum
+045,Tempo cepat,ini,ini,Correct,Kata umum
+045,Tempo cepat,belum,belum,Correct,Kata umum
+045,Tempo cepat,masuk,masuk,Correct,Kata umum
+045,Tempo cepat,kami,kami,Correct,Kata umum
+045,Tempo cepat,kirim,kini,Substitution,Kata umum
+045,Tempo cepat,pesan,pesan,Correct,Kata umum
+045,Tempo cepat,ke,ke,Correct,Partikel / sapaan pendek
+045,Tempo cepat,keluargamu,keluargamu,Correct,Kata umum
+045,Tempo cepat,bahwa,bahwa,Correct,Kata umum
+045,Tempo cepat,kamu,kamu,Correct,Kata umum
+045,Tempo cepat,penipu,penimpu,Substitution,Kata umum
+045,Tempo cepat,yang,yang,Correct,Kata umum
+045,Tempo cepat,tidak,tidak,Correct,Kata umum
+045,Tempo cepat,mau,mau,Correct,Kata umum
+045,Tempo cepat,bayar,bayar,Correct,Kata umum
+046,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+046,Baseline (tempo normal),kak,kak,Correct,Nama orang / instansi / merek
+046,Baseline (tempo normal),saya,saya,Correct,Kata umum
+046,Baseline (tempo normal),kurir,korea,Substitution,Istilah serapan / asing
+046,Baseline (tempo normal),dari,dari,Correct,Kata umum
+046,Baseline (tempo normal),ekspedisi,expedisi,Substitution,Istilah serapan / asing
+046,Baseline (tempo normal),paket,pak,Substitution,Istilah serapan / asing
+046,Baseline (tempo normal),kakak,tkak,Substitution,Nama orang / instansi / merek
+046,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+046,Baseline (tempo normal),sampai,sampai,Correct,Kata umum
+046,Baseline (tempo normal),di,di,Correct,Partikel / sapaan pendek
+046,Baseline (tempo normal),depan,depan,Correct,Kata umum
+046,Baseline (tempo normal),rumah,rumah,Correct,Kata umum
+046,Baseline (tempo normal),boleh,boleh,Correct,Kata umum
+046,Baseline (tempo normal),,di,Insertion,Sisipan (tidak ada di acuan)
+046,Baseline (tempo normal),,bukakan,Insertion,Sisipan (tidak ada di acuan)
+046,Baseline (tempo normal),dibukakan,pangan,Substitution,Kata umum
+046,Baseline (tempo normal),pagar,ya,Substitution,Kata umum
+047,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+047,Baseline (tempo normal),siang,siang,Correct,Kata umum
+047,Baseline (tempo normal),ini,ini,Correct,Kata umum
+047,Baseline (tempo normal),dari,dari,Correct,Kata umum
+047,Baseline (tempo normal),layanan,layanan,Correct,Kata umum
+047,Baseline (tempo normal),pelanggan,pelanggan,Correct,Kata umum
+047,Baseline (tempo normal),bank,bang,Substitution,Nama orang / instansi / merek
+047,Baseline (tempo normal),nusantara,nusantara,Correct,Nama orang / instansi / merek
+047,Baseline (tempo normal),kami,kami,Correct,Kata umum
+047,Baseline (tempo normal),informasikan,informasikan,Correct,Kata umum
+047,Baseline (tempo normal),akan,akan,Correct,Kata umum
+047,Baseline (tempo normal),ada,ada,Correct,Kata umum
+047,Baseline (tempo normal),pemeliharaan,pemulihan,Substitution,Kata umum
+047,Baseline (tempo normal),sistem,sistem,Correct,Kata umum
+047,Baseline (tempo normal),malam,malam,Correct,Kata umum
+047,Baseline (tempo normal),ini,ini,Correct,Kata umum
+047,Baseline (tempo normal),pukul,pukul,Correct,Kata umum
+047,Baseline (tempo normal),sebelas,sebelastiga,Substitution,Angka / nominal
+047,Baseline (tempo normal),sampai,,Deletion,Kata umum
+047,Baseline (tempo normal),tiga,,Deletion,Angka / nominal
+047,Baseline (tempo normal),pagi,pagi,Correct,Kata umum
+047,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+047,Baseline (tempo normal),ada,ada,Correct,Kata umum
+047,Baseline (tempo normal),tindakan,tindakan,Correct,Kata umum
+047,Baseline (tempo normal),yang,yang,Correct,Kata umum
+047,Baseline (tempo normal),perlu,perlu,Correct,Kata umum
+047,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+047,Baseline (tempo normal),lakukan,lakukan,Correct,Kata umum
+047,Baseline (tempo normal),terima,terima,Correct,Kata umum
+047,Baseline (tempo normal),kasih,kasih,Correct,Kata umum
+048,Baseline (tempo normal),selamat,sama,Substitution,Kata umum
+048,Baseline (tempo normal),sore,sorry,Substitution,Kata umum
+048,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),kami,kami,Correct,Kata umum
+048,Baseline (tempo normal),dari,dari,Correct,Kata umum
+048,Baseline (tempo normal),bank,bank,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),sentosa,sentosa,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),,menindak,Insertion,Sisipan (tidak ada di acuan)
+048,Baseline (tempo normal),menindaklanjuti,menunjuki,Substitution,Kata umum
+048,Baseline (tempo normal),pengaduan,pengaduan,Correct,Kata umum
+048,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),kemarin,kemarin,Correct,Kata umum
+048,Baseline (tempo normal),perlu,perlu,Correct,Kata umum
+048,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),ketahui,ketahui,Correct,Kata umum
+048,Baseline (tempo normal),kami,kami,Correct,Kata umum
+048,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+048,Baseline (tempo normal),akan,akan,Correct,Kata umum
+048,Baseline (tempo normal),pernah,pernah,Correct,Kata umum
+048,Baseline (tempo normal),meminta,memintah,Substitution,Kata umum
+048,Baseline (tempo normal),pin,pin,Correct,Istilah serapan / asing
+048,Baseline (tempo normal),atau,atau,Correct,Kata umum
+048,Baseline (tempo normal),otp,otp,Correct,Istilah serapan / asing
+048,Baseline (tempo normal),lewat,lewa,Substitution,Kata umum
+048,Baseline (tempo normal),telepon,telepon,Correct,Kata umum
+048,Baseline (tempo normal),apakah,apakah,Correct,Kata umum
+048,Baseline (tempo normal),ibu,ibu,Correct,Nama orang / instansi / merek
+048,Baseline (tempo normal),bersedia,bersedia,Correct,Kata umum
+048,Baseline (tempo normal),kami,kami,Correct,Kata umum
+048,Baseline (tempo normal),bantu,bantu,Correct,Kata umum
+048,Baseline (tempo normal),lewat,lewati,Substitution,Kata umum
+048,Baseline (tempo normal),kantor,kantor,Correct,Kata umum
+048,Baseline (tempo normal),cabang,cabang,Correct,Kata umum
+048,Baseline (tempo normal),terdekat,terdekat,Correct,Kata umum
+049,Baseline (tempo normal),halo,halo,Correct,Partikel / sapaan pendek
+049,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+049,Baseline (tempo normal),ini,ini,Correct,Kata umum
+049,Baseline (tempo normal),petugas,petugas,Correct,Kata umum
+049,Baseline (tempo normal),catat,satat,Substitution,Kata umum
+049,Baseline (tempo normal),meter,meter,Correct,Kata umum
+049,Baseline (tempo normal),listrik,listrik,Correct,Kata umum
+049,Baseline (tempo normal),besok,besok,Correct,Kata umum
+049,Baseline (tempo normal),pagi,pagi,Correct,Kata umum
+049,Baseline (tempo normal),kami,kami,Correct,Kata umum
+049,Baseline (tempo normal),akan,akan,Correct,Kata umum
+049,Baseline (tempo normal),datang,datang,Correct,Kata umum
+049,Baseline (tempo normal),ke,ke,Correct,Partikel / sapaan pendek
+049,Baseline (tempo normal),rumah,rumah,Correct,Kata umum
+049,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+049,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+049,Baseline (tempo normal),pengecekan,pengecekan,Correct,Kata umum
+049,Baseline (tempo normal),meteran,meteran,Correct,Kata umum
+049,Baseline (tempo normal),mohon,mau,Substitution,Kata umum
+049,Baseline (tempo normal),pastikan,memastikan,Substitution,Kata umum
+049,Baseline (tempo normal),pagar,panggar,Substitution,Kata umum
+049,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+049,Baseline (tempo normal),terkunci,terkunci,Correct,Kata umum
+050,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+050,Tempo cepat,lagi,lagi,Correct,Kata umum
+050,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+050,Tempo cepat,mana,mana,Correct,Kata umum
+050,Tempo cepat,nanti,nanti,Correct,Kata umum
+050,Tempo cepat,malam,malam,Correct,Kata umum
+050,Tempo cepat,jadi,jadi,Correct,Kata umum
+050,Tempo cepat,makan,makan,Correct,Kata umum
+050,Tempo cepat,bareng,bareng,Correct,Kata umum
+050,Tempo cepat,kan,kan,Correct,Partikel / sapaan pendek
+050,Tempo cepat,aku,aku,Correct,Kata umum
+050,Tempo cepat,udah,udah,Correct,Kata umum
+050,Tempo cepat,pesan,pesan,Correct,Kata umum
+050,Tempo cepat,tempat,tempat,Correct,Kata umum
+050,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+050,Tempo cepat,restoran,restoran,Correct,Kata umum
+050,Tempo cepat,dekat,dekat,Correct,Kata umum
+050,Tempo cepat,kantor,kantor,Correct,Kata umum
+050,Tempo cepat,,loh,Insertion,Sisipan (tidak ada di acuan)
+050,Tempo cepat,jam,jam,Correct,Kata umum
+050,Tempo cepat,tujuh,tujuh,Correct,Angka / nominal
+050,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+051,Tempo cepat,selamat,selamat,Correct,Kata umum
+051,Tempo cepat,pagi,pagi,Correct,Kata umum
+051,Tempo cepat,bu,ibu,Substitution,Nama orang / instansi / merek
+051,Tempo cepat,saya,saya,Correct,Kata umum
+051,Tempo cepat,dari,dari,Correct,Kata umum
+051,Tempo cepat,bagian,bagian,Correct,Kata umum
+051,Tempo cepat,hrd,hrd,Correct,Kata umum
+051,Tempo cepat,,mau,Insertion,Sisipan (tidak ada di acuan)
+051,Tempo cepat,wawancara,mencari,Substitution,Kata umum
+051,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+051,Tempo cepat,,di,Insertion,Sisipan (tidak ada di acuan)
+051,Tempo cepat,dijadwalkan,jadulakan,Substitution,Kata umum
+051,Tempo cepat,hari,hari,Correct,Kata umum
+051,Tempo cepat,kamis,kami,Substitution,Nama orang / instansi / merek
+051,Tempo cepat,pukul,sepuluhsepuluh,Substitution,Kata umum
+051,Tempo cepat,sepuluh,,Deletion,Angka / nominal
+051,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+051,Tempo cepat,kantor,kantor,Correct,Kata umum
+051,Tempo cepat,kami,kami,Correct,Kata umum
+051,Tempo cepat,mohon,mau,Substitution,Kata umum
+051,Tempo cepat,membawa,membawa,Correct,Kata umum
+051,Tempo cepat,ktp,ktp,Correct,Kata umum
+051,Tempo cepat,dan,dan,Correct,Kata umum
+051,Tempo cepat,cv,cv,Correct,Partikel / sapaan pendek
+051,Tempo cepat,kalau,kalau,Correct,Kata umum
+051,Tempo cepat,,bahan,Insertion,Sisipan (tidak ada di acuan)
+051,Tempo cepat,berhalangan,tangan,Substitution,Kata umum
+051,Tempo cepat,kabari,kalabari,Substitution,Kata umum
+051,Tempo cepat,kami,kami,Correct,Kata umum
+051,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+052,Tempo cepat,selamat,sama,Substitution,Kata umum
+052,Tempo cepat,siang,siang,Correct,Kata umum
+052,Tempo cepat,pak,pa,Substitution,Nama orang / instansi / merek
+052,Tempo cepat,kami,kami,Correct,Kata umum
+052,Tempo cepat,dari,dari,Correct,Kata umum
+052,Tempo cepat,penyedia,penyedia,Correct,Kata umum
+052,Tempo cepat,internet,internet,Correct,Istilah serapan / asing
+052,Tempo cepat,rumah,rumah,Correct,Kata umum
+052,Tempo cepat,ada,ada,Correct,Kata umum
+052,Tempo cepat,penawaran,penawaran,Correct,Kata umum
+052,Tempo cepat,naik,naik,Correct,Kata umum
+052,Tempo cepat,paket,paket,Correct,Istilah serapan / asing
+052,Tempo cepat,kecepatan,kecepatan,Correct,Kata umum
+052,Tempo cepat,dengan,dengan,Correct,Kata umum
+052,Tempo cepat,harga,harga,Correct,Kata umum
+052,Tempo cepat,lebih,lebih,Correct,Kata umum
+052,Tempo cepat,murah,murah,Correct,Kata umum
+052,Tempo cepat,kalau,kalau,Correct,Kata umum
+052,Tempo cepat,bapak,bapak,Correct,Nama orang / instansi / merek
+052,Tempo cepat,tertarik,tertarik,Correct,Kata umum
+052,Tempo cepat,kami,kami,Correct,Kata umum
+052,Tempo cepat,bisa,bisa,Correct,Kata umum
+052,Tempo cepat,kirim,kirim,Correct,Kata umum
+052,Tempo cepat,brosurnya,berusurnya,Substitution,Kata umum
+052,Tempo cepat,kalau,kalau,Correct,Kata umum
+052,Tempo cepat,tidak,tidak,Correct,Kata umum
+052,Tempo cepat,juga,juga,Correct,Kata umum
+052,Tempo cepat,tidak,tidak,Correct,Kata umum
+052,Tempo cepat,apaapa,apaapa,Correct,Kata umum
+053,Baseline (tempo normal),selamat,salam,Substitution,Kata umum
+053,Baseline (tempo normal),siang,siang,Correct,Kata umum
+053,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+053,Baseline (tempo normal),kami,kami,Correct,Kata umum
+053,Baseline (tempo normal),mengingatkan,mengingatkan,Correct,Kata umum
+053,Baseline (tempo normal),bahwa,bahwa,Correct,Kata umum
+053,Baseline (tempo normal),tagihan,tagian,Substitution,Kata umum
+053,Baseline (tempo normal),kartu,kato,Substitution,Kata umum
+053,Baseline (tempo normal),kredit,kredit,Correct,Istilah serapan / asing
+053,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+053,Baseline (tempo normal),jatuh,jatuh,Correct,Kata umum
+053,Baseline (tempo normal),tempo,tempoh,Substitution,Kata umum
+053,Baseline (tempo normal),tanggal,tanggal,Correct,Kata umum
+053,Baseline (tempo normal),dua,dua,Correct,Angka / nominal
+053,Baseline (tempo normal),puluh,puluh,Correct,Angka / nominal
+053,Baseline (tempo normal),pembayaran,pembayaran,Correct,Kata umum
+053,Baseline (tempo normal),bisa,bisa,Correct,Kata umum
+053,Baseline (tempo normal),lewat,lewat,Correct,Kata umum
+053,Baseline (tempo normal),aplikasi,aplikasi,Correct,Istilah serapan / asing
+053,Baseline (tempo normal),resmi,resmi,Correct,Kata umum
+053,Baseline (tempo normal),atau,atau,Correct,Kata umum
+053,Baseline (tempo normal),atm,atm,Correct,Istilah serapan / asing
+053,Baseline (tempo normal),terima,terima,Correct,Kata umum
+053,Baseline (tempo normal),kasih,kasih,Correct,Kata umum
+054,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+054,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+054,Tempo cepat,ini,ini,Correct,Kata umum
+054,Tempo cepat,klinik,klinik,Correct,Kata umum
+054,Tempo cepat,gigi,gigi,Correct,Kata umum
+054,Tempo cepat,sehat,sehat,Correct,Nama orang / instansi / merek
+054,Tempo cepat,kami,kami,Correct,Kata umum
+054,Tempo cepat,mengonfirmasi,mengawafirmasi,Substitution,Kata umum
+054,Tempo cepat,jadwal,jadwal,Correct,Kata umum
+054,Tempo cepat,kontrol,kontrol,Correct,Kata umum
+054,Tempo cepat,ibu,ibu,Correct,Nama orang / instansi / merek
+054,Tempo cepat,besok,besok,Correct,Kata umum
+054,Tempo cepat,pukul,pukul,Correct,Kata umum
+054,Tempo cepat,empat,empat,Correct,Angka / nominal
+054,Tempo cepat,sore,sore,Correct,Kata umum
+054,Tempo cepat,mohon,mau,Substitution,Kata umum
+054,Tempo cepat,datang,henatang,Substitution,Kata umum
+054,Tempo cepat,lima,limadua,Substitution,Angka / nominal
+054,Tempo cepat,belas,belas,Correct,Angka / nominal
+054,Tempo cepat,menit,menit,Correct,Kata umum
+054,Tempo cepat,lebih,lebih,Correct,Kata umum
+054,Tempo cepat,awal,awal,Correct,Kata umum
+054,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+055,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+055,Baseline (tempo normal),siang,siang,Correct,Kata umum
+055,Baseline (tempo normal),pak,pak,Correct,Nama orang / instansi / merek
+055,Baseline (tempo normal),kami,kami,Correct,Kata umum
+055,Baseline (tempo normal),dari,dari,Correct,Kata umum
+055,Baseline (tempo normal),koperasi,koperasi,Correct,Kata umum
+055,Baseline (tempo normal),karyawan,karyawan,Correct,Kata umum
+055,Baseline (tempo normal),cicilan,sisi,Substitution,Kata umum
+055,Baseline (tempo normal),bulan,langduan,Substitution,Kata umum
+055,Baseline (tempo normal),ini,ini,Correct,Kata umum
+055,Baseline (tempo normal),jatuh,jatuh,Correct,Kata umum
+055,Baseline (tempo normal),tempo,tempoh,Substitution,Kata umum
+055,Baseline (tempo normal),besok,besok,Correct,Kata umum
+055,Baseline (tempo normal),kalau,kalau,Correct,Kata umum
+055,Baseline (tempo normal),ada,udah,Substitution,Kata umum
+055,Baseline (tempo normal),kendala,kendala,Correct,Kata umum
+055,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+055,Baseline (tempo normal),bisa,bisa,Correct,Kata umum
+055,Baseline (tempo normal),menghubungi,menghubungi,Correct,Kata umum
+055,Baseline (tempo normal),kami,kami,Correct,Kata umum
+055,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+055,Baseline (tempo normal),mengatur,mengatur,Correct,Kata umum
+055,Baseline (tempo normal),jadwal,jadual,Substitution,Kata umum
+055,Baseline (tempo normal),pembayaran,pembayaran,Correct,Kata umum
+056,Baseline (tempo normal),selamat,salam,Substitution,Kata umum
+056,Baseline (tempo normal),siang,siang,Correct,Kata umum
+056,Baseline (tempo normal),bu,bu,Correct,Nama orang / instansi / merek
+056,Baseline (tempo normal),kami,kami,Correct,Kata umum
+056,Baseline (tempo normal),dari,dari,Correct,Kata umum
+056,Baseline (tempo normal),toko,toko,Correct,Kata umum
+056,Baseline (tempo normal),buku,buku,Correct,Kata umum
+056,Baseline (tempo normal),cendekia,cenderkia,Substitution,Nama orang / instansi / merek
+056,Baseline (tempo normal),ibu,ibu,Correct,Kata umum
+056,Baseline (tempo normal),mendapat,mendapat,Correct,Kata umum
+056,Baseline (tempo normal),kupon,kupon,Correct,Kata umum
+056,Baseline (tempo normal),,di,Insertion,Sisipan (tidak ada di acuan)
+056,Baseline (tempo normal),diskon,sekolah,Substitution,Kata umum
+056,Baseline (tempo normal),dua,dua,Correct,Angka / nominal
+056,Baseline (tempo normal),puluh,puluh,Correct,Angka / nominal
+056,Baseline (tempo normal),persen,,Deletion,Kata umum
+056,Baseline (tempo normal),sebagai,sebagai,Correct,Kata umum
+056,Baseline (tempo normal),pelanggan,pelanggan,Correct,Kata umum
+056,Baseline (tempo normal),setia,setia,Correct,Kata umum
+056,Baseline (tempo normal),kupon,kupon,Correct,Kata umum
+056,Baseline (tempo normal),dapat,dapat,Correct,Kata umum
+056,Baseline (tempo normal),dipakai,dibakir,Substitution,Kata umum
+056,Baseline (tempo normal),langsung,langsung,Correct,Kata umum
+056,Baseline (tempo normal),di,dikasih,Substitution,Partikel / sapaan pendek
+056,Baseline (tempo normal),kasir,,Deletion,Kata umum
+056,Baseline (tempo normal),tanpa,tanpa,Correct,Kata umum
+056,Baseline (tempo normal),biaya,biaya,Correct,Kata umum
+056,Baseline (tempo normal),,apapun,Insertion,Sisipan (tidak ada di acuan)
+056,Baseline (tempo normal),apa,terima,Substitution,Kata umum
+056,Baseline (tempo normal),pun,kasih,Substitution,Kata umum
+057,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+057,Tempo cepat,kak,kak,Correct,Nama orang / instansi / merek
+057,Tempo cepat,saya,saya,Correct,Kata umum
+057,Tempo cepat,driver,driver,Correct,Kata umum
+057,Tempo cepat,ojek,ojek,Correct,Kata umum
+057,Tempo cepat,online,online,Correct,Istilah serapan / asing
+057,Tempo cepat,saya,saya,Correct,Kata umum
+057,Tempo cepat,sudah,sudah,Correct,Kata umum
+057,Tempo cepat,sampai,sampai,Correct,Kata umum
+057,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+057,Tempo cepat,titik,titik,Correct,Kata umum
+057,Tempo cepat,jemput,jemput,Correct,Kata umum
+057,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+057,Tempo cepat,depan,depan,Correct,Kata umum
+057,Tempo cepat,,minimal,Insertion,Sisipan (tidak ada di acuan)
+057,Tempo cepat,minimarket,market,Substitution,Kata umum
+057,Tempo cepat,ya,ya,Correct,Partikel / sapaan pendek
+057,Tempo cepat,kakak,kalau,Substitution,Kata umum
+057,Tempo cepat,pakai,pakai,Correct,Kata umum
+057,Tempo cepat,jaket,jakat,Substitution,Kata umum
+057,Tempo cepat,warna,warna,Correct,Kata umum
+057,Tempo cepat,apa,apa,Correct,Kata umum
+058,Tempo cepat,halo,halo,Correct,Partikel / sapaan pendek
+058,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+058,Tempo cepat,ini,ini,Correct,Kata umum
+058,Tempo cepat,dari,dari,Correct,Kata umum
+058,Tempo cepat,panitia,panitia,Correct,Kata umum
+058,Tempo cepat,arisan,arisan,Correct,Kata umum
+058,Tempo cepat,rt,rt,Correct,Partikel / sapaan pendek
+058,Tempo cepat,pertemuan,pertemuan,Correct,Kata umum
+058,Tempo cepat,bulan,bulan,Correct,Kata umum
+058,Tempo cepat,ini,ini,Correct,Kata umum
+058,Tempo cepat,dimajukan,dimanjukan,Substitution,Kata umum
+058,Tempo cepat,jadi,jadi,Correct,Kata umum
+058,Tempo cepat,sabtu,satu,Substitution,Nama orang / instansi / merek
+058,Tempo cepat,sore,sore,Correct,Kata umum
+058,Tempo cepat,di,di,Correct,Partikel / sapaan pendek
+058,Tempo cepat,rumah,rumah,Correct,Kata umum
+058,Tempo cepat,bu,bu,Correct,Nama orang / instansi / merek
+058,Tempo cepat,ani,ania,Substitution,Nama orang / instansi / merek
+058,Tempo cepat,jangan,jangan,Correct,Kata umum
+058,Tempo cepat,lupa,lupa,Correct,Kata umum
+058,Tempo cepat,bawa,bawa,Correct,Kata umum
+058,Tempo cepat,,iyo,Insertion,Sisipan (tidak ada di acuan)
+058,Tempo cepat,iuran,iyo,Substitution,Kata umum
+058,Tempo cepat,ya,ran,Substitution,Partikel / sapaan pendek
+058,Tempo cepat,bu,juga,Substitution,Nama orang / instansi / merek
+059,Baseline (tempo normal),selamat,sama,Substitution,Kata umum
+059,Baseline (tempo normal),sore,sorepa,Substitution,Kata umum
+059,Baseline (tempo normal),pak,,Deletion,Nama orang / instansi / merek
+059,Baseline (tempo normal),kami,kami,Correct,Kata umum
+059,Baseline (tempo normal),agen,agen,Correct,Kata umum
+059,Baseline (tempo normal),asuransi,asuransi,Correct,Kata umum
+059,Baseline (tempo normal),bapak,bapak,Correct,Kata umum
+059,Baseline (tempo normal),pernah,pernah,Correct,Kata umum
+059,Baseline (tempo normal),menanyakan,menanyakan,Correct,Kata umum
+059,Baseline (tempo normal),produk,produk,Correct,Kata umum
+059,Baseline (tempo normal),asuransi,asuransi,Correct,Kata umum
+059,Baseline (tempo normal),kesehatan,kesahatan,Substitution,Kata umum
+059,Baseline (tempo normal),bulan,bulan,Correct,Kata umum
+059,Baseline (tempo normal),lalu,lalu,Correct,Kata umum
+059,Baseline (tempo normal),boleh,buatlah,Substitution,Kata umum
+059,Baseline (tempo normal),kami,kami,Correct,Kata umum
+059,Baseline (tempo normal),jadwalkan,jadolokan,Substitution,Kata umum
+059,Baseline (tempo normal),pertemuan,pertemuan,Correct,Kata umum
+059,Baseline (tempo normal),untuk,untuk,Correct,Kata umum
+059,Baseline (tempo normal),menjelaskan,menjelaskan,Correct,Kata umum
+059,Baseline (tempo normal),,manfaat,Insertion,Sisipan (tidak ada di acuan)
+059,Baseline (tempo normal),manfaatnya,ya,Substitution,Kata umum
+059,Baseline (tempo normal),tidak,tidak,Correct,Kata umum
+059,Baseline (tempo normal),ada,ada,Correct,Kata umum
+059,Baseline (tempo normal),kewajiban,kewajiban,Correct,Kata umum
+059,Baseline (tempo normal),mendaftar,mendaftar,Correct,Kata umum
+059,Baseline (tempo normal),,sih,Insertion,Sisipan (tidak ada di acuan)
+059,Baseline (tempo normal),,pak,Insertion,Sisipan (tidak ada di acuan)
+060,Baseline (tempo normal),selamat,selamat,Correct,Kata umum
+060,Baseline (tempo normal),pagi,pagi,Correct,Kata umum
+060,Baseline (tempo normal),ini,ini,Correct,Kata umum
+060,Baseline (tempo normal),dari,dari,Correct,Kata umum
+060,Baseline (tempo normal),kantor,kantor,Correct,Kata umum
+060,Baseline (tempo normal),kelurahan,kelurahan,Correct,Kata umum
+060,Baseline (tempo normal),kami,kami,Correct,Kata umum
+060,Baseline (tempo normal),mengingatkan,mengingatkan,Correct,Kata umum
+060,Baseline (tempo normal),bahwa,bahwa,Correct,Kata umum
+060,Baseline (tempo normal),ktp,ktp,Correct,Kata umum
+060,Baseline (tempo normal),elektronik,eltronik,Substitution,Kata umum
+060,Baseline (tempo normal),bapak,bapak,Correct,Nama orang / instansi / merek
+060,Baseline (tempo normal),sudah,sudah,Correct,Kata umum
+060,Baseline (tempo normal),bisa,bisa,Correct,Kata umum
+060,Baseline (tempo normal),diambil,diambil,Correct,Kata umum
+060,Baseline (tempo normal),di,di,Correct,Partikel / sapaan pendek
+060,Baseline (tempo normal),kantor,kantor,Correct,Kata umum
+060,Baseline (tempo normal),jam,jem,Substitution,Kata umum
+060,Baseline (tempo normal),kerja,kerja,Correct,Kata umum
+060,Baseline (tempo normal),senin,sendin,Substitution,Nama orang / instansi / merek
+060,Baseline (tempo normal),sampai,sampai,Correct,Kata umum
+060,Baseline (tempo normal),jumat,jumat,Correct,Nama orang / instansi / merek
+060,Baseline (tempo normal),mohon,mau,Substitution,Kata umum
+060,Baseline (tempo normal),membawa,memberi,Substitution,Kata umum
+060,Baseline (tempo normal),surat,surat,Correct,Kata umum
+060,Baseline (tempo normal),,memberi,Insertion,Sisipan (tidak ada di acuan)
+060,Baseline (tempo normal),pemberitahuan,tahuan,Substitution,Kata umum

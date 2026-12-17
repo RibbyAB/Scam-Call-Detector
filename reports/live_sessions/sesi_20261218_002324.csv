@@ -1,0 +1,8 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],5.984,partial,3.56,3.56,1.0,3.56,,"Halo, ma..."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],9.338,partial,3.411,3.35,4.5,0.744,0.718,"maaf, ini saya. Tolong jangan panik, saya barusan kecelakaan."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],12.808,partial,3.481,3.467,7.9,0.439,0.618,"kesilakan di jalan tol dan HP saya jatuh, jadi saya pakai nomor teman -teman."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],16.331,partial,3.597,3.52,7.82,0.45,0.699,"keselakaan di jalan tol dan HP saya jatuh, jadi saya pakai nomor temen dulu. Sekarang saya sudah di kantor polisi, tapi harus beruang dari"
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],20.08,partial,3.753,3.744,11.42,0.328,0.816,damai supaya nggak ditahan. Tolong segera transfer di kantor.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],23.631,partial,3.551,3.546,7.9,0.449,0.911,"sengaja transfer 5 juta ke rekening teman saya ini, agak sekarang juga ya. Jangan cerita keselakaan."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],27.085,final,3.455,3.451,8.57,0.403,0.933,"segera transfer 5 juta ke rekening temen saya ini sekarang juga ya, jangan cerita ke siapa -siapa dulu."

@@ -1,0 +1,20 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper tiny,Microphone (Noir Voix) [MME],3.969,partial,0.145,0.145,1.0,0.145,,Selamat siang ibu
+faster-whisper tiny,Microphone (Noir Voix) [MME],5.007,partial,0.181,0.181,2.0,0.091,0.552,saya dari lain hat.
+faster-whisper tiny,Microphone (Noir Voix) [MME],6.052,partial,0.175,0.174,2.28,0.076,0.327,seri lainan yang berlaku langgar resmi bah.
+faster-whisper tiny,Microphone (Noir Voix) [MME],6.988,partial,0.161,0.161,3.28,0.049,0.349,"seterilah yang akan langkah resmi bang, kami hanya mengingat."
+faster-whisper tiny,Microphone (Noir Voix) [MME],8.033,partial,0.208,0.207,4.28,0.048,0.382,"seri lainan ke langkah resmi bang, kami hanya mengingatkan bahwa untuk."
+faster-whisper tiny,Microphone (Noir Voix) [MME],9.036,partial,0.186,0.185,5.28,0.035,0.41,"langkah resmi bang, kami hanya mengingatkan bewa untuk keamanan reken."
+faster-whisper tiny,Microphone (Noir Voix) [MME],9.999,partial,0.173,0.173,5.46,0.032,0.485,"belangka resmi bang, kami hanya mengingatkan bahwa untuk keamanan rekening."
+faster-whisper tiny,Microphone (Noir Voix) [MME],11.025,partial,0.198,0.198,6.46,0.031,0.527,pihak pangkidap.
+faster-whisper tiny,Microphone (Noir Voix) [MME],12.018,partial,0.161,0.16,2.74,0.058,0.417,pihakpong kita pernah memitakuh dahat.
+faster-whisper tiny,Microphone (Noir Voix) [MME],12.993,partial,0.166,0.166,3.74,0.044,0.456,"mengitakkan bahwa tepe, pinjat."
+faster-whisper tiny,Microphone (Noir Voix) [MME],14.028,partial,0.201,0.201,3.24,0.062,0.461,"mengitakan untuk tepe, pin, atopasor, pal."
+faster-whisper tiny,Microphone (Noir Voix) [MME],15.033,partial,0.183,0.182,4.24,0.043,0.496,"mengenai kode hotp, pin, atopasor, talui, kalapon."
+faster-whisper tiny,Microphone (Noir Voix) [MME],16.081,partial,0.254,0.254,5.24,0.048,0.384,"kredit, pp, pin, atopasor, palui, kalapon. Di kadeum, berteri gak."
+faster-whisper tiny,Microphone (Noir Voix) [MME],17.052,partial,0.225,0.225,5.94,0.038,0.381,"pp, pin, atopasor, talui, kalapon. Di kader, betul -betul di gakan, sila -kat hubungi."
+faster-whisper tiny,Microphone (Noir Voix) [MME],18.109,partial,0.252,0.251,6.94,0.036,0.421,"talapon. Di kadian, berceri gakan, selakad hubungi kalsain teresmi."
+faster-whisper tiny,Microphone (Noir Voix) [MME],19.008,partial,0.18,0.18,5.12,0.035,0.456,"dikadeum, terlihat, silahkan hubungi kalsain, tersmi, daton datang langsung."
+faster-whisper tiny,Microphone (Noir Voix) [MME],20.03,partial,0.204,0.203,5.46,0.037,0.35,"dikadya, betul diyakan, silakan hubungi kalsain teresmi, daton datang langsung ke kantor cabang terdapat."
+faster-whisper tiny,Microphone (Noir Voix) [MME],21.043,partial,0.194,0.193,6.46,0.03,0.392,"kalsentara smi, daton datang langsung ke kantor jabang terdekat."
+faster-whisper tiny,Microphone (Noir Voix) [MME],21.258,final,0.231,0.212,4.6,0.046,0.417,"kalsain, tari -smi, datodatang langsung ke kantor jabang, tari -dakad."

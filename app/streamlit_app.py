@@ -3,7 +3,7 @@
 Jalankan dari folder root project:
     streamlit run app/streamlit_app.py
 """
-import json
+import html
 import os
 import sys
 import tempfile
@@ -16,7 +16,11 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from src.inference.predict import bert_available, predict_bert, predict_text
+from src.inference.predict import (RETRAIN_CMD, bert_available, bert_status, model_mtime, model_status,
+                                   predict_bert, predict_text)
+from src.realtime.trace import trace
+from src.models.thresholds import SENSITIVITY, WASPADA_MIN
+from src.models.thresholds import level as risk_level
 
 st.set_page_config(
     page_title="HaloAman",
@@ -78,138 +82,267 @@ def transcribe_upload(uploaded, size: str, on_progress=None):
 
 
 def run_predict(text: str, threshold: float) -> dict:
-    fn = predict_bert if engine.startswith("IndoBERT") else predict_text
-    return fn(text, threshold=threshold)
+    if engine != ENGINE_AI:
+        return predict_text(text, threshold=threshold)
+    client = bert_process()  # IndoBERT di proses terpisah; torch tidak dimuat di proses Streamlit
+    if not client.ready:
+        with st.spinner("Menunggu model Mendalam selesai disiapkan (hanya sekali)…", show_time=True):
+            client.wait_ready(300)
+    if not client.ready:
+        raise RuntimeError(f"Model Mendalam belum bisa dipakai ({client.status}). Lihat terminal (baris [BERT]).")
+    return predict_bert(text, threshold=threshold, raw_score=lambda t: client.score(t, timeout=120)[0])
+
+
+MODE_NOTE = {
+    "cepat": "Mode Cepat: skor, kemungkinan modus, dan tanda bahaya dari model TF-IDF.",
+    "mendalam": "Mode Mendalam: hanya tingkat risiko dari model IndoBERT (memahami alur percakapan).",
+}
+
+
+LEVEL_STYLE = {
+    "BAHAYA": ("error", "⚠️ BAHAYA: kuat terindikasi penipuan"),
+    "WASPADA": ("warning", "⚠️ WASPADA: ada ciri yang mencurigakan, pastikan dulu ke pihak resmi"),
+    "AMAN": ("success", "✅ AMAN: tidak tampak ciri penipuan"),
+}
 
 
 def show_result(res: dict):
+    if res.get("verdict") == "BELUM_CUKUP":
+        st.info(res.get("pesan", "Teks terlalu pendek untuk dinilai."))
+        return
     score = res["scam_score"]
-    if res["verdict"] == "PENIPUAN":
-        st.error(f"⚠️ Terindikasi PENIPUAN — skor {score:.0%}")
-        if res["jenis"]:
-            st.write(f"**Jenis:** {JENIS.get(res['jenis'], res['jenis'])}")
-    else:
-        st.success(f"✅ Tampak NORMAL — skor penipuan {score:.0%}")
+    lvl = res.get("level") or ("BAHAYA" if res["verdict"] == "PENIPUAN" else "AMAN")
+    mode = res.get("mode", "cepat")
+    st.caption(MODE_NOTE.get(mode, ""))
+    kind, msg = LEVEL_STYLE[lvl]
+    getattr(st, kind)(f"{msg} (skor {score:.0%})")
+    if res.get("catatan"):
+        st.caption(res["catatan"])
+    if mode == "mendalam":  # mode Mendalam sengaja hanya menampilkan tingkat risiko
+        st.progress(min(max(score, 0.0), 1.0))
+        with st.expander("Info Teknis"):
+            st.json({"skor_model": res.get("skor_model"), "skor_akhir": score, **res["probabilitas"]})
+        return
+    if res["jenis"]:
+        st.write(f"**Kemungkinan modus:** {JENIS.get(res['jenis'], res['jenis'])}")
     st.progress(min(max(score, 0.0), 1.0))
 
     if res["tanda_bahaya"]:
         st.write("**Tanda bahaya terdeteksi:**")
         for f in res["tanda_bahaya"]:
             st.write(f"- {FLAGS.get(f['nama'], f['nama'])} ({f['prob']:.0%})")
-    elif res["verdict"] == "PENIPUAN" and res["jenis"]:
-        st.write("Tidak ada tanda bahaya spesifik yang melewati ambang batas.")
+    elif lvl != "AMAN" and res["jenis"]:
+        st.write("Tidak ada tanda bahaya spesifik yang cukup kuat.")
 
-    with st.expander("Probabilitas per kelas"):
-        st.json(res["probabilitas"])
-
-
-# STUN hanya dipakai browser dan server untuk saling menemukan alamat jaringan. Suara TIDAK dikirim ke server
-# tersebut; audio tetap mengalir langsung dari browser ke aplikasi lokal. Tanpa STUN (iceServers kosong) koneksi
-# sering gagal di komputer dengan banyak adaptor jaringan (VPN, WSL/Hyper-V, VirtualBox).
-# Ganti lewat variabel lingkungan SCAM_ICE_SERVERS:
-#   SCAM_ICE_SERVERS=none                                       -> tanpa STUN (perilaku lama, sepenuhnya offline)
-#   SCAM_ICE_SERVERS='[{"urls": ["stun:stun.example.org:3478"]}]' -> server STUN/TURN sendiri
-DEFAULT_ICE_SERVERS = [{"urls": ["stun:stun.l.google.com:19302"]}]
-CONNECT_WARN_SECONDS = 10
+    with st.expander("Info Teknis"):
+        st.json({"skor_model": res.get("skor_model"), "skor_akhir": score, "versi_model": res.get("model_version"),
+                 "probabilitas_jenis": res["probabilitas"]})
 
 
-def ice_servers():
-    raw = os.environ.get("SCAM_ICE_SERVERS")
-    if raw is None:
-        return DEFAULT_ICE_SERVERS
-    if raw.strip().lower() in ("", "none", "off", "local"):
-        return []
+# --------------------------------------------------------------------------- model (dimuat sekali)
+from src.realtime.asr_config import cuda_available, default_model  # noqa: E402
+
+QUALITY_LABELS = {
+    "tiny": "Tercepat (Kurang Akurat)",
+    "base": "Lebih Cepat (Akurasi Sedang)",
+    "small": "Cepat & Seimbang (Direkomendasikan)",
+    "medium": "Lebih Akurat (Lambat)",
+    "large-v3-turbo": "Paling Akurat (Lebih Berat)",
+}
+DEFAULT_MODEL = default_model()  # small, kecuali diubah lewat SCAM_ASR_MODEL
+ON_CPU = not cuda_available()
+# Mikrofon live di CPU: SELALU small. medium/large-v3-turbo di CPU tertinggal 4-8 dtk dari suara, audio lama terpaksa
+# dilewati, dan transkrip meleset/berhalusinasi.
+DEFAULT_LIVE_MODEL = "small" if ON_CPU or DEFAULT_MODEL not in ("tiny", "base", "small", "medium", "large-v3-turbo") else DEFAULT_MODEL
+HEAVY_ON_CPU = {"medium", "large-v3-turbo"}
+ENGINE_FAST = "Cepat (Tampilkan Alasan & Tanda Bahaya)"
+ENGINE_AI = "Mendalam (Pahami Alur Percakapan)"
+
+
+@st.cache_resource(show_spinner=False)
+def load_whisper(size: str):
+    """Model Whisper per ukuran, dimuat SEKALI untuk seluruh aplikasi (cache_resource, berlaku lintas sesi/rerun).
+
+    Hanya dipanggil dari thread utama skrip Streamlit (ensure_whisper saat halaman dirender dan callback tombol
+    Mulai), tidak pernah dari fragment run_every atau dari thread transkripsi. Bobot model dipakai bersama
+    dengan tab Upload audio. Log waktu download/inisialisasi/warm-up dicetak di terminal oleh model_loader.
+    """
+    from src.realtime.live_audio import build_backend
+    from src.realtime.model_loader import log
+
+    log(f"cache_resource MISS untuk '{size}': memuat model (seharusnya hanya sekali per ukuran)")
+    return build_backend(size)
+
+
+def ensure_whisper(size: str):
+    """Pastikan model siap, dengan pesan yang menjelaskan apa yang sedang terjadi (download atau memuat)."""
+    from src.realtime.model_loader import APPROX_MB, is_cached, is_loaded, log
+
+    st.session_state["_full_reruns"] = st.session_state.get("_full_reruns", 0) + 1
+    if is_loaded(size):
+        t = time.time()
+        backend = load_whisper(size)
+        if st.session_state["_full_reruns"] % 50 == 1:  # bukti tidak ada rerun loop yang memuat ulang model
+            log(f"rerun #{st.session_state['_full_reruns']}: model '{size}' diambil dari cache "
+                f"dalam {time.time() - t:.4f} s")
+        return backend
+    if is_cached(size):
+        msg = "Menyiapkan pengenal suara (hanya sekali)…"
+    else:
+        msg = (f"Mengunduh data pengenal suara (~{APPROX_MB.get(size, '?')} MB). Ini hanya terjadi sekali; "
+               "berikutnya langsung siap dipakai…")
+    with st.spinner(msg, show_time=True):
+        return load_whisper(size)
+
+
+@st.cache_resource(show_spinner=False)
+def bert_process():
+    """Proses IndoBERT (mode Mendalam), dijalankan SEKALI per server Streamlit. Langsung kembali: model dimuat di
+    proses itu sendiri di latar belakang (prioritas rendah), jadi tidak ada yang menunggu di thread UI."""
+    from src.realtime.bert_worker import BertProcess
+
+    trace("UI", "menjalankan proses IndoBERT terpisah (mode Mendalam)")
+    return BertProcess().start()
+
+
+@st.cache_resource(show_spinner=False)
+def _load_scorer(mode: str, mtime: float | None):
+    """Model deteksi penipuan untuk mikrofon. `mtime` (waktu ubah file model) ikut jadi kunci cache, jadi setelah
+    model dilatih ulang Streamlit langsung memakai model baru tanpa perlu restart. None bila belum dilatih.
+    Mode Mendalam: hanya klien ke proses IndoBERT (ringan, tidak memuat torch)."""
+    from src.realtime.scam_scorer import make_scorer
+
+    return make_scorer(mode, client=bert_process() if mode == "mendalam" else None)
+
+
+@st.fragment(run_every=1.0)
+def show_bert_status():
+    """Status proses IndoBERT di sidebar. Fragment ringan sendiri: tidak memicu rerun halaman."""
+    client = bert_process()
+    if client.ready:
+        st.caption(f"Model Mendalam siap ({client.device}, dimuat {client.load_s:.0f} dtk) · berjalan di proses "
+                   "terpisah, tidak memperlambat mikrofon.")
+    elif client.status.startswith("gagal") or not client.alive:
+        st.error(f"Model Mendalam tidak bisa dipakai: {client.status}. Detail di terminal (baris [BERT]).")
+    else:
+        st.caption("Model Mendalam sedang disiapkan di latar belakang… Mikrofon bisa langsung dipakai; skor "
+                   "Mendalam muncul setelah model siap.")
+
+
+def load_scorer():
+    mode = "mendalam" if st.session_state.get("engine") == ENGINE_AI and bert_available() else "cepat"
+    return _load_scorer(mode, model_mtime())
+
+
+try:
+    from src.realtime.live_audio import LiveResult, LocalMicrophone, list_input_devices
+except ImportError:  # numpy/faster-whisper belum terpasang
+    LiveResult = LocalMicrophone = list_input_devices = None
+
+
+# --------------------------------------------------------------------------- mikrofon
+def _start_microphone():
+    """Callback tombol Mulai. Harus cepat: semua model sudah dimuat sebelumnya (Whisper saat halaman dibuka,
+    IndoBERT saat mode Mendalam dipilih), di sini hanya diambil dari cache."""
+    t0 = time.perf_counter()
+    st.session_state["mic_error"] = None
+    microphone = st.session_state["local_microphone"]
     try:
-        servers = json.loads(raw)
-    except json.JSONDecodeError:
-        st.warning("SCAM_ICE_SERVERS bukan JSON yang valid, memakai STUN bawaan.")
-        return DEFAULT_ICE_SERVERS
-    return servers if isinstance(servers, list) else [servers]
+        model = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+        backend = load_whisper(model)  # dari cache, tidak memuat ulang
+        device = st.session_state.get("local_device")
+        scorer = load_scorer()
+        trace("UI", f"Mulai: model siap dalam {time.perf_counter() - t0:.2f} s")
+        st.session_state["live_mode"] = getattr(scorer, "mode", "cepat")
+        microphone.start(backend, scorer, device, model_name=f"faster-whisper {model}",
+                         device_name=st.session_state.get("local_device_labels", {}).get(device, str(device)))
+    except Exception as exc:  # noqa: BLE001  (mikrofon dipakai aplikasi lain, device tidak valid, dll.)
+        st.session_state["mic_error"] = f"Mikrofon gagal dibuka: {exc}. Coba pilih mikrofon lain di daftar."
+        return
+    st.session_state["mic_on"] = True
 
 
-def _set_microphone(on: bool):
-    microphone = st.session_state.get("live_microphone_sink")
-    previous = microphone.recording if microphone is not None else None
-    st.session_state["mic_on"] = on
-    st.session_state["mic_started_at"] = time.time() if on else None
-    if on:
-        # Sesi baru = objek recording baru (dibuat saat audio browser benar-benar tersambung).
-        st.session_state["mic_previous_recording"] = previous
-    elif previous is not None:
-        # Tutup sesi sekarang juga. Kalau koneksi tidak pernah tersambung, streamlit-webrtc tidak pernah
-        # memanggil stop(), dan status lama tertahan di "Menyelesaikan transkripsi...". on_ended() aman dipanggil dua kali.
-        previous.on_ended()
+def _stop_microphone():
+    st.session_state["local_microphone"].stop()
+    st.session_state["mic_on"] = False
 
 
 def show_microphone():
-    try:
-        from streamlit_webrtc import WebRtcMode, webrtc_streamer
-
-        from src.realtime.browser_audio import (MODEL_SIZE, BrowserMicrophone, LiveResult,
-                                                preload_browser_backend)
-    except ImportError:
+    if LocalMicrophone is None:
         st.error("Pasang dependensi mikrofon dengan `pip install -r requirements.txt`.")
         return
-
-    if "live_microphone_sink" not in st.session_state:
-        st.session_state["live_microphone_sink"] = BrowserMicrophone()
+    if not hasattr(LiveResult(), "updates"):
+        # app/streamlit_app.py lebih baru daripada src/realtime/live_audio.py yang sedang termuat
+        st.error("Versi `src/realtime/live_audio.py` yang sedang termuat sudah lama dan tidak cocok dengan aplikasi. "
+                 "Pastikan file itu sudah diganti dengan versi terbaru, lalu **hentikan Streamlit (Ctrl+C) dan "
+                 "jalankan ulang** `streamlit run app/streamlit_app.py`. Streamlit tidak memuat ulang modul di "
+                 "folder `src/` yang diganti saat aplikasi masih berjalan.")
+        return
     st.session_state.setdefault("mic_on", False)
-    microphone = st.session_state["live_microphone_sink"]
-    live_model = st.session_state.get("live_model", MODEL_SIZE)
-    microphone.model_size = live_model  # dipakai saat Mulai berikutnya
-    preload_browser_backend(live_model)  # muat + hangatkan model di thread latar, supaya ucapan pertama tidak menunggu
+    if "local_microphone" not in st.session_state:
+        st.session_state["local_microphone"] = LocalMicrophone()
+    microphone = st.session_state["local_microphone"]
     mic_on = st.session_state["mic_on"]
+    live_model = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+    try:
+        ensure_whisper(live_model)  # thread utama; pertama kali: download/muat sekali, setelahnya dari cache
+    except Exception as exc:  # noqa: BLE001  (download gagal, model tidak dikenal, dll.)
+        st.error("Pengenal suara gagal disiapkan. Periksa koneksi internet (hanya diperlukan saat pertama kali), "
+                 f"atau pilih kualitas lain di sidebar. Detail: {exc}")
+        return
 
     with st.container(key="microphone_panel", border=True, gap="small"):
         st.subheader("Mikrofon")
-        st.caption("Klik **Mulai**, lalu izinkan browser mengakses mikrofon saat diminta. "
-                   "Mikrofon bisa diganti lewat ikon mikrofon setelah perekaman berjalan.")
+        refresh = st.session_state.pop("mic_refresh", False)
+        try:
+            devices, default = list_input_devices(refresh=refresh)
+        except Exception as exc:  # noqa: BLE001  (sounddevice/PortAudio tidak tersedia)
+            devices, default = [], None
+            st.error(f"Mikrofon tidak bisa dibaca: {exc}. Pastikan `sounddevice` sudah terpasang.")
+
+        if devices:
+            ids = [i for i, _ in devices]
+            labels = dict(devices)
+            st.session_state["local_device_labels"] = labels
+            if st.session_state.get("local_device") not in ids:
+                st.session_state["local_device"] = default if default in ids else ids[0]
+            with st.container(horizontal=True, vertical_alignment="bottom"):
+                st.selectbox("Pilih mikrofon", ids, key="local_device", format_func=labels.get,
+                             disabled=mic_on, width="stretch",
+                             help="Kalau level suara tidak bergerak, coba mikrofon lain. Di Windows, yang berlabel "
+                                  "MME biasanya paling aman.")
+                st.button("Muat ulang", icon=":material/refresh:", key="mic_refresh_btn", disabled=mic_on,
+                          help="Muat ulang daftar mikrofon (mis. setelah headset dicolok).",
+                          on_click=lambda: st.session_state.update(mic_refresh=True))
+        else:
+            st.warning("Tidak ada mikrofon yang terdeteksi. Colokkan mikrofon lalu klik tombol muat ulang.")
+            st.button("Muat ulang daftar mikrofon", icon=":material/refresh:",
+                      on_click=lambda: st.session_state.update(mic_refresh=True))
+
+        st.caption("Suara diproses langsung di komputer Anda dan tidak dikirim ke internet.")
         if mic_on:
-            st.button("Berhenti", icon=":material/stop_circle:", key="mic_stop",
-                      on_click=_set_microphone, args=(False,))
+            st.button("Berhenti", icon=":material/stop_circle:", key="mic_stop", on_click=_stop_microphone)
         else:
             st.button("Mulai", type="primary", icon=":material/mic:", key="mic_start",
-                      on_click=_set_microphone, args=(True,))
-
-        # Tombol Start/Stop dan dialog "Select device" bawaan streamlit-webrtc disembunyikan dengan
-        # desired_playing_state. Dialog itu selalu menampilkan kotak pratinjau kamera, padahal aplikasi ini
-        # hanya memakai audio. Pilihan mikrofon tetap ada lewat ikon mikrofon saat perekaman berjalan.
-        webrtc_streamer(
-            key="live_microphone",
-            mode=WebRtcMode.SENDONLY,
-            media_stream_constraints={"video": False, "audio": True},
-            rtc_configuration={"iceServers": ice_servers()},
-            desired_playing_state=mic_on,
-            sink_audio_track=microphone,
-            translations={
-                "mute_microphone": "Bisukan mikrofon",
-                "unmute_microphone": "Aktifkan suara mikrofon",
-                "select_microphone": "Pilih mikrofon",
-                "media_api_not_available": "Browser ini tidak mendukung akses mikrofon. "
-                                           "Buka aplikasi lewat http://localhost.",
-                "device_ask_permission": "Izinkan browser mengakses mikrofon.",
-                "device_not_available": "Mikrofon tidak ditemukan.",
-                "device_access_denied": "Akses mikrofon ditolak. Izinkan lewat ikon gembok di bilah alamat browser.",
-            },
-        )
+                      on_click=_start_microphone, disabled=not devices)
+        if st.session_state.get("mic_error"):
+            st.error(st.session_state["mic_error"])
 
         def live_state():
             """Status dibaca ulang tiap kali fragment berjalan, bukan dari nilai saat halaman terakhir dirender."""
             recording = microphone.recording
-            if recording is not None and recording is st.session_state.get("mic_previous_recording"):
-                recording = None  # sisa sesi sebelumnya
             result = recording.snapshot() if recording is not None else LiveResult()
             on = st.session_state.get("mic_on", False)
-            connected = on and recording is not None and not result.finished
-            busy = connected or (recording is not None and not result.finished)
-            return recording, result, on, connected, busy
+            busy = recording is not None and not result.finished
+            return result, on, busy
 
-        _, _, _, _, busy_now = live_state()
-        interval = 0.15 if (mic_on or busy_now) else None
+        # Fragment dijalankan ulang secara berkala dan membaca snapshot terbaru dari LiveSession (thread-safe, objek
+        # immutable). Thread transkripsi tidak pernah menyentuh elemen Streamlit secara langsung.
+        interval = 0.25 if (mic_on or live_state()[2]) else None
 
         @st.fragment(run_every=interval)
         def show_input_meter():
-            recording, result, on, connected, busy = live_state()
+            result, on, busy = live_state()
             if not on and not busy and interval is not None:
                 st.rerun()  # sesi selesai: hentikan pembaruan berkala
             with st.container(key="input_meter", gap="xxsmall"):
@@ -217,41 +350,56 @@ def show_microphone():
                     st.markdown("**Level suara**")
                     if result.error:
                         st.badge("Mikrofon bermasalah", color="red")
-                    elif on and not connected:
-                        st.badge("Menghubungkan mikrofon…", color="blue")
-                    elif connected and result.ready:
-                        st.badge("Mendengarkan", icon=":material/graphic_eq:", color="green")
-                    elif connected:
-                        st.badge(f"Memuat Faster-Whisper {live_model}…", color="blue")
+                    elif on and result.processing:
+                        st.badge("Processing… (mengubah suara jadi tulisan)", icon=":material/memory:", color="orange")
+                    elif on and result.speaking:
+                        st.badge("Listening… (mendengar suara)", icon=":material/graphic_eq:", color="green")
+                    elif on:
+                        st.badge("Listening…", icon=":material/mic:", color="green")
                     elif busy:
-                        st.badge("Menyelesaikan transkripsi…", color="blue")
+                        st.badge("Menyelesaikan tulisan…", color="blue")
                     elif result.finished:
                         st.badge("Sesi selesai", icon=":material/check:", color="gray")
                     else:
                         st.badge("Siap", color="gray")
-                st.progress(round(result.level * 100) if connected else 0)
+                st.progress(round(result.level * 100) if on else 0)
 
-            started = st.session_state.get("mic_started_at")
-            if on and not connected and started and time.time() - started > CONNECT_WARN_SECONDS:
-                st.warning(
-                    "Koneksi mikrofon belum tersambung. Coba langkah berikut:\n"
-                    "1. Buka aplikasi lewat **http://localhost:8501**, bukan alamat Network URL.\n"
-                    "2. Pastikan browser sudah diizinkan memakai mikrofon.\n"
-                    "3. Matikan VPN sementara, lalu klik **Berhenti** dan **Mulai** lagi.\n"
-                    "4. Jika muncul dialog Windows Firewall untuk Python, pilih **Allow access**.",
-                    icon=":material/wifi_off:",
-                )
+            if on or busy or result.updates:
+                # metrik real-time: diperbarui ~7x per detik selama mikrofon aktif (mudah di-screenshot untuk laporan)
+                with st.container(key="live_metrics", horizontal=True, gap="small"):
+                    st.metric("Jeda suara ke teks", f"{result.latency:.1f} detik" if result.updates else "-",
+                              help="Berapa lama setelah Anda bicara sampai tulisannya muncul.")
+                    st.metric("Rata-rata jeda", f"{result.latency_avg:.1f} detik" if result.updates else "-")
+                    st.metric("Jumlah pembaruan", str(result.updates),
+                              help="Berapa kali tulisan diperbarui selama percakapan.")
+                    st.metric("Lama percakapan", f"{result.elapsed:.0f} detik")
 
         show_input_meter()
 
-    @st.fragment(run_every=0.5 if interval is not None else None)
+    @st.fragment(run_every=0.3 if interval is not None else None)
     def show_live_result():
-        _, result, _, _, _ = live_state()
+        result, _, _ = live_state()
 
         if result.error:
             st.error(f"Pemrosesan mikrofon gagal. Klik Berhenti lalu coba lagi. {result.error}")
 
-        if result.dropped_audio:
+        if result.stall_sec:
+            st.warning(f"Pengenal suara sudah {result.stall_sec:.0f} detik memproses satu potongan suara. Komputer "
+                       "kemungkinan terlalu lambat untuk kualitas ini: klik Berhenti lalu pilih kualitas yang lebih "
+                       "ringan di sidebar. Detail tahap yang macet tercetak di terminal (baris [WATCH]).")
+        if result.no_audio_sec and st.session_state.get("mic_on", False):
+            st.warning(f"Tidak ada suara dari mikrofon selama {result.no_audio_sec:.0f} detik. Coba pilih mikrofon "
+                       "lain atau periksa izin mikrofon di pengaturan Windows.")
+
+        if result.clipping:
+            st.warning("Suara mikrofon terlalu keras sampai pecah, sehingga tulisan bisa salah. "
+                       "Turunkan volume input mikrofon di pengaturan suara Windows atau jauhkan mikrofon sedikit.")
+
+        if result.skipped_sec:
+            st.warning(f"CPU sempat tertinggal: {result.skipped_sec:.1f} detik audio lama dilewati (ditandai \"…\" "
+                       "di transkrip) agar tulisan tetap mengikuti suara terbaru. Jika sering terjadi, pilih "
+                       "kualitas yang lebih ringan di sidebar.")
+        elif result.dropped_audio:
             st.warning("Beberapa potongan audio terlewat karena pemrosesan tertinggal.")
 
         transcript_col, risk_col = st.columns([1.6, 1], gap="medium")
@@ -259,35 +407,71 @@ def show_microphone():
             st.subheader("Transkrip langsung")
             with st.container(key="transcript_body", height=160, border=True, autoscroll=True):
                 if result.transcript:
-                    st.text(result.transcript)
+                    # teks tetap ditulis biasa; teks sementara (partial) dimiringkan dan terus diperbarui
+                    partial = f' <span class="partial-text">{html.escape(result.partial)}…</span>' if result.partial else ""
+                    st.markdown(f'<div class="live-transcript">{html.escape(result.committed)}{partial}</div>',
+                                unsafe_allow_html=True)
                 elif result.finished:
                     st.caption("Tidak ada ucapan yang terdeteksi pada sesi ini.")
                 else:
                     st.caption("Ucapan akan muncul di sini saat mikrofon aktif.")
             if result.transcript:
-                st.caption(f"Jeda pemrosesan {result.latency:.2f} dtk · RTF {result.rtf:.2f}")
+                st.caption("Tulisan miring masih bisa berubah selama Anda berbicara.")
                 if result.rtf > 1.0 or result.latency > 4.0:
-                    st.warning("Model tertinggal dari suara (RTF > 1 atau jeda > 4 dtk). Pilih model yang lebih kecil "
-                               "di sidebar (**Model mikrofon**), lalu klik Berhenti dan Mulai lagi.")
+                    st.warning("Tulisan tertinggal dari suara. Pilih kualitas yang lebih ringan di sidebar "
+                               "(**Kualitas Teks (Live Mikrofon)**), lalu klik Berhenti dan Mulai lagi.")
+
+            if result.updates:
+                with st.expander("Info Teknis & Riwayat"):
+                    st.metric("Kecepatan proses (RTF)", f"{result.rtf_avg:.2f}",
+                              help="Waktu proses dibagi lama suara. Di bawah 1 berarti komputer sanggup mengikuti "
+                                   "suara secara langsung.")
+                    st.caption(f"Model: Faster-Whisper {st.session_state.get('live_model', DEFAULT_LIVE_MODEL)}, "
+                               f"{'GPU' if cuda_available() else 'CPU int8'}, beam 1, VAD, Bahasa Indonesia. "
+                               f"Mikrofon dibaca pada {result.input_rate} Hz lalu diubah ke 16 kHz.")
+                    if result.finished and result.log_path:
+                        st.caption(f"Log jeda per pembaruan tersimpan di `{result.log_path}`.")
+                        try:
+                            st.download_button("Unduh riwayat sesi (CSV)", Path(result.log_path).read_bytes(),
+                                               file_name=Path(result.log_path).name, mime="text/csv",
+                                               icon=":material/download:")
+                        except OSError:
+                            pass
 
         with risk_col, st.container(key="risk_panel", border=True):
             st.subheader("Deteksi penipuan")
+            live_mode = st.session_state.get("live_mode", "cepat")
+            st.caption(MODE_NOTE[live_mode])
             if not result.scoring_available:
                 st.warning("Model deteksi belum ada. Jalankan `python src/models/train_baseline.py`.")
             elif result.score and result.score["ready"]:
                 score = result.score
-                level = score["level"]
+                level = risk_level(score["score"], st.session_state.get("waspada_min", WASPADA_MIN))
                 color = {"AMAN": "green", "WASPADA": "orange", "BAHAYA": "red"}[level]
-                st.badge(level, color=color)
+                with st.container(horizontal=True, gap="small"):
+                    st.badge(level, color=color)
+                    if result.scoring:
+                        st.badge("Menilai ulang…", icon=":material/hourglass_top:", color="gray")
                 st.metric("Skor penipuan", f"{score['score']:.0%}")
+                if live_mode == "mendalam":
+                    # skor dihitung di thread terpisah (tiap kalimat final / maks. tiap 2,5 dtk), jadi bisa sedikit
+                    # tertinggal dari transkrip; transkrip dan level suara tidak pernah menunggu skor ini
+                    st.caption(f"Dinilai dari {score.get('words', 0)} kata transkrip"
+                               + (f" · proses {score['proc_s']:.1f} dtk" if score.get("proc_s") else ""))
                 with st.container(key=f"risk_{level.lower()}"):
                     st.progress(score["score"])
-                if score["type"]:
-                    st.write(JENIS.get(score["type"], score["type"]))
-                if score["flags"]:
+                if score.get("note"):
+                    st.caption(score["note"])
+                if live_mode == "cepat" and score["type"] and level != "AMAN":
+                    st.write(f"Kemungkinan modus: {JENIS.get(score['type'], score['type'])}")
+                if live_mode == "cepat" and score["flags"] and level != "AMAN":
                     st.markdown("**Tanda bahaya**")
                     for flag in score["flags"]:
                         st.write(f"- {FLAGS.get(flag, flag)}")
+            elif result.score and result.score.get("loading"):
+                st.caption(result.score["note"])
+            elif result.scoring:
+                st.caption("Menilai percakapan…")
             elif result.finished:
                 st.caption("Ucapan pada sesi ini belum cukup untuk dinilai.")
             else:
@@ -306,19 +490,73 @@ st.html(
 
 with st.sidebar:
     st.header("Pengaturan")
-    st.caption("Untuk analisis unggahan audio dan teks.")
-    whisper_size = st.selectbox("Ukuran Whisper untuk unggahan", ["tiny", "base", "small"], index=1,
-                                help="tiny paling cepat, small paling akurat tetapi paling lambat di CPU. "
-                                     "Waktu proses ditampilkan setelah transkripsi selesai.")
-    threshold = st.slider("Ambang skor penipuan", 0.1, 0.9, 0.5, 0.05,
-                          help="Turunkan agar lebih sensitif (lebih banyak penipuan tertangkap, lebih banyak salah tuduh).")
-    engine = "Baseline TF-IDF (jenis + tanda bahaya)"
-    if bert_available():
-        engine = st.radio("Model", ["Baseline TF-IDF (jenis + tanda bahaya)", "IndoBERT (hanya skor)"])
-    st.selectbox("Model mikrofon", ["tiny", "base", "small"], index=1, key="live_model",
-                 help="Berlaku saat Mulai berikutnya. Jika panel transkrip menampilkan RTF > 1, pilih yang lebih kecil.")
-    st.caption("Mikrofon real-time memakai Faster-Whisper lokal dan deteksi TF-IDF.")
-    st.info("Model baseline dilatih dari 60 skrip nyata dan data sintetis. Gunakan konteks percakapan sebelum mengambil keputusan.")
+    whisper_size = st.selectbox(
+        "Kualitas Teks (File Rekaman)", list(QUALITY_LABELS), index=list(QUALITY_LABELS).index(DEFAULT_MODEL)
+        if DEFAULT_MODEL in QUALITY_LABELS else 2, format_func=QUALITY_LABELS.get,
+        help="Seberapa teliti rekaman diubah menjadi tulisan. Makin akurat, makin lama prosesnya.")
+    if ON_CPU and whisper_size in HEAVY_ON_CPU:
+        st.caption(":orange[Tanpa GPU, rekaman akan diproses jauh lebih lama dengan pilihan ini.]")
+    live_choice = st.selectbox(
+        "Kualitas Teks (Live Mikrofon)", list(QUALITY_LABELS), index=list(QUALITY_LABELS).index(DEFAULT_LIVE_MODEL),
+        format_func=QUALITY_LABELS.get,
+        key="live_model", disabled=st.session_state.get("mic_on", False),
+        help="Seberapa teliti suara dari mikrofon diubah menjadi tulisan. Kalau tulisan muncul terlambat, pilih "
+             "yang lebih cepat. Bisa diganti saat mikrofon sedang tidak dipakai.")
+    if ON_CPU and live_choice in HEAVY_ON_CPU:
+        st.warning("Komputer ini tanpa GPU: pilihan ini biasanya tertinggal 4–8 detik dari suara, sebagian audio "
+                   "terpaksa dilewati, dan tulisan bisa meleset. Untuk mikrofon langsung pakai **Cepat & Seimbang "
+                   "(Direkomendasikan)**.", icon=":material/speed:")
+    st.caption("Pilih kualitas pengenalan suara sesuai kecepatan komputer Anda. "
+               "Bahasa otomatis diatur ke Bahasa Indonesia.")
+    st.divider()
+    bert_ok = bert_available()
+    engine = st.radio(
+        "Jenis Analisis Penipuan", [ENGINE_FAST, ENGINE_AI], index=0, key="engine",
+        disabled=not bert_ok or st.session_state.get("mic_on", False),
+        captions=[
+            "Ringan. Menunjukkan kemungkinan modus dan kalimat yang mencurigakan.",
+            "Memahami alur percakapan lebih dalam, tetapi hanya menampilkan tingkat risiko.",
+        ],
+        help="Berlaku untuk semua tab, termasuk mikrofon. Saat mikrofon aktif pilihan ini dikunci; "
+             "berhentikan mikrofon dulu untuk mengganti mode.")
+    if not bert_ok:
+        engine = ENGINE_FAST
+        st.caption("Mode Mendalam belum tersedia di komputer ini.")
+    elif engine == ENGINE_AI:
+        status = bert_status()
+        if status == "gagal_uji":
+            st.error("Model Mendalam di komputer ini GAGAL uji kewajaran saat dilatih, jadi skornya tidak bisa "
+                     "dipercaya. Latih ulang: `python src/models/train_indobert.py --mode final`.")
+        elif status == "belum_diuji":
+            st.warning("Model Mendalam dilatih dengan skrip lama tanpa uji kewajaran. Cek dengan "
+                       "`python scripts/diagnose_models.py`, lalu latih ulang bila skornya janggal.")
+        bert_process()  # mulai memuat di proses terpisah sekarang (tidak menunggu)
+        show_bert_status()
+    sensitivity = st.select_slider(
+        "Sensitivitas Peringatan", options=list(SENSITIVITY), value="Sedang (disarankan)",
+        help="Tinggi: lebih cepat memberi peringatan, tetapi lebih sering salah curiga. "
+             "Rendah: hanya memperingatkan bila sangat yakin.")
+    threshold = SENSITIVITY[sensitivity]
+    st.session_state["waspada_min"] = threshold
+    st.info("Alat ini hanya membantu mendeteksi ciri penipuan. Tetap berhati-hati dan verifikasi langsung ke "
+            "pihak resmi.")
+
+_status = model_status()
+if _status == "outdated":
+    st.error("Model deteksi yang terpasang masih versi lama (belum dilatih ulang dengan data dan aturan negasi "
+             "terbaru), sehingga skornya bisa terlalu tinggi untuk kalimat seperti \"kami tidak akan meminta OTP\". "
+             "Latih ulang model sekali saja:")
+    st.code(RETRAIN_CMD, language="bash")
+    if st.button("Latih ulang model sekarang (± 1 menit)", disabled=st.session_state.get("mic_on", False)):
+        import subprocess
+
+        root = Path(__file__).resolve().parents[1]
+        with st.spinner("Melatih ulang model deteksi…", show_time=True):
+            ok = all(subprocess.run([sys.executable, script], cwd=root).returncode == 0 for script in (
+                "src/data/build_hard_negatives.py", "src/data/merge_dataset.py", "src/models/improved_baseline.py"))
+        if ok:
+            st.rerun()  # model baru otomatis dimuat (cache mengikuti waktu ubah file model)
+        st.error("Pelatihan ulang gagal. Jalankan perintah di atas dari terminal untuk melihat pesannya.")
 
 tab_live, tab_audio, tab_text = st.tabs([
     ":material/mic: Mikrofon real-time",
@@ -339,7 +577,7 @@ with tab_audio, st.container(key="upload_panel", border=True):
             preview = st.empty()
 
             def on_progress(frac, text):
-                bar.progress(frac, text=f"Mentranskripsi… {frac:.0%}")
+                bar.progress(frac, text=f"Mengubah rekaman jadi tulisan… {frac:.0%}")
                 preview.caption(text[-300:])
 
             try:
@@ -350,7 +588,7 @@ with tab_audio, st.container(key="upload_panel", border=True):
             except ImportError:
                 st.error("Pasang faster-whisper: pip install faster-whisper")
             except Exception as e:  # file rusak, model gagal diunduh, dll.
-                st.error(f"Gagal mentranskripsi: {e}")
+                st.error(f"Gagal memproses rekaman: {e}")
             finally:
                 bar.empty()
                 preview.empty()
@@ -358,8 +596,7 @@ with tab_audio, st.container(key="upload_panel", border=True):
     if st.session_state.get("transcript") and st.session_state.get("transcript_src") == getattr(up, "name", None):
         stats = st.session_state.get("transcript_stats")
         if stats:
-            st.caption(f"Selesai dalam {stats[1]:.1f} dtk untuk audio {stats[0]:.1f} dtk "
-                       f"(RTF {stats[2]:.2f}) · {stats[3]}")
+            st.caption(f"Selesai diproses dalam {stats[1]:.0f} detik (rekaman {stats[0]:.0f} detik).")
         text = st.text_area("Transkrip (boleh dikoreksi, hasil dihitung ulang otomatis)",
                             value=st.session_state["transcript"], height=150, key="transcript_edit")
         try:

@@ -16,6 +16,19 @@ Deteksi telepon penipuan berbahasa Indonesia: audio -> Whisper -> model teks -> 
 7. Evaluasi tanpa kebocoran: `python src/models/evaluate.py` (notebook `05`)
 8. Prediksi dari terminal: `python -m src.inference.predict "teks panggilan"` (tambahkan `--bert` untuk IndoBERT)
 9. Demo: `streamlit run app/streamlit_app.py` (unggah audio, tempel teks, atau pakai mikrofon real-time)
+10. Evaluasi ASR (WER, latency, RTF; baseline + noise + bicara cepat): `python scripts/evaluate_asr.py`
+    (rekaman sendiri: `--manifest file.csv` berkolom `audio,reference`; hasil di `reports/asr_eval/<model>/`)
+11. Uji skenario deteksi penipuan: `python scripts/evaluate_detection.py`; tes otomatis: `python -m pytest tests -q`
+12. Diagnosis model yang benar-benar dimuat (path, versi, id2label, logits & softmax IndoBERT vs TF-IDF untuk 3 contoh):
+    `python scripts/diagnose_models.py` (atau `python scripts/diagnose_models.py "kalimat lain"`)
+13. Sebelum vs sesudah perbaikan + kalibrasi ambang: `python src/eval/detector_before_after.py`
+
+## Lapisan aturan di atas model (src/models/risk_guard.py)
+- Permintaan menyebutkan/mengirim OTP, PIN, kata sandi, CVV, atau "kode yang masuk" (tanpa negasi) -> minimal BAHAYA,
+  apa pun skor model. Tidak berlaku untuk "tidak akan meminta OTP", "masukkan kode di aplikasi", kalimat cerita
+  ("ada yang mengaku dari bank minta kode OTP"), atau "digit terakhir nomor telepon".
+- Satu sinyal lemah (mengaku pihak resmi) tanpa permintaan data/tautan/aplikasi/transfer -> maksimal WASPADA.
+- Modus "petugas bank" tidak dipakai bila teks tidak menyebut perbankan tetapi jelas menyebut domain lain (logistik, HRD).
 
 ## Setup
     python -m venv .venv
@@ -24,9 +37,38 @@ Deteksi telepon penipuan berbahasa Indonesia: audio -> Whisper -> model teks -> 
 
 Semua script dijalankan dari folder root project. Whisper butuh `ffmpeg`.
 
-Untuk mikrofon real-time, buka **Local URL** di browser dan pilih tab **Mikrofon real-time**.
-Klik **Mulai**, izinkan mikrofon, lalu bicara ketika status **Mendengarkan** muncul.
-Model Faster-Whisper `base` diunduh pada pemakaian pertama dan memproses suara secara lokal.
+## Mikrofon real-time
+Buka **Local URL** di browser, pilih tab **Mikrofon real-time**, pilih mikrofon dari daftar, lalu klik **Mulai**.
+Audio dibaca langsung dari mikrofon komputer (sounddevice), dipotong per 0,1 detik, dan ditranskripsi secara streaming
+oleh Faster-Whisper **lokal** (CPU, int8). Teks sementara (miring) diperbarui sekitar tiap 1 detik selama bicara, lalu
+dikunci setelah jeda 0,8 detik. Panel metrik menampilkan status (Listening/Processing), latency, RTF, dan jumlah
+pembaruan. Setiap sesi menyimpan log latency ke `reports/live_sessions/`.
+Model Whisper diunduh sekali dari Hugging Face pada pemakaian pertama, lalu dimuat sekali per ukuran (`st.cache_resource`).
+Pengaturan STT (lihat `src/realtime/asr_config.py`): CPU saja, model bawaan `small`, `compute_type=int8`, `beam_size=1`,
+`vad_filter=True` (Silero VAD bawaan faster-whisper). Laptop lambat: `SCAM_ASR_MODEL=base`. GPU opsional: `ASR_DEVICE=cuda`.
+Potongan hening tidak memicu inferensi; bila CPU tertinggal lebih dari 4 dtk, audio lama dilewati (ditandai "…") agar
+transkrip selalu mengikuti suara terbaru. Bahasa dikunci `id`, initial_prompt
+bertema telepon/perbankan, audio mikrofon dibuka di sample rate asli lalu di-resample ke 16 kHz (soxr) dan dinormalisasi
+tanpa clipping. Streaming memakai sliding window + LocalAgreement: buffer dipotong di akhir kata yang sudah disepakati
+dua hipotesis (overlap 0,5 dtk), sehingga kata panjang tidak terbelah.
+Pemuatan model dicatat di terminal dengan awalan `[ASR jam]` (download, inisialisasi CTranslate2, warm-up, total, device
+dan compute_type), lihat `src/realtime/model_loader.py`. Bila GPU diminta (`ASR_DEVICE=cuda`) tetapi gagal, aplikasi
+otomatis memakai CPU int8.
+Anti-halusinasi: `condition_on_previous_text=False`, `repetition_penalty=1.1`, `no_repeat_ngram_size=3`,
+`compression_ratio_threshold=2.2`, `no_speech_threshold=0.6`, ditambah filter pengulangan
+(`src/realtime/text_cleanup.py`) sebelum teks tampil, menjadi konteks, atau dinilai.
+Log live bertimestamp di terminal: `[SESI]`, `[MIC]`, `[ASR]`, `[SCORE]`, `[BERT]`, `[WATCH]` (watchdog: Whisper macet,
+mikrofon diam, penilai lambat). `LIVE_TRACE=0` mematikan, `LIVE_TRACE=2` menambah ringkasan audio tiap 2 dtk.
+Thread CPU: Whisper memakai semua core kecuali satu (`ASR_CPU_THREADS`), IndoBERT 1-2 thread (`BERT_CPU_THREADS`), GPU
+dipakai IndoBERT bila ada.
+Mode Mendalam: IndoBERT berjalan di **proses terpisah** berprioritas rendah (`src/realtime/bert_worker.py`), dimulai
+sekali lewat `st.cache_resource` saat mode dipilih; proses Streamlit tidak pernah mengimpor torch. Level suara, metrik
+live, dan transkrip memakai jalur kode yang sama persis dengan mode Cepat; skor Mendalam dihitung di latar belakang
+(tiap kalimat final atau maks. tiap 2,5 dtk) dan muncul begitu model siap.
+Live di CPU: kualitas bawaan selalu `small`; `medium`/`large-v3-turbo` diberi peringatan karena tertinggal 4-8 dtk.
+Bila CPU tertinggal > 4 dtk, audio lama dilewati mulai dari jeda antar-kata (bukan di tengah kata), dan hanya kata yang
+sudah utuh yang dikunci.
+Tidak ada layanan speech recognition eksternal yang dipanggil.
 Jalankan `python src/models/train_baseline.py` untuk menyiapkan skor dan tanda bahaya.
 
 ## Protokol evaluasi (penting untuk laporan)

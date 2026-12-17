@@ -1,0 +1,9 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],6.484,partial,3.157,3.157,1.0,3.157,,Selamat siang!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],13.074,partial,3.324,3.323,7.4,0.449,0.566,Bapak. Saya dari tim promo kartu kredit. Khusus hari ini ada penawaran bebas iuran tahunan.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],19.995,partial,3.566,3.565,13.52,0.264,0.737,berlaku sampai jam 5.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],24.544,final,3.386,3.386,6.38,0.531,0.635,berlaku sampai jam 5 sore nanti. Apakah Bapak bersedia? Saya jelaskan persyaratannya.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],35.269,partial,3.294,3.294,1.0,3.294,0.598,"Baik, kalau Bapak bersedia, saya akan menikmati."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],41.958,partial,3.406,3.405,7.6,0.448,0.697,"berikut persyaratannya. Yang pertama, Bapak harus mengirimkan kode OTP yang sudah kami kirimkan melalui."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],49.002,partial,3.568,3.567,13.34,0.267,0.756,"SMS Bapak. Lalu setelah Bapak kirimkan kode OTPnya, hadiah bisa dikirimkan ke Bapak."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],52.378,final,3.446,3.37,10.98,0.307,0.756,"SMS Bapak. Lalu setelah Bapak kirimkan kode OTPnya, hadiah bisa dikirimkan ke Bapak."

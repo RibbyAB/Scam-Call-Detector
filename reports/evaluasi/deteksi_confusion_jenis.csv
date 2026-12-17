@@ -1,0 +1,9 @@
+true_modus,sumber_uji,cs_bank,modus lain,normal,pinjol_palsu,undian
+cs_bank,teks asli,4.4,4.6,5.2,0.8,0.0
+undian,teks asli,1.0,1.2,1.8,0.0,11.0
+pinjol_palsu,teks asli,0.0,0.2,2.2,12.6,0.0
+normal,teks asli,0.0,0.0,15.0,0.0,0.0
+cs_bank,transkrip Whisper,1.6,4.8,6.0,1.0,1.6
+undian,transkrip Whisper,1.4,0.4,2.2,0.0,11.0
+pinjol_palsu,transkrip Whisper,0.2,0.4,4.0,10.4,0.0
+normal,transkrip Whisper,0.0,0.0,15.0,0.0,0.0

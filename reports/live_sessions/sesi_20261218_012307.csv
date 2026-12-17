@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],5.803,partial,0.84,0.84,1.0,0.84,cepat,,,Selamat siang.
+faster-whisper small,Microphone (Noir Voix) [MME],7.553,partial,0.902,0.902,2.7,0.334,cepat,,,saya dari bagian logistik kami.
+faster-whisper small,Microphone (Noir Voix) [MME],9.527,partial,0.974,0.973,4.26,0.228,cepat,0.49,0.513,usahada memproses penggiriman barang.
+faster-whisper small,Microphone (Noir Voix) [MME],11.558,partial,1.033,1.032,4.44,0.233,cepat,0.49,0.512,usah sedang memproses penggiriman barang elektronik kelamat bapak.
+faster-whisper small,Microphone (Noir Voix) [MME],13.652,partial,1.127,1.125,6.44,0.175,cepat,0.49,0.493,bepa untuk memastikan penerima benar -benar usah.
+faster-whisper small,Microphone (Noir Voix) [MME],15.598,partial,1.044,1.044,5.38,0.194,cepat,0.438,0.438,Bapak untuk memasihkan penerima benar -benar sesuai bisa tolong sebutkan ulang
+faster-whisper small,Microphone (Noir Voix) [MME],17.668,partial,1.143,1.142,7.38,0.155,cepat,0.49,0.599,"4 dj terakhir,"
+faster-whisper small,Microphone (Noir Voix) [MME],19.539,partial,1.012,1.012,4.61,0.22,cepat,0.49,0.602,"digit terakhir, nower telefon yang terdaftar di paketnya."
+faster-whisper small,Microphone (Noir Voix) [MME],20.568,final,1.043,1.028,5.61,0.183,cepat,0.652,0.652,"digit terakhir, nower telepon yang terdaftar di paketnya."

@@ -1,0 +1,11 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],2.635,partial,0.076,0.076,1.0,0.076,mendalam,,,
+faster-whisper small,Microphone (Noir Voix) [MME],2.928,final,0.005,0.004,1.4,0.003,mendalam,,,
+faster-whisper small,Microphone (Noir Voix) [MME],6.355,partial,1.033,1.032,1.0,1.032,mendalam,,,Selamat tinggal.
+faster-whisper small,Microphone (Noir Voix) [MME],8.317,partial,0.967,0.967,3.0,0.322,mendalam,,,"siang, saya dari bagian logistik kami sedang.."
+faster-whisper small,Microphone (Noir Voix) [MME],10.377,partial,1.054,1.054,5.0,0.211,mendalam,0.166,0.166,memproses pengerimaan barang elektron.
+faster-whisper small,Microphone (Noir Voix) [MME],12.348,partial,1.024,1.024,4.42,0.232,mendalam,0.346,0.346,di kalah memat bapak.
+faster-whisper small,Microphone (Noir Voix) [MME],14.358,partial,1.008,1.007,4.58,0.22,mendalam,0.322,0.322,kalaman bapak untuk memasihkan pengerimaan benar -benar.
+faster-whisper small,Microphone (Noir Voix) [MME],16.4,partial,1.077,1.076,6.42,0.168,mendalam,0.322,0.322,"memasikan penerimaan benar -benar sesuai, bisa tolong sebutkan ulang"
+faster-whisper small,Microphone (Noir Voix) [MME],18.489,partial,1.166,1.165,6.03,0.193,mendalam,0.49,0.535,4 digit terakhir nomor telepon yang terdapat.
+faster-whisper small,Microphone (Noir Voix) [MME],20.177,final,1.044,1.044,4.37,0.239,mendalam,0.49,0.669,digit terakhir nomor telepon yang terdaptor di paket.

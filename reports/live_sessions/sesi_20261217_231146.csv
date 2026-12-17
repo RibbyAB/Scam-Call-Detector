@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [MME],3.076,partial,1.144,1.144,1.0,1.144,,Halo
+faster-whisper base,Microphone (Noir Voix) [MME],4.533,final,1.457,1.456,2.2,0.662,,Halo
+faster-whisper base,Microphone (Noir Voix) [MME],8.029,partial,1.234,1.234,1.1,1.121,,...
+faster-whisper base,Microphone (Noir Voix) [MME],11.475,partial,1.739,1.733,3.6,0.482,,"Luhh, jalan mas balik"
+faster-whisper base,Microphone (Noir Voix) [MME],12.961,final,2.978,1.483,3.9,0.38,,Lama spaki

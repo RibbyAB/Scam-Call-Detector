@@ -1,0 +1,4 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],7.638,partial,3.122,3.122,1.0,3.122,,"Halo, apa kabar?"
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],14.177,partial,3.358,3.357,7.3,0.46,0.719,Masih ingat suara saya? Tidak. Ini nomor baru saya. Nomor yang lama sedang bermasalah. Lagi sibuk. Tidak sekarang ada...
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],17.657,final,3.482,3.477,9.94,0.35,0.633,Masih ingat suara saya? Tidak. Ini nomor baru saya. Nomor yang lama sudah bermasalah. Lagi sibuk. Tidak sekarang. Ada hal yang penting mau saya obrolkan sebentar.

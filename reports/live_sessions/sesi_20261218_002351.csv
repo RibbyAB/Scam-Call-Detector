@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],7.056,partial,3.237,3.237,1.0,3.237,,"Selamat siang, babi."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],10.462,partial,3.405,3.402,4.2,0.81,0.506,Bapak. Saya kurir mau kirim undangan pernikahan atau paket.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],13.923,partial,3.463,3.458,7.31,0.473,0.569,"dari kerabat Bapak. Karena alamatnya kurang lengkap, mohon cek video."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],17.43,partial,3.508,3.503,7.45,0.47,0.742,foto dan resi pengirimannya di file yang barusan saya kasih.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],20.86,partial,3.431,3.425,7.59,0.451,0.863,kirim lewat WhatsApp. Bapak cukup klik dan install aplikasi.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],24.318,final,3.459,3.455,7.43,0.465,0.888,kirim lewat WhatsApp. Bapak cukup klik dan install aplikasinya untuk melihat detail lokasinya sekarang.

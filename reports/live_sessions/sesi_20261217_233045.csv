@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],9.986,partial,1.422,1.418,1.1,1.289,,"Selamat siang, bub"
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],12.686,final,1.49,1.489,3.7,0.402,0.47,"Selamat siang, bapak saya dari tim permokrtu kredit."
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],14.123,partial,1.445,1.427,1.5,0.951,0.545,Kau susah hari ini ada penawas
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],16.883,final,1.687,1.681,3.9,0.431,0.566,"Khusus hari ini ada penawaran bibas iuran, tahunan dan kes."
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],18.288,partial,1.406,1.392,1.8,0.774,0.709,Backsehingga 1 juta
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],20.648,final,1.663,1.661,3.9,0.426,0.774,Back sehingga 1 juta rupiah untuk nasibah terpilih.
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],22.039,partial,1.385,1.377,1.3,1.059,0.762,penawaran ini hanya
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],25.461,partial,1.914,1.911,4.1,0.466,0.62,penawaran ini hanya berlaku sampai jam 5 soal rainanti apakah beberapa beresed
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],27.722,final,2.272,2.02,6.1,0.331,0.617,penawaran ini hanya berlaku sampai jam 5 soal renanti. Apakah beberapa beres sedia saya jelaskan per siaratannya?

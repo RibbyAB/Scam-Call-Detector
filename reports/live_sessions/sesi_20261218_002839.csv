@@ -1,0 +1,9 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper medium,Microphone (Noir Voix) [MME],5.973,partial,2.556,2.556,1.0,2.556,,Selamat pagi!
+faster-whisper medium,Microphone (Noir Voix) [MME],8.607,partial,2.647,2.63,3.5,0.751,0.455,ibu saya dari tim layanan provider.
+faster-whisper medium,Microphone (Noir Voix) [MME],11.335,partial,2.756,2.723,5.32,0.512,0.449,internet ada promo upgrade kecepatan 2.
+faster-whisper medium,Microphone (Noir Voix) [MME],14.295,partial,2.975,2.957,5.78,0.512,0.579,2x lipat dengan harga yang sama jika diaktifkan.
+faster-whisper medium,Microphone (Noir Voix) [MME],17.293,partial,3.011,2.994,6.4,0.468,0.64,dua kali lipat dengan harga yang sama jika diaktifkan hari ini. Kami tidak akan meminta kodua.
+faster-whisper medium,Microphone (Noir Voix) [MME],20.589,partial,3.3,3.292,9.4,0.35,0.648,"kali lipat dengan harga yang sama jika diaktifkan hari ini. Kami tidak akan meminta kode OTP atau pembayaran sekarang, hanya butuh persetujuan."
+faster-whisper medium,Microphone (Noir Voix) [MME],24.302,partial,3.719,3.709,12.7,0.292,0.57,lizan agar tagian bulan depan langsung disesuaikan.
+faster-whisper medium,Microphone (Noir Voix) [MME],27.226,final,2.979,2.92,7.05,0.414,0.54,Lisan agar tagilnya bulan depan langsung disesuaikan. Apakah Ibu berminat?

@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],10.484,partial,3.635,3.633,1.0,3.633,mendalam,,,Halo.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],14.213,partial,3.873,3.695,4.5,0.821,mendalam,0.002,0.002,selamat siang. Kami dari perbankan AB.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],18.105,partial,3.562,3.53,8.4,0.42,mendalam,0.002,0.002,ABC. Kami ingin meminta kode OTP dan dikirimkan ke...
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],22.798,partial,4.027,4.006,9.12,0.439,mendalam,0.015,0.015,kepada kami karena itu diperlukan untuk proses lebih lanjut dalam hadiah yang terbaru.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],27.354,final,6.151,3.699,7.03,0.526,mendalam,0.066,0.066,kepada kami karena itu diperlukan untuk proses lebih lanjut dalam hadiah yang akan Bapak terima.

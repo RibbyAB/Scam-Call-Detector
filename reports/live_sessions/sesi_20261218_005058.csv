@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],6.839,partial,3.285,3.285,1.0,3.285,,"Selamat sore, eset."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],10.256,partial,3.416,3.412,4.3,0.793,0.617,saya dari bagian verifikasi keamanan bank. Kami melihat ada percayaan.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],13.804,partial,3.57,3.545,7.56,0.469,0.762,terlebih dahulu verifikasi keamanan bank. Kami melihat ada percobaan masuk ke aplikasi mobile banking Anda dari perangkat baru.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],17.47,partial,3.718,3.661,10.78,0.34,0.72,10 menit lalu. Kami tidak akan meminta kode OTP ataupun...
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],20.967,partial,3.53,3.492,7.76,0.45,0.717,atau PIN anda. Mohon konfirmasi saja apakah benar anda berpikir.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],24.341,final,3.376,3.37,8.16,0.413,0.767,PIN anda. Mohon konfirmasi saja apakah benar anda baru saja mencoba login.

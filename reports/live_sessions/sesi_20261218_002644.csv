@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [MME],3.311,partial,0.291,0.29,1.0,0.29,,Haruh kasi Drifak.
+faster-whisper base,Microphone (Noir Voix) [MME],4.406,partial,0.362,0.361,2.0,0.181,0.5,Helo ke asyi di rifurur jika di seluruh dunia.
+faster-whisper base,Microphone (Noir Voix) [MME],5.683,partial,0.661,0.66,3.0,0.22,0.612,keasi dari verojak online yang antil pasaran yang menggoreng.
+faster-whisper base,Microphone (Noir Voix) [MME],6.808,partial,0.386,0.386,4.4,0.088,0.416,kasi Drifer OJK Online yang ambil pasaran nya menggorengnya. Restornya bilang sabar.
+faster-whisper base,Microphone (Noir Voix) [MME],7.806,partial,0.384,0.384,5.4,0.071,0.458,"kakasi dari verojak online yang ambil pesanan yang mengorangnya. Restorannya bilang sabar, matahayus, sedang habis."
+faster-whisper base,Microphone (Noir Voix) [MME],8.867,partial,0.444,0.444,6.4,0.069,0.411,"di refer rojak online yang ambil pesanan yang menggorengnya. Restornya bilang sabar maut tahan just, sedang api, sapakah modigan tisap."
+faster-whisper base,Microphone (Noir Voix) [MME],9.928,partial,0.504,0.504,7.22,0.07,0.373,dari verujik online yang ambil pesanan yang menggorengnya. Restorannya bilang sambal maut aja sedang api sapa kan modiganti sambal bawang atau tetap.
+faster-whisper base,Microphone (Noir Voix) [MME],10.994,partial,0.472,0.471,8.32,0.057,0.535,verifikasi ke online yang memiliki pesanan yang menggorengnya. Restoran yang bilang sandal -mautahnya sedang api sapa kan modiganti sambal bawang atau tetap tanpa sambal aja.
+faster-whisper base,Microphone (Noir Voix) [MME],11.912,final,0.488,0.488,9.06,0.054,0.429,"refer, raja online yang ambil pesanan yang menggorengnya. Restorannya bilang sandal -mautahnya sedang api sapa kan modiganti sambal bawang atau tetap -tap sambal aja."

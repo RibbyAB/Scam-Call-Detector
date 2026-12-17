@@ -1,0 +1,31 @@
+id,kelompok,label,text,skor,prediksi,level,benar
+P01,penipuan halus (tanpa kata kunci),1,"Selamat siang Bu, maaf mengganggu. Saya dari bagian layanan pelanggan. Sebentar lagi ada pesan masuk berisi enam angka, mohon dibacakan ke saya supaya data Ibu bisa kami amankan.",0.535,penipuan,WASPADA,True
+P02,penipuan halus (tanpa kata kunci),1,"Halo Pak, ini saya, keponakan Bapak. Nomor saya ganti. Saya lagi ada masalah di jalan, bisa tolong bantu sebentar? Besok pagi saya ganti, tapi jangan bilang ke Ibu dulu ya.",0.626,penipuan,WASPADA,True
+P03,penipuan halus (tanpa kata kunci),1,"Selamat sore Kak, kami dari tim pengiriman. Paket Kakak tertahan, silakan buka berkas yang kami kirim lewat WhatsApp supaya alamatnya bisa dicocokkan.",0.814,penipuan,BAHAYA,True
+P04,penipuan halus (tanpa kata kunci),1,"Permisi Bu, dari kantor pajak. Ada kekurangan administrasi atas nama Ibu. Supaya tidak berlanjut ke proses hukum, bisa diselesaikan hari ini lewat petugas kami.",0.806,penipuan,BAHAYA,True
+P05,penipuan halus (tanpa kata kunci),1,"Halo Mas, saya dari perusahaan penyalur kerja. Mas lolos seleksi, tinggal melunasi biaya seragam dan pelatihan sebelum Senin supaya tempatnya tidak diberikan ke orang lain.",0.772,penipuan,BAHAYA,True
+P06,penipuan halus (tanpa kata kunci),1,"Pak, saya rekan bisnis teman Bapak. Ada peluang usaha dengan keuntungan pasti sepuluh persen per minggu, tempatnya terbatas, kalau mau ikut kabari saya malam ini.",0.63,penipuan,WASPADA,True
+P07,penipuan halus (tanpa kata kunci),1,"Bu, kartu Ibu terdeteksi dipakai di luar kota. Agar tidak disalahgunakan, mohon sebutkan angka yang tertera di belakang kartu untuk pencocokan.",0.724,penipuan,BAHAYA,True
+P08,penipuan halus (tanpa kata kunci),1,"Selamat siang, kami dari penyedia layanan seluler. Nomor Bapak akan dinonaktifkan malam ini kecuali Bapak memverifikasi dengan menyebutkan angka yang kami kirimkan.",0.689,penipuan,WASPADA,True
+P09,penipuan halus (tanpa kata kunci),1,"Kak, ini dari toko daring langganan Kakak. Ada pengembalian dana pesanan kemarin, biar cepat masuk ikuti langkah yang saya pandu ya, buka aplikasinya dulu.",0.644,penipuan,WASPADA,True
+P10,penipuan halus (tanpa kata kunci),1,"Halo Ma, ini aku. Hpku rusak, ini pinjam punya teman. Aku butuh uang buat bayar rumah sakit, tolong kirim ke nomor ini dulu ya, nanti aku jelaskan.",0.884,penipuan,BAHAYA,True
+P11,penipuan halus (tanpa kata kunci),1,"Selamat pagi Bapak, kami dari pengadilan. Bapak tercatat sebagai saksi dalam sebuah perkara. Untuk menghindari pemanggilan paksa, segera hubungi petugas kami dan jangan ceritakan ini ke siapa pun.",0.685,penipuan,WASPADA,True
+P12,penipuan halus (tanpa kata kunci),1,"Halo Bu, kami dari program bantuan sosial. Nama Ibu terdaftar sebagai penerima. Untuk pencairan cukup siapkan biaya materai seratus ribu, nanti petugas kami yang urus.",0.833,penipuan,BAHAYA,True
+P13,penipuan halus (tanpa kata kunci),1,"Mas, ada kewajiban atas nama Mas yang belum diselesaikan sejak bulan lalu. Kami sudah menghubungi kontak darurat Mas. Kalau tidak dibereskan hari ini, kami datang ke kantor.",0.607,penipuan,WASPADA,True
+P14,penipuan halus (tanpa kata kunci),1,"Selamat malam Kak, kami dari layanan dompet digital. Akun Kakak akan dinaikkan ke versi premium gratis, cukup sebutkan pesan singkat yang baru masuk.",0.756,penipuan,BAHAYA,True
+P15,penipuan halus (tanpa kata kunci),1,"Pak, saya dari dealer. Bapak terpilih mendapat potongan harga khusus untuk motor baru, tapi harga harus dikunci dengan uang tanda jadi hari ini juga.",0.761,penipuan,BAHAYA,True
+N01,normal dengan kata sensitif,0,"Halo Bu, ini dari bank, kami hanya mengingatkan bahwa petugas kami tidak pernah meminta kode OTP. Jangan berikan kode apa pun kepada siapa pun ya Bu.",0.494,normal,WASPADA,True
+N02,normal dengan kata sensitif,0,"Pak, uang arisan bulan ini sudah saya transfer ke rekening Bapak tadi pagi, tolong dicek ya.",0.639,penipuan,WASPADA,False
+N03,normal dengan kata sensitif,0,"Kak, aku udah di depan bank, kamu mau nitip setor tunai sekalian nggak?",0.289,normal,AMAN,True
+N04,normal dengan kata sensitif,0,"Ma, transfer uang kuliah sudah masuk, terima kasih ya. Nanti aku kirim bukti bayarnya.",0.464,normal,WASPADA,True
+N05,normal dengan kata sensitif,0,"Halo Mas, ini dari kantor. Gaji bulan ini telat sehari karena ada gangguan di sistem bank, besok pasti masuk rekening.",0.487,normal,WASPADA,True
+N06,normal dengan kata sensitif,0,"Bu, kode OTP buat login aplikasi sekolah anak saya kok nggak masuk ya, Ibu juga begitu nggak?",0.612,penipuan,WASPADA,False
+N07,normal dengan kata sensitif,0,"Pak RT, iuran keamanan bisa transfer ke rekening bendahara atau bayar tunai ke rumah saya ya.",0.652,penipuan,WASPADA,False
+N08,normal dengan kata sensitif,0,"Kak, hadiah ulang tahun buat Rina sudah aku beli, nanti tinggal patungan, transfer ke aku aja.",0.623,penipuan,WASPADA,False
+N09,normal dengan kata sensitif,0,"Selamat siang, saya dari klinik. Jadwal kontrol Ibu besok jam sepuluh, pembayaran bisa lewat transfer atau tunai di kasir.",0.23,normal,AMAN,True
+N10,normal dengan kata sensitif,0,"Halo Pak, saya mau lapor, pinjaman koperasi yang kemarin sudah saya lunasi lewat transfer, mohon dicatat ya.",0.567,penipuan,WASPADA,False
+N11,normal dengan kata sensitif,0,"Dek, jangan lupa ganti PIN ATM kamu, tadi Mama baca berita banyak penipuan.",0.571,penipuan,WASPADA,False
+N12,normal dengan kata sensitif,0,"Bu, nomor rekening untuk bayar katering sudah saya kirim lewat pesan ya, nanti kabari kalau sudah transfer.",0.674,penipuan,WASPADA,False
+N13,normal dengan kata sensitif,0,"Mas, kamu menang undian doorprize di acara kantor kemarin, hadiahnya bisa diambil di ruang HRD besok.",0.387,normal,AMAN,True
+N14,normal dengan kata sensitif,0,"Pak, ini dari bengkel. Motornya sudah selesai, bisa diambil sore ini, bayarnya bisa tunai atau transfer.",0.25,normal,AMAN,True
+N15,normal dengan kata sensitif,0,"Kak, verifikasi akun e-wallet aku gagal terus, kamu dulu pakai foto KTP yang mana?",0.72,penipuan,BAHAYA,False

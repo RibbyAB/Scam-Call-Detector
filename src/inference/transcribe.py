@@ -17,8 +17,10 @@ import time
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+from src.realtime.asr_config import ANTI_REPEAT, DOMAIN_PROMPT, default_model  # noqa: E402
+from src.realtime.text_cleanup import clean_repetitions  # noqa: E402
+
 _lock = threading.Lock()
-_faster_models: dict = {}
 _openai_models: dict = {}
 
 
@@ -36,22 +38,17 @@ class FileTranscript:
 
 
 def _cpu_threads() -> int:
-    try:
-        return max(0, int(os.environ.get("ASR_CPU_THREADS", "0") or 0))
-    except ValueError:
-        return 0
+    from src.realtime.model_loader import _cpu_threads as shared
+
+    return shared()
 
 
 def get_faster_model(size: str):
-    """Muat model sekali per ukuran (aman dipanggil dari beberapa thread)."""
-    with _lock:
-        model = _faster_models.get(size)
-        if model is None:
-            from faster_whisper import WhisperModel
+    """Model Faster-Whisper per ukuran, dimuat sekali per proses (lihat src/realtime/model_loader.py: kunci per
+    ukuran, log waktu download/inisialisasi, fallback CUDA -> CPU). Dipakai bersama oleh mikrofon live dan upload."""
+    from src.realtime.model_loader import get_model
 
-            model = WhisperModel(size, device="cpu", compute_type="int8", cpu_threads=_cpu_threads())
-            _faster_models[size] = model
-        return model
+    return get_model(size)
 
 
 def _transcribe_faster(path: str, size: str, language: str, on_progress) -> FileTranscript:
@@ -59,10 +56,12 @@ def _transcribe_faster(path: str, size: str, language: str, on_progress) -> File
     t0 = time.perf_counter()
     segments, info = model.transcribe(
         str(path),
-        language=language,
+        language=language,                   # dikunci ke "id", tanpa deteksi bahasa otomatis
+        task="transcribe",
+        initial_prompt=DOMAIN_PROMPT,        # konteks telepon/perbankan: cashback, promo, OTP, rekening, ...
         beam_size=1,                         # greedy: beberapa kali lebih cepat daripada beam 5
-        temperature=0.0,                     # tanpa fallback suhu (fallback bisa mengulang dekode berkali-kali)
-        condition_on_previous_text=False,
+        condition_on_previous_text=False,    # jangan bawa token potongan sebelumnya (sumber pengulangan)
+        **ANTI_REPEAT,                       # repetition_penalty, no_repeat_ngram_size, compression ratio, ...
         vad_filter=True,                     # lewati bagian diam
         vad_parameters={"min_silence_duration_ms": 500},
     )
@@ -74,7 +73,7 @@ def _transcribe_faster(path: str, size: str, language: str, on_progress) -> File
             parts.append(text)
         if on_progress and duration:
             on_progress(min(max(float(seg.end) / duration, 0.0), 1.0), " ".join(parts))
-    return FileTranscript(" ".join(" ".join(parts).split()), duration, time.perf_counter() - t0, "faster-whisper")
+    return FileTranscript(clean_repetitions(" ".join(" ".join(parts).split())), duration, time.perf_counter() - t0, "faster-whisper")
 
 
 def _transcribe_openai(path: str, size: str, language: str) -> FileTranscript:
@@ -85,7 +84,8 @@ def _transcribe_openai(path: str, size: str, language: str) -> FileTranscript:
         if model is None:
             model = _openai_models[size] = whisper.load_model(size)
     t0 = time.perf_counter()
-    result = model.transcribe(str(path), language=language, fp16=False, condition_on_previous_text=False)
+    result = model.transcribe(str(path), language=language, fp16=False, condition_on_previous_text=False,
+                              initial_prompt=DOMAIN_PROMPT)
     segs = result.get("segments") or []
     duration = float(segs[-1]["end"]) if segs else 0.0
     return FileTranscript(" ".join(result["text"].split()), duration, time.perf_counter() - t0, "openai-whisper")
@@ -93,11 +93,12 @@ def _transcribe_openai(path: str, size: str, language: str) -> FileTranscript:
 
 def transcribe_file(
     path: str,
-    size: str = "base",
+    size: str | None = None,
     language: str = "id",
     on_progress: Optional[Callable[[float, str], None]] = None,
 ) -> FileTranscript:
     """Transkripsi satu file audio. `on_progress(fraksi 0..1, teks_sejauh_ini)` dipanggil tiap segmen selesai."""
+    size = size or default_model()
     try:
         import faster_whisper  # noqa: F401
     except ImportError:
@@ -105,6 +106,6 @@ def transcribe_file(
     return _transcribe_faster(path, size, language, on_progress)
 
 
-def transcribe(path: str, size: str = "base") -> str:
+def transcribe(path: str, size: str | None = None) -> str:
     """Kompatibel dengan versi lama: kembalikan teksnya saja."""
     return transcribe_file(path, size).text

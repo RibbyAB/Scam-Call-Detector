@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],8.491,partial,3.232,3.232,1.0,3.232,,Selamat siang Bapak.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],15.289,partial,3.563,3.562,7.5,0.475,0.714,"atau Ibu, saya Andi dari bagian keamanan Bank Nasional. Kami mendeteksi adanya transaksi mencurigakan sebesar 7 juta."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],22.491,partial,3.565,3.565,14.16,0.252,0.819,"Rp7 .500 .000 di kartu kredit Anda dari luar negeri. Jika bukan Anda yang melakukan, kami perlu segera membatalkan transaksi."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],29.961,partial,3.768,3.765,15.2,0.248,0.896,kodenya agar akun Anda.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],33.177,final,3.215,3.212,5.52,0.582,0.901,kodenya agar akun Anda tidak kami blokir dalam permanen dalam 5 menit.

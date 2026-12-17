@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],3.137,partial,1.122,1.121,1.0,1.121,,dislamak pagi
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],6.134,partial,1.679,1.674,3.4,0.492,0.303,selamat pagi kami dari layanan bang per seru
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],9.741,partial,1.823,1.82,6.8,0.268,0.381,"Selamat pagi, kami dari layanan bang persero, polong kiramukan kodoh TP yang sudah dikirimkan kepada timka."
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],11.817,final,1.876,1.875,8.9,0.211,0.381,Selamat pagi kami dari layanan bang persero polong kiramakan kodoh TP yang sudah dikirimkan kepada tim kami untuk mengolong firmasi apakah?
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],13.155,partial,1.325,1.313,1.9,0.691,0.444,Bapak memanangkan undian.
+faster-whisper base,Microphone (Noir Voix) [Windows DirectSound],14.733,final,1.658,1.559,3.2,0.487,0.42,lupa memanangkan undian

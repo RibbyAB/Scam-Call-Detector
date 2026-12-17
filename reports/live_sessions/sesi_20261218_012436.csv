@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper medium,Microphone (Noir Voix) [MME],10.632,partial,2.627,2.626,1.0,2.626,mendalam,,,Slamat sore!
+faster-whisper medium,Microphone (Noir Voix) [MME],13.715,partial,3.083,3.081,3.0,1.027,mendalam,,,"Selamat sore, saya bagian verifikasi keamanan bank yang melihatnya."
+faster-whisper medium,Microphone (Noir Voix) [MME],16.999,partial,3.47,3.281,5.2,0.631,mendalam,0.002,0.002,eset bagian verifikasi keamanan bank yang melihat ada percobaan suka perkembungan bankingan.
+faster-whisper medium,Microphone (Noir Voix) [MME],20.905,partial,3.906,3.904,7.94,0.492,mendalam,0.002,0.002,"sedang berbagi verifikasi keamanan bank. Saya melihat ada percobaan suka, periksa Google Banking, dan perangkat baru 10 menit lalu. Saya tidak akan menetok kod."
+faster-whisper medium,Microphone (Noir Voix) [MME],25.2,partial,4.297,4.291,10.74,0.399,mendalam,0.427,0.427,konfirmasi saja apakah...
+faster-whisper medium,Microphone (Noir Voix) [MME],28.257,final,5.321,3.056,2.7,1.132,mendalam,0.015,0.015,"konfirmasi saja, pokoknya ndabain."

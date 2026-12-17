@@ -1,0 +1,5 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],5.853,partial,3.219,3.219,1.0,3.219,,Selamat!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],12.577,partial,3.431,3.43,7.5,0.457,0.968,Nomor Anda terpilih sebagai pemenang udian berhadiah satu unit pemobil atau uang tunai 100 juta dari promo akhir tahun.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],19.659,partial,3.606,3.606,14.34,0.251,0.984,Hadiah sudah siap dikirim hari ini. Bapak hanya perlu membayar biaya administrasi dan pajak pemenang sebesar 2 .500 .000.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],24.175,final,3.45,3.45,12.7,0.272,0.983,Hadiah sudah siap dikirim hari ini. Bapak hanya perlu membayar biaya administrasi dan pajak pemenang sebesar 2 .500 .000 rupiah terlebih dahulu ke rekening pendahara kami.

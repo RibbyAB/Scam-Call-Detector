@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],7.601,partial,3.181,3.18,1.0,3.18,,"Halo, selamat pagi."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],14.291,partial,3.467,3.467,7.4,0.469,0.446,saya Kure dari ekspedisi memantar parket atas nama Budi ke alamat jalan Melati nomor 12.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],17.654,final,3.366,3.359,10.14,0.331,0.45,saya kurai dari ekspedisi memantar parket atas nama Budi ke alamat jalan Melati nomor 12.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],22.363,partial,3.206,3.206,1.0,3.206,0.482,"Osyijias harang,"
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],26.68,final,3.256,3.256,5.3,0.614,0.437,"Posisinya sekarang saya sudah dekat gang, apakah ada orang di rumah yang bisa menerima paketnya?"

@@ -13,6 +13,7 @@ Data:
 import argparse
 import os
 import re
+import sys
 import warnings
 
 import joblib
@@ -26,6 +27,9 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline, make_union
 from sklearn.preprocessing import MultiLabelBinarizer
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from src.models.negation import mark_negation  # noqa: E402
+
 warnings.filterwarnings("ignore")
 
 MANUAL = "data/raw/manual/manual_calls.csv"
@@ -34,6 +38,9 @@ MERGED = "data/processed/dataset_final.csv"   # hasil src/data/merge_dataset.py 
 MODEL_OUT = "models/scam_text_model.joblib"
 MIN_FLAG_SUPPORT = 5
 SEED = 42
+# Naikkan setiap kali fitur/data latih berubah. Aplikasi menolak diam-diam memakai model versi lama:
+# model tanpa versi ini (dilatih sebelum 17 Des 2026) masih menilai "tidak akan meminta OTP" sebagai penipuan.
+MODEL_VERSION = "4-negasi-dan-otp-seimbang"
 
 try:
     from num2words import num2words
@@ -41,18 +48,35 @@ except ImportError:  # angka tidak diubah jadi kata kalau num2words tidak ada
     num2words = None
 
 
+def _number_to_words(match):
+    digits = match.group()
+    if len(digits) > 9:
+        # nomor HP / rekening / kartu: diucapkan per digit. Juga mencegah OverflowError num2words untuk angka
+        # sangat panjang (Whisper kadang menulis deretan angka tanpa spasi), yang sebelumnya membuat sesi
+        # mikrofon berhenti dengan error.
+        return " ".join(num2words(int(d), lang="id") for d in digits)
+    try:
+        return num2words(int(digits), lang="id")
+    except (OverflowError, NotImplementedError, ValueError):
+        return digits
+
+
 def norm(text):
-    """Normalisasi teks: lowercase, angka -> kata, hapus tanda hubung dan tanda baca."""
+    """Normalisasi teks: lowercase, angka -> kata, hapus tanda hubung dan tanda baca. Aman untuk None/kosong."""
+    if text is None or (isinstance(text, float) and text != text):  # None atau NaN
+        return ""
     t = str(text).lower()
     if num2words:
-        t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="id"), t)
+        t = re.sub(r"\d+", _number_to_words, t)
     t = t.replace("-", "")
     t = re.sub(r"[^\w\s]", " ", t)
     return " ".join(t.split())
 
 
 def make_features(kind):
-    word = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+    # n-gram kata 1-3 + penandaan negasi: "tidak akan meminta kode otp" -> "tidak neg_akan neg_meminta neg_kode ..."
+    # sehingga berbeda dari "minta kode otp" (lihat src/models/negation.py)
+    word = TfidfVectorizer(ngram_range=(1, 3), sublinear_tf=True, preprocessor=mark_negation)
     # n-gram karakter: tahan terhadap salah eja ala ASR ("rekarmen" vs "requirement")
     char = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True)
     return {"word": word, "char": char, "word+char": make_union(word, char)}[kind]
@@ -163,7 +187,8 @@ def train_and_save(df, extra=None):
     Y, names = flags_matrix(flag_df)
     flag_model = make_pipeline(make_features("word+char"), OneVsRestClassifier(make_clf())).fit(flag_df["text_n"], Y)
     os.makedirs(os.path.dirname(MODEL_OUT), exist_ok=True)
-    joblib.dump({"type_model": type_model, "flag_model": flag_model, "flag_names": list(names)}, MODEL_OUT)
+    joblib.dump({"type_model": type_model, "flag_model": flag_model, "flag_names": list(names),
+                 "version": MODEL_VERSION, "n_train": int(len(type_X))}, MODEL_OUT)
     print(f"Model disimpan ke {MODEL_OUT}  (kelas: {', '.join(type_model.classes_)})")
 
 

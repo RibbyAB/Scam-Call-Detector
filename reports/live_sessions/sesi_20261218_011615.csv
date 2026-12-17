@@ -1,0 +1,6 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],7.709,partial,3.532,3.532,1.0,3.532,mendalam,,,"Selamat siang, saya..."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],11.954,partial,3.737,3.732,4.6,0.811,mendalam,0.003,0.003,"dari bagian logistik, kami sedang memproses pengiriman barang elektronik."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],16.01,partial,3.836,3.666,1.5,2.444,mendalam,0.002,0.002,...
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],19.444,partial,3.427,3.409,1.5,2.272,mendalam,0.004,0.004,... nomor telepon yang terdapat.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [Windows DirectSound],23.76,final,4.633,3.646,3.9,0.935,mendalam,0.029,0.029,... nomor telepon yang terdaftar di paketnya.

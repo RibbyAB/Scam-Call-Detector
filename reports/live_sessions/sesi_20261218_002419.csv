@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],9.14,partial,3.224,3.224,1.0,3.224,,"Halo, selamat siang."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],12.52,partial,3.378,3.376,4.2,0.804,0.69,Nomor berapa terpilih mendapatkan limit pinjaman dana tunai?
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],15.948,partial,3.429,3.425,6.95,0.493,0.849,Bapak terpilih mendapatkan limit pinjaman dana tunai hingga 50 juta rupiah tanpa survei dan bunga 0%.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],19.524,partial,3.605,3.573,10.05,0.356,0.914,"Untuk proses pencairan hari ini, mohon foto KTP nomor rekening."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],22.948,partial,3.429,3.42,7.69,0.445,0.957,"aktif, dan sebutkan kode verifikasi yang baru masuk ke SMS Bapak."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],26.19,final,6.434,3.239,4.27,0.758,0.957,dan sebutkan kode verifikasi yang baru masuk SMS Bapak.

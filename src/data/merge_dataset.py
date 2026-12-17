@@ -25,6 +25,7 @@ AUDIO = "data/interim/audio_calls.csv"
 SYNTHETIC = [  # (path, flags_annotated)
     ("data/interim/extra_calls.csv", True),      # python src/data/build_extra_data.py
     ("data/interim/synthetic_calls.csv", False),  # python src/data/generate_synthetic.py (butuh GROQ_API_KEY)
+    ("data/interim/hard_negatives.csv", True),   # python src/data/build_hard_negatives.py (negasi/konteks aman)
 ]
 OUTPUT = "data/processed/dataset_final.csv"
 COLS = ["text", "label", "modus", "modus_asli", "sumber", "group_id", "red_flags", "flags_annotated", "split"]

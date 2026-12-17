@@ -1,0 +1,11 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],6.151,partial,3.307,3.307,1.0,3.307,,Terima kasih.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],9.378,final,3.227,3.226,4.3,0.75,,"Tess, tess, tess."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],15.798,partial,3.271,3.271,1.0,3.271,,Selamat pagi.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],19.078,final,3.348,3.276,4.2,0.78,0.441,Selamat pagi teman -teman.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],26.207,partial,3.263,3.263,1.0,3.263,0.441,Tumatiko.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],30.049,final,3.418,3.418,4.7,0.727,0.445,"Oh mati, kubuk, oh. Nigger, nigger."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],36.44,partial,3.21,3.209,1.0,3.209,0.414,Halo?
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],39.807,final,3.366,3.364,4.2,0.801,0.413,Halo semuanya.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],48.294,partial,3.444,3.443,1.0,3.443,0.434,Kualitas Rasa
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],51.62,final,3.651,3.322,4.1,0.81,0.417,"Kualitas transkripsi maaf, mikrofon."

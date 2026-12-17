@@ -5,10 +5,13 @@ Kondisi audio untuk eksperimen (bagian "Experimental Condition" di brief mata ku
   phone         : kualitas telepon (band 300-3400 Hz, 8 kHz, kompresi mu-law 8 bit)
   noise20/10/5  : noise latar (pink) pada SNR 20 / 10 / 5 dB
   phone_noise10 : kualitas telepon + noise SNR 10 dB
+  fast / slow   : tempo bicara 1,25x / 0,8x (time-stretch, nada suara tidak berubah; memakai FFmpeg atempo)
 
 Semua fungsi menerima/mengembalikan float32 mono 16 kHz.
 """
 from __future__ import annotations
+
+import subprocess
 
 import numpy as np
 from scipy import signal
@@ -62,6 +65,23 @@ def measured_snr(clean, noisy):
     return 20 * np.log10(speech_rms(clean) / (np.sqrt(np.mean(n**2)) + 1e-12))
 
 
+def change_speed(x, factor, sr=SR):
+    """Ubah tempo bicara tanpa mengubah nada (FFmpeg atempo). Tanpa FFmpeg: resample biasa (nada ikut berubah)."""
+    x = np.asarray(x, dtype=np.float32)
+    try:
+        out = subprocess.run(
+            ["ffmpeg", "-nostdin", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+             "-filter:a", f"atempo={factor}", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-"],
+            input=x.tobytes(), capture_output=True, check=True,
+        ).stdout
+        return np.frombuffer(out, np.float32).copy()
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        from fractions import Fraction
+
+        f = Fraction(factor).limit_denominator(20)
+        return signal.resample_poly(x, f.denominator, f.numerator).astype(np.float32)
+
+
 CONDITIONS = {
     "clean": lambda x, rng: x,
     "phone": lambda x, rng: to_telephone(x),
@@ -69,4 +89,6 @@ CONDITIONS = {
     "noise10": lambda x, rng: add_noise(x, 10, rng),
     "noise5": lambda x, rng: add_noise(x, 5, rng),
     "phone_noise10": lambda x, rng: add_noise(to_telephone(x), 10, rng),
+    "fast": lambda x, rng: change_speed(x, 1.25),
+    "slow": lambda x, rng: change_speed(x, 0.8),
 }

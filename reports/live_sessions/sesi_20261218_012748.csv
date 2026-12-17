@@ -1,0 +1,8 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],9.22,partial,2.529,2.528,1.0,2.528,cepat,,,"So, what's your..."
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],11.874,partial,2.702,2.653,3.5,0.758,cepat,,,"Sama saya, saya dari bagian logistik."
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],14.819,partial,3.054,2.94,6.1,0.482,cepat,0.49,0.531,"Selamat siang, saya dari bagian logistik. Kami sedang mengproses pengiriman."
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],18.004,partial,3.239,3.14,9.1,0.345,cepat,0.483,0.483,barong elektronik dalam antropon.
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],21.247,partial,3.26,3.241,6.48,0.5,cepat,0.447,0.447,"barung elektronik, kawang, dan bopan. Untuk pengasihkan pengiriman benar -benar sesuai, bisa tolong sebutkan."
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],24.81,partial,3.632,3.559,9.68,0.368,cepat,0.49,0.58,"ke alamat BAPA. Untuk penghasilkan penerima benar -benar sesuai, bisa tolong sebutkan ulang 4 digit terakhir menawarkan teleponnya ke..."
+faster-whisper medium,Microphone (EMEET SmartCam C60E [MME],28.523,final,6.131,3.711,9.28,0.4,cepat,0.574,0.574,"-4. Untuk menghasilkan penerima benar -benar sesuai, bisa tolong sebutkan ulang 4 digit terakhir, nawartara ponen ke -4 di paketnya."

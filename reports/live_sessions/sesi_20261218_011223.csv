@@ -1,0 +1,9 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],7.411,partial,1.926,1.925,1.0,1.925,cepat,,,"Halo, selamat tinggal."
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],8.596,partial,1.183,1.179,3.0,0.393,cepat,0.472,0.472,siang kami dari team recruit meneprusa
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],11.452,partial,2.006,2.004,4.73,0.424,cepat,0.585,0.585,kami dari tim rekrut menerusahaan mendapatkan CV Anda
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],13.096,partial,1.639,1.634,6.83,0.239,cepat,0.573,0.573,team recruit meneperusahaan mendapatkan CV Anda dari platform becarian kerja.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],15.439,partial,1.911,1.909,8.07,0.237,cepat,0.443,0.443,recruit menerusahaan mendapatkan CV Anda dari platform becarian kerja. Kami ingin menjadulkan wawancara online besok.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],17.126,partial,1.685,1.681,10.07,0.167,cepat,0.357,0.357,teltauton meeting.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],20.247,partial,2.778,2.777,3.57,0.778,cepat,0.373,0.373,dan former confirmasi kalirannya akan kapal.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],22.208,final,2.52,1.953,4.97,0.393,cepat,0.426,0.426,dan former confirmasi kalirannya akan kami kirimah loe whatsapp ya.

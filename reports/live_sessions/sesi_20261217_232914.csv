@@ -1,0 +1,16 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [MME],6.64,partial,1.385,1.383,1.0,1.383,,Slamat siyang
+faster-whisper base,Microphone (Noir Voix) [MME],9.764,partial,1.66,1.659,3.9,0.425,0.502,"selamat siang, bepa tau ibu, saya Andy dari bagian kamanan"
+faster-whisper base,Microphone (Noir Voix) [MME],11.633,final,1.876,1.861,5.3,0.351,0.528,"selamat siang, bepa tahun ibu, saya Andy dari bagian Kamanan Balmena Al"
+faster-whisper base,Microphone (Noir Voix) [MME],12.787,partial,1.146,1.139,1.3,0.877,0.561,Kami mandatnya
+faster-whisper base,Microphone (Noir Voix) [MME],15.918,final,1.838,1.834,3.6,0.509,0.602,"Kami mendeteksi, adanya transaksi mencari gakan, sebuah sebuah"
+faster-whisper base,Microphone (Noir Voix) [MME],17.497,partial,1.589,1.562,1.6,0.976,0.703,Saba-sar tu juta limarat tu
+faster-whisper base,Microphone (Noir Voix) [MME],20.344,final,1.611,1.61,4.3,0.374,0.779,sebesar tujutali 500 ribu di kartu kredit anda dari luar negri.
+faster-whisper base,Microphone (Noir Voix) [MME],21.757,partial,1.206,1.205,1.1,1.095,0.784,Jika benar
+faster-whisper base,Microphone (Noir Voix) [MME],24.647,partial,1.413,1.412,3.6,0.392,0.763,"jika bernanda, makukan kami perlu segala membatakan terakhir"
+faster-whisper base,Microphone (Noir Voix) [MME],26.676,final,1.803,1.791,5.0,0.358,0.816,"Jika Anda makan, kami perlu segala membatakan transaksi ini segera juga."
+faster-whisper base,Microphone (Noir Voix) [MME],28.329,partial,1.664,1.643,1.5,1.095,0.765,saya sudah mengirimkan nam di jenis
+faster-whisper base,Microphone (Noir Voix) [MME],30.215,final,1.441,1.44,3.3,0.436,0.781,saya sudah mengirimkan nam budget code batalan kayak saya masada
+faster-whisper base,Microphone (Noir Voix) [MME],31.477,partial,1.258,1.247,1.0,1.247,0.769,di
+faster-whisper base,Microphone (Noir Voix) [MME],35.22,partial,2.024,2.022,3.5,0.578,0.818,Bahan sebutkan kodanya aku Anda tidak biberleker permanendal.
+faster-whisper base,Microphone (Noir Voix) [MME],37.31,final,2.089,2.07,5.3,0.391,0.775,"Bukan sobutkan kodanya, aku landa tidak dibeluh, kira permanin dalam nguam nit."

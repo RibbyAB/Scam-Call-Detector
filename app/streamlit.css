@@ -154,3 +154,25 @@
         min-height: auto;
     }
 }
+
+.live-transcript {
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.live-transcript .partial-text {
+    font-style: italic;
+    color: var(--detector-muted);
+}
+
+.st-key-live_metrics [data-testid="stMetric"] {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--detector-border);
+    border-radius: 0.65rem;
+    background: var(--detector-canvas);
+}
+
+.st-key-live_metrics [data-testid="stMetricValue"] {
+    font-size: 1.35rem;
+}

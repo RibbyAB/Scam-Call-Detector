@@ -1,0 +1,7 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],7.286,partial,3.147,3.147,1.0,3.147,,"Halo, selamat menikmati."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],10.587,partial,3.365,3.298,4.1,0.805,0.51,siang. Kami dari tim rekrutmen perusahaan mendapatkan CV Anda dari Pelasih.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],14.025,partial,3.503,3.434,7.22,0.476,0.483,platform pencarian kerja. Kami ingin menjadwalkan wawancara online.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],17.446,partial,3.421,3.417,7.54,0.453,0.442,"besok pagi, nanti detail tautan meeting dan formuler konfirman."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],20.815,partial,3.371,3.366,7.52,0.448,0.503,formulir konfirmasi kehadirannya akan kami kirim melalui WhatsApp ya.
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],24.089,final,6.066,3.27,5.44,0.601,0.503,formulir konfirmasi kehadirannya akan kami kirim melalui WhatsApp ya.

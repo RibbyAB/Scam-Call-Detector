@@ -1,0 +1,11 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],4.288,partial,0.965,0.965,1.0,0.965,cepat,,,Slamatur.
+faster-whisper small,Microphone (Noir Voix) [MME],6.314,partial,0.988,0.988,3.0,0.329,cepat,0.49,0.552,"Selamat sore, saya dari bagian verifikasi keaman."
+faster-whisper small,Microphone (Noir Voix) [MME],8.333,partial,0.987,0.986,5.0,0.197,cepat,0.487,0.487,"keamanan bank, kami melihat ada..."
+faster-whisper small,Microphone (Noir Voix) [MME],10.375,partial,1.05,1.049,4.88,0.215,cepat,0.483,0.483,percobaan masuk ke aplikasi bank.
+faster-whisper small,Microphone (Noir Voix) [MME],12.384,partial,1.059,1.058,4.58,0.231,cepat,0.49,0.526,mobile banking anda dari perangkat baru.
+faster-whisper small,Microphone (Noir Voix) [MME],14.366,partial,1.018,1.018,4.64,0.219,cepat,0.49,0.507,10 menit lalu.
+faster-whisper small,Microphone (Noir Voix) [MME],16.387,partial,1.061,1.061,4.66,0.228,cepat,0.468,0.468,"Kami tidak akan meminta kode OTP atau pin anda, moor."
+faster-whisper small,Microphone (Noir Voix) [MME],18.401,partial,1.076,1.075,5.66,0.19,cepat,0.412,0.412,mohon confirmasi saja apakah benar anda
+faster-whisper small,Microphone (Noir Voix) [MME],20.506,partial,1.151,1.15,4.82,0.239,cepat,0.388,0.388,"mau konfirmasi saja, apakah benar, anda baru saja mencoba login."
+faster-whisper small,Microphone (Noir Voix) [MME],21.594,final,1.099,1.084,5.92,0.183,cepat,0.388,0.388,"mau konfirmasi saja, apakah benar, anda baru saja mencoba login."

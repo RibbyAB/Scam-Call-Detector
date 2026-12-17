@@ -1,0 +1,5 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,skor_penipuan,teks_update
+faster-whisper base,Microphone (Noir Voix) [MME],3.082,partial,0.71,0.71,1.1,0.646,,di
+faster-whisper base,Microphone (Noir Voix) [MME],4.34,final,1.257,1.255,1.8,0.697,,Bye
+faster-whisper base,Microphone (Noir Voix) [MME],9.249,partial,1.265,1.264,1.0,1.264,,2
+faster-whisper base,Microphone (Noir Voix) [MME],10.566,final,1.571,1.314,1.6,0.821,,2

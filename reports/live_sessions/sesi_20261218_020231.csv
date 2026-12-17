@@ -1,0 +1,5 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],8.775,partial,3.593,3.593,1.0,3.593,mendalam,,,Terima kasih sudah menonton!
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],13.757,partial,4.138,4.137,3.0,1.379,mendalam,,,"Selamat siang, saya bagikan titik sedang membawasnya di bank, harapan, untuk pembentukan."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],18.153,partial,3.877,3.876,5.0,0.775,mendalam,0.259,0.259,"bagian stik sedang bosen di pengaturan ini. Selamat pak, untuk pemilikkan terima benar -benar tolong keulang tiket nomor ternyata."
+faster-whisper large-v3-turbo,Microphone (Noir Voix) [MME],22.2,final,5.425,4.046,5.92,0.683,mendalam,0.327,0.327,"bagian stik sedang bawa saya ingin mengirimkan kredit, komentar, untuk pembentukan terima benar -benar buah tolong keulang tiket nomor 2 net of socket."

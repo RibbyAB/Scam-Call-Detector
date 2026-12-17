@@ -1,0 +1,5 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],7.502,partial,1.959,1.957,1.0,1.957,mendalam,,,Halo.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],9.922,partial,2.037,2.035,3.0,0.678,mendalam,0.003,0.003,selamat siang kami dari team recruit.
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],12.416,partial,1.923,1.874,4.84,0.387,mendalam,0.003,0.003,recruitment
+faster-whisper small,Microphone (Noir Voix) [Windows DirectSound],14.244,final,1.273,1.26,5.91,0.213,mendalam,0.003,0.003,recruitman pro

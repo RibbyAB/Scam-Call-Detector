@@ -1,0 +1,10 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper small,Microphone (Noir Voix) [MME],7.415,partial,0.963,0.963,1.0,0.963,cepat,,,"Halo, selamat tinggal."
+faster-whisper small,Microphone (Noir Voix) [MME],9.389,partial,0.93,0.93,3.0,0.31,cepat,,,siang kami dari tim recruitment perusaha
+faster-whisper small,Microphone (Noir Voix) [MME],11.332,partial,0.969,0.968,4.56,0.212,cepat,0.468,0.468,perusahaan mendapatkan si vian da dari
+faster-whisper small,Microphone (Noir Voix) [MME],13.325,partial,0.995,0.994,5.12,0.194,cepat,0.502,0.502,Sivyanda dari platform pecarian kerja.
+faster-whisper small,Microphone (Noir Voix) [MME],15.391,partial,1.06,1.06,5.7,0.186,cepat,0.539,0.539,si vianda dari platform pecarian kerja. Kami ingin menjaduakan wawancara online besok.
+faster-whisper small,Microphone (Noir Voix) [MME],17.491,partial,1.126,1.125,7.7,0.146,cepat,0.414,0.414,"pagi, nanti di caltautan mits."
+faster-whisper small,Microphone (Noir Voix) [MME],19.406,partial,1.076,1.076,4.54,0.237,cepat,0.35,0.35,Nanti di telah tautan meeting dan formulir konfirmasi kehadiran.
+faster-whisper small,Microphone (Noir Voix) [MME],21.449,partial,1.119,1.117,6.54,0.171,cepat,0.433,0.433,calotawutan meeting dan formulir konfirmasi kehadirannya akan kami kirim melalui WhatsApp ya.
+faster-whisper small,Microphone (Noir Voix) [MME],22.518,final,1.07,1.067,6.36,0.168,cepat,0.459,0.459,calotawutan meeting dan formulir konfirmasi kehadiran nya akan kami kirim melalui WhatsApp ya.

@@ -1,0 +1,8 @@
+model,device,waktu_s,jenis,latency_s,proc_s,audio_s,rtf,mode_analisis,skor_penipuan,skor_model,teks_update
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],5.813,partial,3.803,3.803,1.0,3.803,mendalam,,,Selamat.
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],9.541,final,3.913,3.725,4.0,0.931,mendalam,,,Selamat.
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],16.303,partial,3.357,3.357,1.0,3.357,mendalam,,,Selamat menikmati.
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],21.038,partial,3.728,3.727,3.0,1.242,mendalam,,,Terima kasih.
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],25.471,partial,3.775,3.774,5.0,0.755,mendalam,,,
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],29.933,partial,3.778,3.777,3.6,1.049,mendalam,,,Terima kasih.
+faster-whisper large-v3-turbo,Microphone (EMEET SmartCam C60E [MME],33.292,final,6.727,3.358,3.8,0.884,mendalam,,,Terima kasih.
