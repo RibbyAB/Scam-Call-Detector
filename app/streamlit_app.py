@@ -3,9 +3,11 @@
 Jalankan dari folder root project:
     streamlit run app/streamlit_app.py
 """
+import json
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 # supaya `import src...` jalan walau streamlit dijalankan dari folder lain
@@ -101,6 +103,44 @@ def show_result(res: dict):
         st.json(res["probabilitas"])
 
 
+# STUN hanya dipakai browser dan server untuk saling menemukan alamat jaringan. Suara TIDAK dikirim ke server
+# tersebut; audio tetap mengalir langsung dari browser ke aplikasi lokal. Tanpa STUN (iceServers kosong) koneksi
+# sering gagal di komputer dengan banyak adaptor jaringan (VPN, WSL/Hyper-V, VirtualBox).
+# Ganti lewat variabel lingkungan SCAM_ICE_SERVERS:
+#   SCAM_ICE_SERVERS=none                                       -> tanpa STUN (perilaku lama, sepenuhnya offline)
+#   SCAM_ICE_SERVERS='[{"urls": ["stun:stun.example.org:3478"]}]' -> server STUN/TURN sendiri
+DEFAULT_ICE_SERVERS = [{"urls": ["stun:stun.l.google.com:19302"]}]
+CONNECT_WARN_SECONDS = 10
+
+
+def ice_servers():
+    raw = os.environ.get("SCAM_ICE_SERVERS")
+    if raw is None:
+        return DEFAULT_ICE_SERVERS
+    if raw.strip().lower() in ("", "none", "off", "local"):
+        return []
+    try:
+        servers = json.loads(raw)
+    except json.JSONDecodeError:
+        st.warning("SCAM_ICE_SERVERS bukan JSON yang valid, memakai STUN bawaan.")
+        return DEFAULT_ICE_SERVERS
+    return servers if isinstance(servers, list) else [servers]
+
+
+def _set_microphone(on: bool):
+    microphone = st.session_state.get("live_microphone_sink")
+    previous = microphone.recording if microphone is not None else None
+    st.session_state["mic_on"] = on
+    st.session_state["mic_started_at"] = time.time() if on else None
+    if on:
+        # Sesi baru = objek recording baru (dibuat saat audio browser benar-benar tersambung).
+        st.session_state["mic_previous_recording"] = previous
+    elif previous is not None:
+        # Tutup sesi sekarang juga. Kalau koneksi tidak pernah tersambung, streamlit-webrtc tidak pernah
+        # memanggil stop(), dan status lama tertahan di "Menyelesaikan transkripsi...". on_ended() aman dipanggil dua kali.
+        previous.on_ended()
+
+
 def show_microphone():
     try:
         from streamlit_webrtc import WebRtcMode, webrtc_streamer
@@ -113,59 +153,100 @@ def show_microphone():
 
     if "live_microphone_sink" not in st.session_state:
         st.session_state["live_microphone_sink"] = BrowserMicrophone()
+    st.session_state.setdefault("mic_on", False)
     microphone = st.session_state["live_microphone_sink"]
     live_model = st.session_state.get("live_model", MODEL_SIZE)
     microphone.model_size = live_model  # dipakai saat Mulai berikutnya
     preload_browser_backend(live_model)  # muat + hangatkan model di thread latar, supaya ucapan pertama tidak menunggu
+    mic_on = st.session_state["mic_on"]
+
     with st.container(key="microphone_panel", border=True, gap="small"):
         st.subheader("Mikrofon")
-        st.caption("Klik **Mulai**, lalu izinkan browser mengakses mikrofon saat diminta.")
-        stream = webrtc_streamer(
+        st.caption("Klik **Mulai**, lalu izinkan browser mengakses mikrofon saat diminta. "
+                   "Mikrofon bisa diganti lewat ikon mikrofon setelah perekaman berjalan.")
+        if mic_on:
+            st.button("Berhenti", icon=":material/stop_circle:", key="mic_stop",
+                      on_click=_set_microphone, args=(False,))
+        else:
+            st.button("Mulai", type="primary", icon=":material/mic:", key="mic_start",
+                      on_click=_set_microphone, args=(True,))
+
+        # Tombol Start/Stop dan dialog "Select device" bawaan streamlit-webrtc disembunyikan dengan
+        # desired_playing_state. Dialog itu selalu menampilkan kotak pratinjau kamera, padahal aplikasi ini
+        # hanya memakai audio. Pilihan mikrofon tetap ada lewat ikon mikrofon saat perekaman berjalan.
+        webrtc_streamer(
             key="live_microphone",
             mode=WebRtcMode.SENDONLY,
             media_stream_constraints={"video": False, "audio": True},
-            rtc_configuration={"iceServers": []},
+            rtc_configuration={"iceServers": ice_servers()},
+            desired_playing_state=mic_on,
             sink_audio_track=microphone,
             translations={
-                "start": "Mulai",
-                "stop": "Berhenti",
-                "select_device": "Pilih mikrofon",
-                "select_microphone": "Pilih mikrofon",
                 "mute_microphone": "Bisukan mikrofon",
                 "unmute_microphone": "Aktifkan suara mikrofon",
+                "select_microphone": "Pilih mikrofon",
+                "media_api_not_available": "Browser ini tidak mendukung akses mikrofon. "
+                                           "Buka aplikasi lewat http://localhost.",
+                "device_ask_permission": "Izinkan browser mengakses mikrofon.",
+                "device_not_available": "Mikrofon tidak ditemukan.",
+                "device_access_denied": "Akses mikrofon ditolak. Izinkan lewat ikon gembok di bilah alamat browser.",
             },
         )
-        recording = microphone.recording
-        playing = stream.state.playing
-        refreshing = recording is not None and not recording.snapshot().finished
 
-        @st.fragment(run_every=0.1 if playing and refreshing else None)
-        def show_input_meter():
+        def live_state():
+            """Status dibaca ulang tiap kali fragment berjalan, bukan dari nilai saat halaman terakhir dirender."""
+            recording = microphone.recording
+            if recording is not None and recording is st.session_state.get("mic_previous_recording"):
+                recording = None  # sisa sesi sebelumnya
             result = recording.snapshot() if recording is not None else LiveResult()
+            on = st.session_state.get("mic_on", False)
+            connected = on and recording is not None and not result.finished
+            busy = connected or (recording is not None and not result.finished)
+            return recording, result, on, connected, busy
+
+        _, _, _, _, busy_now = live_state()
+        interval = 0.15 if (mic_on or busy_now) else None
+
+        @st.fragment(run_every=interval)
+        def show_input_meter():
+            recording, result, on, connected, busy = live_state()
+            if not on and not busy and interval is not None:
+                st.rerun()  # sesi selesai: hentikan pembaruan berkala
             with st.container(key="input_meter", gap="xxsmall"):
                 with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
                     st.markdown("**Level suara**")
                     if result.error:
                         st.badge("Mikrofon bermasalah", color="red")
+                    elif on and not connected:
+                        st.badge("Menghubungkan mikrofon…", color="blue")
+                    elif connected and result.ready:
+                        st.badge("Mendengarkan", icon=":material/graphic_eq:", color="green")
+                    elif connected:
+                        st.badge(f"Memuat Faster-Whisper {live_model}…", color="blue")
+                    elif busy:
+                        st.badge("Menyelesaikan transkripsi…", color="blue")
                     elif result.finished:
                         st.badge("Sesi selesai", icon=":material/check:", color="gray")
-                    elif recording is None and not playing:
-                        st.badge("Siap", color="gray")
-                    elif not playing:
-                        st.badge("Menyelesaikan transkripsi…", color="blue")
-                    elif result.ready:
-                        st.badge("Mendengarkan", icon=":material/graphic_eq:", color="green")
                     else:
-                        st.badge(f"Memuat Faster-Whisper {live_model}…", color="blue")
-                st.progress(round(result.level * 100) if playing else 0)
+                        st.badge("Siap", color="gray")
+                st.progress(round(result.level * 100) if connected else 0)
+
+            started = st.session_state.get("mic_started_at")
+            if on and not connected and started and time.time() - started > CONNECT_WARN_SECONDS:
+                st.warning(
+                    "Koneksi mikrofon belum tersambung. Coba langkah berikut:\n"
+                    "1. Buka aplikasi lewat **http://localhost:8501**, bukan alamat Network URL.\n"
+                    "2. Pastikan browser sudah diizinkan memakai mikrofon.\n"
+                    "3. Matikan VPN sementara, lalu klik **Berhenti** dan **Mulai** lagi.\n"
+                    "4. Jika muncul dialog Windows Firewall untuk Python, pilih **Allow access**.",
+                    icon=":material/wifi_off:",
+                )
 
         show_input_meter()
 
-    @st.fragment(run_every=0.5 if refreshing else None)
+    @st.fragment(run_every=0.5 if interval is not None else None)
     def show_live_result():
-        result = recording.snapshot() if recording is not None else LiveResult()
-        if result.finished and refreshing:
-            st.rerun()
+        _, result, _, _, _ = live_state()
 
         if result.error:
             st.error(f"Pemrosesan mikrofon gagal. Klik Berhenti lalu coba lagi. {result.error}")
