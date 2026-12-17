@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import queue
+import os
 from threading import Event, Thread
 from time import perf_counter
 
@@ -23,7 +24,41 @@ from src.realtime.trace import trace
 
 logger = logging.getLogger(__name__)
 
-RTC_CONFIGURATION = {"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]}
+def get_rtc_configuration() -> dict:
+    """Bangun konfigurasi ICE server (STUN + TURN opsional dari Streamlit Secrets/env)."""
+    ice_servers = [{"urls": ["stun:stun.l.google.com:19302"]}]
+    username = os.getenv("TURN_USERNAME")
+    credential = os.getenv("TURN_CREDENTIAL")
+    turn_urls = os.getenv("TURN_URLS")
+
+    if not (username and credential):
+        try:
+            import streamlit as st
+            username = username or st.secrets.get("TURN_USERNAME")
+            credential = credential or st.secrets.get("TURN_CREDENTIAL")
+            turn_urls = turn_urls or st.secrets.get("TURN_URLS")
+        except Exception:
+            pass
+
+    if username and credential:
+        urls = (
+            [u.strip() for u in turn_urls.split(",") if u.strip()]
+            if isinstance(turn_urls, str)
+            else [
+                "turn:a.relay.metered.ca:80",
+                "turn:a.relay.metered.ca:443",
+                "turn:a.relay.metered.ca:443?transport=tcp",
+            ]
+        )
+        ice_servers.append({
+            "urls": urls,
+            "username": username,
+            "credential": credential,
+        })
+    return {"iceServers": ice_servers}
+
+
+RTC_CONFIGURATION = get_rtc_configuration()
 MEDIA_STREAM_CONSTRAINTS = {"audio": True, "video": False}
 AUDIO_RECEIVER_SIZE = 1024
 IDLE_TIMEOUT_SEC = 20.0   # tidak ada frame selama ini (tab ditutup / koneksi putus) -> sesi diakhiri
