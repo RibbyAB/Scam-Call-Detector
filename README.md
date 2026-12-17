@@ -33,7 +33,8 @@ Deteksi telepon penipuan berbahasa Indonesia: audio -> Whisper -> model teks -> 
 ## Setup
     python -m venv .venv
     .venv\Scripts\activate        (Windows)
-    pip install -r requirements.txt
+    pip install -r requirements-dev.txt     (lokal: termasuk IndoBERT/torch, evaluasi, notebook, tes)
+    pip install -r requirements.txt         (runtime saja; dipakai Streamlit Cloud)
 
 Semua script dijalankan dari folder root project. Whisper butuh `ffmpeg`.
 
@@ -76,7 +77,10 @@ Jalankan `python src/models/train_baseline.py` untuk menyiapkan skor dan tanda b
   memakai **mikrofon browser lewat WebRTC** (`streamlit-webrtc`, `src/realtime/browser_audio.py`): transkrip tetap
   live, dengan mesin yang sama (Faster-Whisper + LocalAgreement + deteksi penipuan). Di bawahnya ada perekam cepat
   `st.audio_input` bila WebRTC tidak tersambung (mis. jaringan kantor memblokir UDP; tambahkan server TURN bila perlu).
-- Kualitas live bawaan di cloud: `tiny` (<= 2 core) atau `small`; paksa dengan `SCAM_LIVE_MODEL`.
+- Hemat memori (RAM ~1 GB) otomatis di cloud (`src/realtime/runtime_env.py`; paksa dengan `SCAM_CLOUD=1/0`):
+  Whisper hanya `tiny`/`base` int8 (bawaan live `tiny`, file `base`), maks. 2 model di RAM (yang lama dilepas),
+  Mode Mendalam (IndoBERT/torch) dikunci ke Mode Cepat, rekaman maks. 10 menit, `gc.collect()` setelah tiap
+  rekaman/sesi. `requirements.txt` hanya berisi paket runtime (tanpa torch/transformers).
 - Semua audio untuk Whisper didekode sendiri menjadi NumPy 16 kHz (`src/inference/audio_io.py`: scipy/soundfile/
   ffmpeg/PyAV). faster-whisper tidak pernah menerima path/bytes, sehingga error PyAV
   `open() got an unexpected keyword argument 'metadata_errors'` tidak bisa terjadi.

@@ -73,6 +73,33 @@ def is_cached(size: str) -> bool:
         return False
 
 
+_max_models: int | None = None   # None = tanpa batas (lokal); di cloud diatur set_max_models(2)
+
+
+def set_max_models(n: int | None) -> None:
+    """Batasi jumlah model Whisper di RAM (cloud: 2). Model paling lama tidak dipakai dilepas lebih dulu."""
+    global _max_models
+    _max_models = n
+    _evict(keep_free=0)
+
+
+def _evict(keep_free: int) -> None:
+    """Lepas model LRU sampai jumlah model + `keep_free` <= batas. Memori benar-benar kembali setelah sesi yang
+    masih memakai model itu (bila ada) selesai."""
+    import gc
+
+    if _max_models is None:
+        return
+    removed = []
+    while _models and len(_models) + keep_free > _max_models:
+        size = next(iter(_models))            # dict menjaga urutan pakai: yang pertama = paling lama tidak dipakai
+        _models.pop(size)
+        removed.append(size)
+    if removed:
+        gc.collect()
+        log(f"memori: model {', '.join(removed)} dilepas (batas {_max_models} model di RAM)")
+
+
 def is_loaded(size: str) -> bool:
     return size in _models
 
@@ -101,6 +128,7 @@ def get_model(size: str):
     global _cuda_broken
     hit = _models.get(size)
     if hit is not None:
+        _models[size] = _models.pop(size)   # tandai baru dipakai (LRU)
         return hit[0]
     lock = _lock_for(size)
     if lock.locked():
@@ -112,6 +140,7 @@ def get_model(size: str):
         from faster_whisper import WhisperModel
         from faster_whisper.utils import download_model
 
+        _evict(keep_free=1)  # beri tempat untuk model baru SEBELUM memuat (puncak memori lebih rendah)
         t0 = time.time()
         plan = _device_plan()
         cached = is_cached(size)

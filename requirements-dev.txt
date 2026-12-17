@@ -1,0 +1,10 @@
+# Untuk pengembangan di komputer sendiri (TIDAK dipasang di Streamlit Cloud):
+#   pip install -r requirements-dev.txt
+-r requirements.txt
+torch              # Mode Mendalam (IndoBERT) dan training: src/models/train_indobert.py, src/inference/predict.py
+transformers
+openai-whisper     # cadangan bila faster-whisper tidak ada; src/data/audio_to_dataset.py
+groq               # opsional: src/data/generate_synthetic.py (butuh GROQ_API_KEY)
+jiwer              # evaluasi WER/CER: scripts/evaluate_asr.py, src/eval/
+matplotlib         # notebook 01-05
+pytest

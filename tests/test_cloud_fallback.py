@@ -30,7 +30,8 @@ SCAM = ("Selamat siang Pak, saya dari bank. Ada transaksi mencurigakan di rekeni
 
 @pytest.fixture
 def no_portaudio(tmp_path, monkeypatch):
-    """Meniru Streamlit Cloud: `import sounddevice` gagal dengan OSError seperti aslinya."""
+    """Meniru Streamlit Cloud: `import sounddevice` gagal dengan OSError seperti aslinya (dan mode cloud aktif)."""
+    monkeypatch.setenv("SCAM_CLOUD", "1")
     (tmp_path / "sounddevice.py").write_text('raise OSError("PortAudio library not found")\n')
     monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.delitem(sys.modules, "sounddevice", raising=False)
@@ -45,7 +46,7 @@ def fake_whisper(monkeypatch):
 
     calls = []
 
-    def transcribe_file(path, size=None, language="id", on_progress=None):
+    def transcribe_file(path, size=None, language="id", on_progress=None, max_seconds=None):
         calls.append((type(path).__name__, size))
         if on_progress:
             on_progress(1.0, SCAM)

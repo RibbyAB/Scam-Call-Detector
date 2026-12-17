@@ -3,6 +3,7 @@
 Jalankan dari folder root project:
     streamlit run app/streamlit_app.py
 """
+import gc
 import hashlib
 import html
 import os
@@ -68,11 +69,13 @@ EXAMPLES = {
 
 
 def transcribe_upload(uploaded, size: str, on_progress=None):
+    """`uploaded`: bytes rekaman, atau UploadedFile / hasil st.audio_input."""
     """Rekaman unggahan / st.audio_input -> transkrip. Bytes didekode sendiri menjadi array NumPy 16 kHz
     (src/inference/audio_io.py), jadi faster-whisper tidak pernah memanggil av.open(..., metadata_errors=...)."""
     from src.inference.transcribe import transcribe_file
 
-    return transcribe_file(uploaded.getvalue(), size, on_progress=on_progress)
+    data = uploaded if isinstance(uploaded, (bytes, bytearray)) else uploaded.getvalue()
+    return transcribe_file(data, size, on_progress=on_progress, max_seconds=MAX_AUDIO_SEC)
 
 
 def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = False):
@@ -90,6 +93,8 @@ def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = 
     else:
         st.audio(uploaded)
         run = st.button("Analisis audio", type="primary", key=f"{key}_analyze")
+    if not run:
+        del data  # tidak diproses pada rerun ini: jangan simpan salinan bytes rekaman selama render
     if run:
         bar = st.progress(0.0, text="Memuat model (hanya lambat pada pemakaian pertama)…")
         preview = st.empty()
@@ -99,17 +104,21 @@ def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = 
             preview.caption(text[-300:])
 
         try:
-            res = transcribe_upload(uploaded, size, on_progress)
+            res = transcribe_upload(data, size, on_progress)  # bytes yang sama, tanpa salinan kedua
             st.session_state[f"{key}_transcript"] = res.text
             st.session_state[f"{key}_stats"] = (res.audio_sec, res.elapsed_sec, res.rtf, res.backend)
             st.session_state[f"{key}_digest"] = digest
         except ImportError:
             st.error("Pasang faster-whisper: pip install faster-whisper")
+        except ValueError as e:  # rekaman terlalu panjang untuk server ini
+            st.warning(str(e))
         except Exception as e:  # noqa: BLE001  (file rusak, model gagal diunduh, dll.)
             st.error(f"Gagal memproses rekaman: {e}")
         finally:
             bar.empty()
             preview.empty()
+            del data
+            gc.collect()  # lepas audio hasil dekode (float32) dan buffer Whisper segera, jangan tunggu GC
 
     if st.session_state.get(f"{key}_digest") != digest:
         return
@@ -129,7 +138,7 @@ def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = 
 
 
 def run_predict(text: str, threshold: float) -> dict:
-    if engine != ENGINE_AI:
+    if engine != ENGINE_AI or IS_CLOUD:  # di cloud IndoBERT/torch tidak pernah dimuat
         return predict_text(text, threshold=threshold)
     client = bert_process()  # IndoBERT di proses terpisah; torch tidak dimuat di proses Streamlit
     if not client.ready:
@@ -206,7 +215,7 @@ ENGINE_FAST = "Cepat (Tampilkan Alasan & Tanda Bahaya)"
 ENGINE_AI = "Mendalam (Pahami Alur Percakapan)"
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner=False, max_entries=2)  # maks. 2 model Whisper dirujuk cache (hemat RAM)
 def load_whisper(size: str):
     """Model Whisper per ukuran, dimuat SEKALI untuk seluruh aplikasi (cache_resource, berlaku lintas sesi/rerun).
 
@@ -277,7 +286,8 @@ def show_bert_status():
 
 
 def load_scorer():
-    mode = "mendalam" if st.session_state.get("engine") == ENGINE_AI and bert_available() else "cepat"
+    mode = "mendalam" if (st.session_state.get("engine") == ENGINE_AI and bert_available()
+                          and not st.session_state.get("_is_cloud", False)) else "cepat"
     return _load_scorer(mode, model_mtime())
 
 
@@ -287,19 +297,26 @@ except Exception:  # noqa: BLE001  (numpy/faster-whisper belum terpasang, dsb.):
     LiveResult = LocalMicrophone = list_input_devices = microphone_support = None
 
 
-def cloud_live_model() -> str:
-    """Kualitas live bawaan di server tanpa mikrofon fisik (Streamlit Cloud, CPU terbatas): tiny bila <= 2 core,
-    selain itu small. Bisa dipaksa lewat SCAM_LIVE_MODEL."""
-    env = os.environ.get("SCAM_LIVE_MODEL")
-    if env in QUALITY_LABELS:
-        return env
-    return "tiny" if (os.cpu_count() or 1) <= 2 else "small"
+# --------------------------------------------------------------------------- lokal vs cloud (hemat memori)
+from src.realtime.runtime_env import (CLOUD_MAX_AUDIO_SEC, CLOUD_MAX_MODELS, CLOUD_MODELS,  # noqa: E402
+                                      cloud_mode)
 
-
-# Server tanpa mikrofon fisik (cloud): pakai model live yang ringan agar tidak tertinggal/timeout.
 LOCAL_MIC_AVAILABLE = bool(microphone_support is not None and microphone_support()[0])
-if not LOCAL_MIC_AVAILABLE:
-    DEFAULT_LIVE_MODEL = cloud_live_model()
+IS_CLOUD, CLOUD_REASON = cloud_mode(LOCAL_MIC_AVAILABLE, cuda_available())
+if IS_CLOUD:
+    # Streamlit Community Cloud (~1 GB RAM): hanya Whisper tiny/base int8, paling banyak 2 model di RAM,
+    # Mode Mendalam (IndoBERT/torch) dikunci, rekaman dibatasi 10 menit.
+    from src.realtime.model_loader import set_max_models
+
+    set_max_models(CLOUD_MAX_MODELS)
+    QUALITY_OPTIONS = [m for m in QUALITY_LABELS if m in CLOUD_MODELS]
+    _env_live = os.environ.get("SCAM_LIVE_MODEL")
+    DEFAULT_LIVE_MODEL = _env_live if _env_live in CLOUD_MODELS else "tiny"
+    DEFAULT_MODEL = DEFAULT_MODEL if DEFAULT_MODEL in CLOUD_MODELS else "base"
+    MAX_AUDIO_SEC = CLOUD_MAX_AUDIO_SEC
+else:
+    QUALITY_OPTIONS = list(QUALITY_LABELS)
+    MAX_AUDIO_SEC = None
 
 
 # --------------------------------------------------------------------------- mikrofon
@@ -327,6 +344,7 @@ def _start_microphone():
 def _stop_microphone():
     st.session_state["local_microphone"].stop()
     st.session_state["mic_on"] = False
+    gc.collect()
 
 
 def _live_state(microphone):
@@ -565,6 +583,7 @@ def show_browser_live(reason: str | None):
                 st.error(f"Sesi live gagal dimulai: {exc}")
         elif not playing and microphone.active:
             microphone.stop()
+            gc.collect()
         st.session_state["mic_on"] = playing
         if ctx.state.signalling and not ctx.state.playing:
             st.caption("Menghubungkan ke browser… Bila tidak tersambung dalam beberapa detik, pakai perekam cepat di "
@@ -666,14 +685,17 @@ st.html(
 
 with st.sidebar:
     st.header("Pengaturan")
+    st.session_state["_is_cloud"] = IS_CLOUD
+    if st.session_state.get("live_model") not in QUALITY_OPTIONS:  # pilihan lama yang tidak diizinkan di cloud
+        st.session_state.pop("live_model", None)
     whisper_size = st.selectbox(
-        "Kualitas Teks (File Rekaman)", list(QUALITY_LABELS), index=list(QUALITY_LABELS).index(DEFAULT_MODEL)
-        if DEFAULT_MODEL in QUALITY_LABELS else 2, format_func=QUALITY_LABELS.get,
+        "Kualitas Teks (File Rekaman)", QUALITY_OPTIONS, index=QUALITY_OPTIONS.index(DEFAULT_MODEL)
+        if DEFAULT_MODEL in QUALITY_OPTIONS else 0, format_func=QUALITY_LABELS.get,
         help="Seberapa teliti rekaman diubah menjadi tulisan. Makin akurat, makin lama prosesnya.")
     if ON_CPU and whisper_size in HEAVY_ON_CPU:
         st.caption(":orange[Tanpa GPU, rekaman akan diproses jauh lebih lama dengan pilihan ini.]")
     live_choice = st.selectbox(
-        "Kualitas Teks (Live Mikrofon)", list(QUALITY_LABELS), index=list(QUALITY_LABELS).index(DEFAULT_LIVE_MODEL),
+        "Kualitas Teks (Live Mikrofon)", QUALITY_OPTIONS, index=QUALITY_OPTIONS.index(DEFAULT_LIVE_MODEL),
         format_func=QUALITY_LABELS.get,
         key="live_model", disabled=st.session_state.get("mic_on", False),
         help="Seberapa teliti suara dari mikrofon diubah menjadi tulisan. Kalau tulisan muncul terlambat, pilih "
@@ -684,8 +706,13 @@ with st.sidebar:
                    "(Direkomendasikan)**.", icon=":material/speed:")
     st.caption("Pilih kualitas pengenalan suara sesuai kecepatan komputer Anda. "
                "Bahasa otomatis diatur ke Bahasa Indonesia.")
+    if IS_CLOUD:
+        st.caption(":orange[Versi online (memori server terbatas): hanya kualitas Tercepat dan Lebih Cepat. Kualitas "
+                   "lebih tinggi tersedia saat aplikasi dijalankan di komputer sendiri.]")
     st.divider()
-    bert_ok = bert_available()
+    bert_ok = bert_available() and not IS_CLOUD
+    if IS_CLOUD:
+        st.session_state["engine"] = ENGINE_FAST  # Mode Mendalam dikunci: IndoBERT/torch terlalu besar untuk RAM 1 GB
     engine = st.radio(
         "Jenis Analisis Penipuan", [ENGINE_FAST, ENGINE_AI], index=0, key="engine",
         disabled=not bert_ok or st.session_state.get("mic_on", False),
@@ -695,7 +722,11 @@ with st.sidebar:
         ],
         help="Berlaku untuk semua tab, termasuk mikrofon. Saat mikrofon aktif pilihan ini dikunci; "
              "berhentikan mikrofon dulu untuk mengganti mode.")
-    if not bert_ok:
+    if IS_CLOUD:
+        engine = ENGINE_FAST
+        st.caption("Mode Mendalam (IndoBERT) tersedia saat aplikasi dijalankan di komputer sendiri. Versi online "
+                   "memakai Mode Cepat agar memori server cukup.")
+    elif not bert_ok:
         engine = ENGINE_FAST
         st.caption("Mode Mendalam belum tersedia di komputer ini.")
     elif engine == ENGINE_AI:

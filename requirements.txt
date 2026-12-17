@@ -1,27 +1,20 @@
-pandas
+# Runtime aplikasi Streamlit (lokal & Streamlit Community Cloud). Hanya paket yang diimpor saat aplikasi berjalan.
+# Training IndoBERT, evaluasi, notebook, dan tes: pip install -r requirements-dev.txt
+streamlit>=1.56
 numpy
+pandas
 scikit-learn
 joblib
 num2words
-matplotlib
-seaborn
-torch
-transformers
-datasets
-openai-whisper
-groq
-streamlit>=1.56
-streamlit-webrtc>=0.79.1   # mikrofon browser (WebRTC) untuk transkrip live di server cloud
+scipy
+soxr
+soundfile
 faster-whisper
 # PyAV: dipakai streamlit-webrtc/aiortc (av>=15.1,<20) dan sebagai pembaca m4a/webm cadangan.
 # Audio untuk Whisper SELALU didekode sendiri ke NumPy (src/inference/audio_io.py), jadi faster-whisper tidak
 # pernah memanggil av.open(..., metadata_errors=...) yang gagal di PyAV versi baru.
 av>=15.1.0,<20
-soundfile
-sounddevice
-cryptography<51; python_version < '3.11'
+streamlit-webrtc>=0.79.1   # mikrofon browser (WebRTC) untuk transkrip live di server cloud
 aiortc>=1.17.2; python_version >= '3.11'
-jiwer
-scipy
-pytest
-soxr
+cryptography<51; python_version < '3.11'
+sounddevice                # mikrofon lokal; di cloud tidak terpakai (PortAudio tidak ada) dan dilewati otomatis

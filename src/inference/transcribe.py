@@ -98,6 +98,7 @@ def transcribe_file(
     size: str | None = None,
     language: str = "id",
     on_progress: Optional[Callable[[float, str], None]] = None,
+    max_seconds: float | None = None,
 ) -> FileTranscript:
     """Transkripsi satu rekaman. `path` boleh berupa path, bytes, BytesIO, UploadedFile, atau array NumPy 16 kHz.
     `on_progress(fraksi 0..1, teks_sejauh_ini)` dipanggil tiap segmen selesai.
@@ -107,6 +108,10 @@ def transcribe_file(
     size = size or default_model()
     audio = path if isinstance(path, np.ndarray) else load_audio_numpy(path)
     audio = audio.astype(np.float32, copy=False)
+    if max_seconds and len(audio) > max_seconds * 16000:
+        raise ValueError(f"Rekaman terlalu panjang ({len(audio) / 16000 / 60:.1f} menit). Di server ini batasnya "
+                         f"{max_seconds / 60:.0f} menit agar memori cukup; potong rekamannya atau jalankan aplikasi "
+                         "di komputer sendiri.")
     try:
         importlib.import_module("faster_whisper")
     except ImportError:

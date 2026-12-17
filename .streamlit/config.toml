@@ -14,3 +14,7 @@ backgroundColor = "#181714"
 secondaryBackgroundColor = "#302b24"
 textColor = "#f3eee5"
 borderColor = "#413d37"
+
+[server]
+# Batasi ukuran upload agar file besar tidak menghabiskan RAM server cloud (~1 GB).
+maxUploadSize = 50
