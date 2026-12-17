@@ -1,22 +1,32 @@
-pandas
+# Core & UI
+streamlit>=1.56
+streamlit-webrtc>=0.79.1
+
+# Audio & Speech-to-Text
+faster-whisper
+av>=11.0.0
+sounddevice
+scipy
+soxr
+jiwer
+num2words
+openai-whisper
+groq
+
+# Data & ML / NLP
 numpy
+pandas
 scikit-learn
 joblib
-num2words
-matplotlib
-seaborn
 torch
 transformers
 datasets
-openai-whisper
-groq
-streamlit>=1.56
-streamlit-webrtc>=0.79.1
-faster-whisper
-sounddevice
+
+# Visualisasi & Testing
+matplotlib
+seaborn
+pytest
+
+# Kompatibilitas WebRTC / Enkripsi
 cryptography<51; python_version < '3.11'
 aiortc>=1.17.2; python_version >= '3.11'
-jiwer
-scipy
-pytest
-soxr
