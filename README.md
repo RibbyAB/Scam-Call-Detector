@@ -71,6 +71,17 @@ sudah utuh yang dikunci.
 Tidak ada layanan speech recognition eksternal yang dipanggil.
 Jalankan `python src/models/train_baseline.py` untuk menyiapkan skor dan tanda bahaya.
 
+## Deploy ke Streamlit Community Cloud
+- Server cloud tidak punya mikrofon/PortAudio. Aplikasi mendeteksinya otomatis (tanpa pesan error) dan tab Mikrofon
+  memakai **mikrofon browser lewat WebRTC** (`streamlit-webrtc`, `src/realtime/browser_audio.py`): transkrip tetap
+  live, dengan mesin yang sama (Faster-Whisper + LocalAgreement + deteksi penipuan). Di bawahnya ada perekam cepat
+  `st.audio_input` bila WebRTC tidak tersambung (mis. jaringan kantor memblokir UDP; tambahkan server TURN bila perlu).
+- Kualitas live bawaan di cloud: `tiny` (<= 2 core) atau `small`; paksa dengan `SCAM_LIVE_MODEL`.
+- Semua audio untuk Whisper didekode sendiri menjadi NumPy 16 kHz (`src/inference/audio_io.py`: scipy/soundfile/
+  ffmpeg/PyAV). faster-whisper tidak pernah menerima path/bytes, sehingga error PyAV
+  `open() got an unexpected keyword argument 'metadata_errors'` tidak bisa terjadi.
+- Di komputer lokal dengan mikrofon fisik, mode sounddevice tetap dipakai seperti biasa.
+
 ## Protokol evaluasi (penting untuk laporan)
 - Unit evaluasi = 60 skrip nyata. Skrip manual dan transkrip Whisper-nya satu `group_id`, tidak pernah terpisah antara train dan test.
 - Data sintetis tidak pernah masuk test.

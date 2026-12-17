@@ -25,8 +25,13 @@ Output: audio_calls.csv  (kolom: file, text, label, modus, sumber, durasi_detik)
 import os
 import re
 
+import sys
+
 import pandas as pd
 import whisper
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from src.inference.audio_io import load_audio_numpy  # noqa: E402  (dekode sendiri: tanpa av.open/metadata_errors)
 
 AUDIO_DIR = "data/raw/audio"
 OUTPUT = "data/interim/audio_calls.csv"
@@ -49,7 +54,7 @@ for folder, label in LABELS.items():
         path = os.path.join(folder_path, filename)
         print(f"[{folder}] {i}/{len(files)}  {filename}")
 
-        result = model.transcribe(path, language="id", fp16=False)
+        result = model.transcribe(load_audio_numpy(path), language="id", fp16=False)
         text = " ".join(result["text"].split())
 
         # ambil modus dari nama file: "cs_bank_01.wav" -> "cs_bank"

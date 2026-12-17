@@ -11,12 +11,15 @@ Opsional: variabel lingkungan ASR_CPU_THREADS (jumlah thread CPU; 0 = bawaan CTr
 """
 from __future__ import annotations
 
-import os
+import importlib
 import threading
 import time
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+import numpy as np
+
+from src.inference.audio_io import load_audio_numpy  # noqa: E402
 from src.realtime.asr_config import ANTI_REPEAT, DOMAIN_PROMPT, default_model  # noqa: E402
 from src.realtime.text_cleanup import clean_repetitions  # noqa: E402
 
@@ -51,11 +54,11 @@ def get_faster_model(size: str):
     return get_model(size)
 
 
-def _transcribe_faster(path: str, size: str, language: str, on_progress) -> FileTranscript:
+def _transcribe_faster(audio: np.ndarray, size: str, language: str, on_progress) -> FileTranscript:
     model = get_faster_model(size)
     t0 = time.perf_counter()
     segments, info = model.transcribe(
-        str(path),
+        audio,                               # array NumPy 16 kHz: faster-whisper TIDAK memanggil av.open()
         language=language,                   # dikunci ke "id", tanpa deteksi bahasa otomatis
         task="transcribe",
         initial_prompt=DOMAIN_PROMPT,        # konteks telepon/perbankan: cashback, promo, OTP, rekening, ...
@@ -65,7 +68,7 @@ def _transcribe_faster(path: str, size: str, language: str, on_progress) -> File
         vad_filter=True,                     # lewati bagian diam
         vad_parameters={"min_silence_duration_ms": 500},
     )
-    duration = float(getattr(info, "duration", 0.0) or 0.0)
+    duration = float(getattr(info, "duration", 0.0) or 0.0) or len(audio) / 16000
     parts = []
     for seg in segments:  # generator: dekode terjadi saat diiterasi
         text = seg.text.strip()
@@ -76,7 +79,7 @@ def _transcribe_faster(path: str, size: str, language: str, on_progress) -> File
     return FileTranscript(clean_repetitions(" ".join(" ".join(parts).split())), duration, time.perf_counter() - t0, "faster-whisper")
 
 
-def _transcribe_openai(path: str, size: str, language: str) -> FileTranscript:
+def _transcribe_openai(audio: np.ndarray, size: str, language: str) -> FileTranscript:
     import whisper
 
     with _lock:
@@ -84,26 +87,31 @@ def _transcribe_openai(path: str, size: str, language: str) -> FileTranscript:
         if model is None:
             model = _openai_models[size] = whisper.load_model(size)
     t0 = time.perf_counter()
-    result = model.transcribe(str(path), language=language, fp16=False, condition_on_previous_text=False,
+    result = model.transcribe(audio, language=language, fp16=False, condition_on_previous_text=False,
                               initial_prompt=DOMAIN_PROMPT)
-    segs = result.get("segments") or []
-    duration = float(segs[-1]["end"]) if segs else 0.0
+    duration = len(audio) / 16000
     return FileTranscript(" ".join(result["text"].split()), duration, time.perf_counter() - t0, "openai-whisper")
 
 
 def transcribe_file(
-    path: str,
+    path,
     size: str | None = None,
     language: str = "id",
     on_progress: Optional[Callable[[float, str], None]] = None,
 ) -> FileTranscript:
-    """Transkripsi satu file audio. `on_progress(fraksi 0..1, teks_sejauh_ini)` dipanggil tiap segmen selesai."""
+    """Transkripsi satu rekaman. `path` boleh berupa path, bytes, BytesIO, UploadedFile, atau array NumPy 16 kHz.
+    `on_progress(fraksi 0..1, teks_sejauh_ini)` dipanggil tiap segmen selesai.
+
+    Audio SELALU didekode dulu menjadi array NumPy (src/inference/audio_io.py) sebelum masuk Whisper, sehingga
+    faster-whisper tidak pernah memanggil av.open(..., metadata_errors=...) yang gagal di PyAV versi baru."""
     size = size or default_model()
+    audio = path if isinstance(path, np.ndarray) else load_audio_numpy(path)
+    audio = audio.astype(np.float32, copy=False)
     try:
-        import faster_whisper  # noqa: F401
+        importlib.import_module("faster_whisper")
     except ImportError:
-        return _transcribe_openai(path, size, language)
-    return _transcribe_faster(path, size, language, on_progress)
+        return _transcribe_openai(audio, size, language)
+    return _transcribe_faster(audio, size, language, on_progress)
 
 
 def transcribe(path: str, size: str | None = None) -> str:

@@ -101,6 +101,8 @@ def test_transcribe_file_reports_progress_and_loads_model_once(monkeypatch):
     created = []
     fake = _fake_faster_whisper(monkeypatch, [(0, 2, " Selamat siang "), (2, 5, "Pak, kami dari bank"), (5, 10, "")], 10.0, created)
 
+    # file tidak benar-benar ada: dekode ke NumPy ditiru (audio selalu didekode sendiri, bukan oleh faster-whisper)
+    monkeypatch.setattr(T, "load_audio_numpy", lambda src: np.zeros(10 * 16000, np.float32))
     seen = []
     r1 = T.transcribe_file("x.m4a", "base", on_progress=lambda f, t: seen.append((f, t)))
     r2 = T.transcribe_file("y.m4a", "base")
@@ -133,50 +135,45 @@ def _frame(samples_f32, rate=48000):
     return f
 
 
-def test_browser_processor_does_not_drop_audio_when_model_lags():
-    pytest.importorskip("faster_whisper")  # modul WebRTC lama; aplikasi kini memakai src/realtime/live_audio.py
-    pytest.importorskip("streamlit_webrtc")
-    from src.realtime import browser_audio as B
+def test_browser_microphone_survives_lagging_model(tmp_path, monkeypatch):
+    """Pengganti tes BrowserAudioProcessor lama: 20 dtk audio WebRTC dikirim jauh lebih cepat dari real-time
+    (model pasti tertinggal). Sesi tetap selesai tanpa error dan menghasilkan transkrip. Audio lama boleh
+    dilewati (backlog > 4 dtk, dipotong di jeda kata) agar transkrip mengikuti suara terbaru."""
+    pytest.importorskip("av")
+    import queue as _q
 
+    import src.realtime.live_audio as live
+    from src.realtime import browser_audio as B
+    from tests.test_browser_audio import make_frame
+
+    monkeypatch.setattr(live, "LOG_DIR", tmp_path)
     rate = 48000
     rng = np.random.default_rng(0)
     speech = lambda sec: (rng.standard_normal(int(sec * rate)) * 0.2).astype(np.float32)  # noqa: E731
     quiet = lambda sec: (rng.standard_normal(int(sec * rate)) * 0.0003).astype(np.float32)  # noqa: E731
-
-    B._backends.clear()
-    B._backends["base"] = DummyBackend(delay=0.15)
-    proc = B.BrowserAudioProcessor("base")
-    # 20 dtk audio dikirim sekaligus (jauh lebih cepat dari real-time) = model pasti tertinggal.
-    # Antrean lama (50 potongan = 5 dtk) membuang sebagian besar audio ini.
     audio = np.concatenate([quiet(0.5), speech(8.0), quiet(1.5), speech(8.0), quiet(1.5)])
+
+    class Rx:
+        def __init__(self):
+            self.q = _q.Queue()
+
+        def get_frames(self, timeout=None):
+            out = [self.q.get(timeout=timeout)]
+            while not self.q.empty():
+                out.append(self.q.get_nowait())
+            return out
+
+    rx = Rx()
+    mic = B.BrowserMicrophone()
+    mic.start(rx, DummyBackend(delay=0.15))
     step = int(0.02 * rate)
     for i in range(0, len(audio), step):
-        proc.receive(_frame(audio[i:i + step], rate))
-    proc.on_ended()
-
+        rx.q.put(make_frame(np.clip(audio[i:i + step], -1, 1)))
+    time.sleep(1.0)
+    mic.stop()
     deadline = time.time() + 60
-    while not proc.snapshot().finished and time.time() < deadline:
+    while not mic.recording.snapshot().finished and time.time() < deadline:
         time.sleep(0.1)
-    res = proc.snapshot()
+    res = mic.recording.snapshot()
     assert res.finished and res.error is None, res.error
-    assert res.dropped_audio is False
     assert res.transcript.split()
-
-
-def test_preload_is_idempotent_and_safe_when_download_fails(monkeypatch):
-    pytest.importorskip("streamlit_webrtc")
-    from src.realtime import browser_audio as B
-
-    calls = []
-
-    def boom(size=None):
-        calls.append(size)
-        raise RuntimeError("tidak ada jaringan")
-
-    monkeypatch.setattr(B, "get_browser_backend", boom)
-    B._preloading.clear()
-    B._backends.clear()
-    B.preload_browser_backend("tiny")
-    B.preload_browser_backend("tiny")  # panggilan kedua saat yang pertama masih jalan: tidak boleh memuat dobel
-    time.sleep(0.5)
-    assert len(calls) <= 2  # kegagalan boleh dicoba ulang, tidak crash, dan tidak menggantung

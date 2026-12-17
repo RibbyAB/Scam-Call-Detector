@@ -6,7 +6,6 @@ membuat UI membeku > 1 dtk (masalah yang dilaporkan), sedangkan penilai yang sam
 mengubah jeda UI, jumlah pembaruan, maupun latency dibanding mode Cepat.
 """
 import random
-import statistics
 import sys
 import threading
 import time
@@ -170,8 +169,10 @@ def test_abandon_commits_only_whole_words():
     assert eng.committed[-1] == "mohon sebutkan"
 
 
-def test_live_defaults_to_small_on_cpu_and_warns_for_heavy_models():
+def test_live_defaults_to_small_on_cpu_and_warns_for_heavy_models(monkeypatch):
+    """Komputer LOKAL dengan mikrofon (di server cloud bawaannya tiny/small, lihat test_cloud_fallback.py)."""
     st_testing = pytest.importorskip("streamlit.testing.v1")
+    monkeypatch.setattr(live, "microphone_support", lambda refresh=False: (True, None, [(1, "Mic uji")], 1))
     at = st_testing.AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120).run()
     live_box = next(b for b in at.selectbox if b.label == "Kualitas Teks (Live Mikrofon)")
     assert live_box.value == "small"

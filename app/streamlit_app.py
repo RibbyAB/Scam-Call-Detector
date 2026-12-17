@@ -7,7 +7,6 @@ import hashlib
 import html
 import os
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -69,17 +68,11 @@ EXAMPLES = {
 
 
 def transcribe_upload(uploaded, size: str, on_progress=None):
-    """Simpan unggahan ke file sementara lalu transkripsi lokal (faster-whisper, lihat src/inference/transcribe.py)."""
+    """Rekaman unggahan / st.audio_input -> transkrip. Bytes didekode sendiri menjadi array NumPy 16 kHz
+    (src/inference/audio_io.py), jadi faster-whisper tidak pernah memanggil av.open(..., metadata_errors=...)."""
     from src.inference.transcribe import transcribe_file
 
-    suffix = os.path.splitext(uploaded.name)[1] or ".wav"
-    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as f:
-        f.write(uploaded.getvalue())
-        path = f.name
-    try:
-        return transcribe_file(path, size, on_progress=on_progress)
-    finally:
-        os.remove(path)
+    return transcribe_file(uploaded.getvalue(), size, on_progress=on_progress)
 
 
 def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = False):
@@ -294,6 +287,21 @@ except Exception:  # noqa: BLE001  (numpy/faster-whisper belum terpasang, dsb.):
     LiveResult = LocalMicrophone = list_input_devices = microphone_support = None
 
 
+def cloud_live_model() -> str:
+    """Kualitas live bawaan di server tanpa mikrofon fisik (Streamlit Cloud, CPU terbatas): tiny bila <= 2 core,
+    selain itu small. Bisa dipaksa lewat SCAM_LIVE_MODEL."""
+    env = os.environ.get("SCAM_LIVE_MODEL")
+    if env in QUALITY_LABELS:
+        return env
+    return "tiny" if (os.cpu_count() or 1) <= 2 else "small"
+
+
+# Server tanpa mikrofon fisik (cloud): pakai model live yang ringan agar tidak tertinggal/timeout.
+LOCAL_MIC_AVAILABLE = bool(microphone_support is not None and microphone_support()[0])
+if not LOCAL_MIC_AVAILABLE:
+    DEFAULT_LIVE_MODEL = cloud_live_model()
+
+
 # --------------------------------------------------------------------------- mikrofon
 def _start_microphone():
     """Callback tombol Mulai. Harus cepat: semua model sudah dimuat sebelumnya (Whisper saat halaman dibuka,
@@ -321,146 +329,65 @@ def _stop_microphone():
     st.session_state["mic_on"] = False
 
 
-def show_browser_recorder(reason: str | None):
-    """Pengganti tab mikrofon bila sounddevice/PortAudio atau mikrofon fisik tidak ada (mis. Streamlit Cloud).
-
-    Mikrofon PENGUNJUNG direkam oleh browser (st.audio_input), lalu rekamannya diproses dengan pipeline yang sama
-    dengan tab Upload: Faster-Whisper -> deteksi penipuan (TF-IDF / IndoBERT)."""
-    with st.container(key="microphone_panel", border=True, gap="small"):
-        st.subheader("Rekam dari browser")
-        st.info("Transkrip langsung saat Anda berbicara (live streaming) hanya tersedia bila aplikasi dijalankan di "
-                "komputer sendiri. Di sini, rekam suara lewat browser; setelah rekaman selesai, suara langsung "
-                "diubah menjadi tulisan dan dinilai.", icon=":material/info:")
-        rec = st.audio_input("Rekam suara langsung dari browser", key="browser_recording")
-        size = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
-        analyze_audio(rec, size, key="browser", threshold=st.session_state.get("waspada_min", WASPADA_MIN), auto=True)
-        if reason:
-            with st.expander("Info Teknis"):
-                st.caption(f"Mikrofon komputer tidak dipakai: {reason}.")
-                if "tidak ada mikrofon" in reason:  # dijalankan lokal tapi mikrofon belum dicolok
-                    st.button("Periksa ulang mikrofon komputer", key="mic_recheck",
-                              on_click=lambda: st.session_state.update(mic_refresh=True))
+def _live_state(microphone):
+    """Status dibaca ulang tiap kali fragment berjalan, bukan dari nilai saat halaman terakhir dirender."""
+    recording = microphone.recording
+    result = recording.snapshot() if recording is not None else LiveResult()
+    on = st.session_state.get("mic_on", False)
+    busy = recording is not None and not result.finished
+    return result, on, busy
 
 
-def show_microphone():
-    # Deteksi otomatis: tanpa sounddevice/PortAudio atau tanpa mikrofon fisik (server cloud), pakai perekam browser.
-    # Pengecekan ini tidak pernah melempar error, jadi tidak ada pesan merah "PortAudio library not found".
-    if LocalMicrophone is None or microphone_support is None:
-        show_browser_recorder("modul mikrofon lokal tidak bisa dimuat")
-        return
-    if not st.session_state.get("mic_on", False):
-        available, reason, _, _ = microphone_support(refresh=st.session_state.pop("mic_refresh", False))
-        if not available:
-            show_browser_recorder(reason)
-            return
-    if not hasattr(LiveResult(), "updates"):
-        # app/streamlit_app.py lebih baru daripada src/realtime/live_audio.py yang sedang termuat
-        st.error("Versi `src/realtime/live_audio.py` yang sedang termuat sudah lama dan tidak cocok dengan aplikasi. "
-                 "Pastikan file itu sudah diganti dengan versi terbaru, lalu **hentikan Streamlit (Ctrl+C) dan "
-                 "jalankan ulang** `streamlit run app/streamlit_app.py`. Streamlit tidak memuat ulang modul di "
-                 "folder `src/` yang diganti saat aplikasi masih berjalan.")
-        return
-    st.session_state.setdefault("mic_on", False)
-    if "local_microphone" not in st.session_state:
-        st.session_state["local_microphone"] = LocalMicrophone()
-    microphone = st.session_state["local_microphone"]
-    mic_on = st.session_state["mic_on"]
-    live_model = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
-    try:
-        ensure_whisper(live_model)  # thread utama; pertama kali: download/muat sekali, setelahnya dari cache
-    except Exception as exc:  # noqa: BLE001  (download gagal, model tidak dikenal, dll.)
-        st.error("Pengenal suara gagal disiapkan. Periksa koneksi internet (hanya diperlukan saat pertama kali), "
-                 f"atau pilih kualitas lain di sidebar. Detail: {exc}")
-        return
+def render_live_meter(microphone, mic_on: bool):
+    """Level suara + metrik live (fragment ringan). Dipakai mikrofon lokal DAN mikrofon browser (WebRTC)."""
+    # Fragment dijalankan ulang secara berkala dan membaca snapshot terbaru dari LiveSession (thread-safe, objek
+    # immutable). Thread transkripsi tidak pernah menyentuh elemen Streamlit secara langsung.
+    interval = 0.25 if (mic_on or _live_state(microphone)[2]) else None
 
-    with st.container(key="microphone_panel", border=True, gap="small"):
-        st.subheader("Mikrofon")
-        refresh = st.session_state.pop("mic_refresh", False)
-        try:
-            devices, default = list_input_devices(refresh=refresh)
-        except Exception as exc:  # noqa: BLE001  (sounddevice/PortAudio tidak tersedia)
-            devices, default = [], None
-            st.error(f"Mikrofon tidak bisa dibaca: {exc}. Pastikan `sounddevice` sudah terpasang.")
+    @st.fragment(run_every=interval)
+    def show_input_meter():
+        result, on, busy = _live_state(microphone)
+        if not on and not busy and interval is not None:
+            st.rerun()  # sesi selesai: hentikan pembaruan berkala
+        with st.container(key="input_meter", gap="xxsmall"):
+            with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+                st.markdown("**Level suara**")
+                if result.error:
+                    st.badge("Mikrofon bermasalah", color="red")
+                elif on and result.processing:
+                    st.badge("Processing… (mengubah suara jadi tulisan)", icon=":material/memory:", color="orange")
+                elif on and result.speaking:
+                    st.badge("Listening… (mendengar suara)", icon=":material/graphic_eq:", color="green")
+                elif on:
+                    st.badge("Listening…", icon=":material/mic:", color="green")
+                elif busy:
+                    st.badge("Menyelesaikan tulisan…", color="blue")
+                elif result.finished:
+                    st.badge("Sesi selesai", icon=":material/check:", color="gray")
+                else:
+                    st.badge("Siap", color="gray")
+            st.progress(round(result.level * 100) if on else 0)
 
-        if devices:
-            ids = [i for i, _ in devices]
-            labels = dict(devices)
-            st.session_state["local_device_labels"] = labels
-            if st.session_state.get("local_device") not in ids:
-                st.session_state["local_device"] = default if default in ids else ids[0]
-            with st.container(horizontal=True, vertical_alignment="bottom"):
-                st.selectbox("Pilih mikrofon", ids, key="local_device", format_func=labels.get,
-                             disabled=mic_on, width="stretch",
-                             help="Kalau level suara tidak bergerak, coba mikrofon lain. Di Windows, yang berlabel "
-                                  "MME biasanya paling aman.")
-                st.button("Muat ulang", icon=":material/refresh:", key="mic_refresh_btn", disabled=mic_on,
-                          help="Muat ulang daftar mikrofon (mis. setelah headset dicolok).",
-                          on_click=lambda: st.session_state.update(mic_refresh=True))
-        else:
-            st.warning("Tidak ada mikrofon yang terdeteksi. Colokkan mikrofon lalu klik tombol muat ulang.")
-            st.button("Muat ulang daftar mikrofon", icon=":material/refresh:",
-                      on_click=lambda: st.session_state.update(mic_refresh=True))
+        if on or busy or result.updates:
+            # metrik real-time: diperbarui ~7x per detik selama mikrofon aktif (mudah di-screenshot untuk laporan)
+            with st.container(key="live_metrics", horizontal=True, gap="small"):
+                st.metric("Jeda suara ke teks", f"{result.latency:.1f} detik" if result.updates else "-",
+                          help="Berapa lama setelah Anda bicara sampai tulisannya muncul.")
+                st.metric("Rata-rata jeda", f"{result.latency_avg:.1f} detik" if result.updates else "-")
+                st.metric("Jumlah pembaruan", str(result.updates),
+                          help="Berapa kali tulisan diperbarui selama percakapan.")
+                st.metric("Lama percakapan", f"{result.elapsed:.0f} detik")
 
-        st.caption("Suara diproses langsung di komputer Anda dan tidak dikirim ke internet.")
-        if mic_on:
-            st.button("Berhenti", icon=":material/stop_circle:", key="mic_stop", on_click=_stop_microphone)
-        else:
-            st.button("Mulai", type="primary", icon=":material/mic:", key="mic_start",
-                      on_click=_start_microphone, disabled=not devices)
-        if st.session_state.get("mic_error"):
-            st.error(st.session_state["mic_error"])
+    show_input_meter()
+    return interval
 
-        def live_state():
-            """Status dibaca ulang tiap kali fragment berjalan, bukan dari nilai saat halaman terakhir dirender."""
-            recording = microphone.recording
-            result = recording.snapshot() if recording is not None else LiveResult()
-            on = st.session_state.get("mic_on", False)
-            busy = recording is not None and not result.finished
-            return result, on, busy
 
-        # Fragment dijalankan ulang secara berkala dan membaca snapshot terbaru dari LiveSession (thread-safe, objek
-        # immutable). Thread transkripsi tidak pernah menyentuh elemen Streamlit secara langsung.
-        interval = 0.25 if (mic_on or live_state()[2]) else None
-
-        @st.fragment(run_every=interval)
-        def show_input_meter():
-            result, on, busy = live_state()
-            if not on and not busy and interval is not None:
-                st.rerun()  # sesi selesai: hentikan pembaruan berkala
-            with st.container(key="input_meter", gap="xxsmall"):
-                with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-                    st.markdown("**Level suara**")
-                    if result.error:
-                        st.badge("Mikrofon bermasalah", color="red")
-                    elif on and result.processing:
-                        st.badge("Processing… (mengubah suara jadi tulisan)", icon=":material/memory:", color="orange")
-                    elif on and result.speaking:
-                        st.badge("Listening… (mendengar suara)", icon=":material/graphic_eq:", color="green")
-                    elif on:
-                        st.badge("Listening…", icon=":material/mic:", color="green")
-                    elif busy:
-                        st.badge("Menyelesaikan tulisan…", color="blue")
-                    elif result.finished:
-                        st.badge("Sesi selesai", icon=":material/check:", color="gray")
-                    else:
-                        st.badge("Siap", color="gray")
-                st.progress(round(result.level * 100) if on else 0)
-
-            if on or busy or result.updates:
-                # metrik real-time: diperbarui ~7x per detik selama mikrofon aktif (mudah di-screenshot untuk laporan)
-                with st.container(key="live_metrics", horizontal=True, gap="small"):
-                    st.metric("Jeda suara ke teks", f"{result.latency:.1f} detik" if result.updates else "-",
-                              help="Berapa lama setelah Anda bicara sampai tulisannya muncul.")
-                    st.metric("Rata-rata jeda", f"{result.latency_avg:.1f} detik" if result.updates else "-")
-                    st.metric("Jumlah pembaruan", str(result.updates),
-                              help="Berapa kali tulisan diperbarui selama percakapan.")
-                    st.metric("Lama percakapan", f"{result.elapsed:.0f} detik")
-
-        show_input_meter()
+def render_live_result(microphone, interval):
+    """Transkrip langsung + panel deteksi (fragment). Sama untuk mikrofon lokal dan browser."""
 
     @st.fragment(run_every=0.3 if interval is not None else None)
     def show_live_result():
-        result, _, _ = live_state()
+        result, _, _ = _live_state(microphone)
 
         if result.error:
             st.error(f"Pemrosesan mikrofon gagal. Klik Berhenti lalu coba lagi. {result.error}")
@@ -560,6 +487,173 @@ def show_microphone():
                 st.caption("Skor dan tanda bahaya muncul setelah ada cukup ucapan.")
 
     show_live_result()
+
+
+def browser_recorder_body():
+    """Perekam cepat bawaan browser (st.audio_input): rekaman -> Faster-Whisper -> deteksi penipuan."""
+    rec = st.audio_input("Rekam suara langsung dari browser", key="browser_recording")
+    size = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+    analyze_audio(rec, size, key="browser", threshold=st.session_state.get("waspada_min", WASPADA_MIN), auto=True)
+
+
+def show_browser_recorder(reason: str | None):
+    """Cadangan terakhir bila streamlit-webrtc tidak tersedia: hanya perekam bawaan browser (tanpa live)."""
+    with st.container(key="microphone_panel", border=True, gap="small"):
+        st.subheader("Rekam dari browser")
+        st.info("Transkrip langsung saat Anda berbicara tidak tersedia di server ini. Rekam suara lewat browser; "
+                "setelah rekaman selesai, suara langsung diubah menjadi tulisan dan dinilai.", icon=":material/info:")
+        browser_recorder_body()
+        if reason:
+            with st.expander("Info Teknis"):
+                st.caption(f"Mikrofon komputer tidak dipakai: {reason}.")
+                if "tidak ada mikrofon" in reason:  # dijalankan lokal tapi mikrofon belum dicolok
+                    st.button("Periksa ulang mikrofon komputer", key="mic_recheck",
+                              on_click=lambda: st.session_state.update(mic_refresh=True))
+
+
+def show_browser_live(reason: str | None):
+    """Server tanpa mikrofon fisik (Streamlit Cloud): mikrofon BROWSER pengunjung lewat WebRTC, transkrip live.
+
+    Audio browser masuk ke LiveSession yang sama dengan mikrofon lokal (src/realtime/browser_audio.py), dan
+    tampilannya memakai render_live_meter / render_live_result yang sama. Di bawahnya ada perekam cepat
+    st.audio_input sebagai cadangan bila WebRTC tidak tersambung."""
+    try:
+        from streamlit_webrtc import WebRtcMode, webrtc_streamer
+
+        from src.realtime.browser_audio import (AUDIO_RECEIVER_SIZE, MEDIA_STREAM_CONSTRAINTS, RTC_CONFIGURATION,
+                                                TRANSLATIONS, BrowserMicrophone)
+    except Exception as exc:  # noqa: BLE001  (streamlit-webrtc/aiortc tidak terpasang)
+        show_browser_recorder(f"{reason}; streamlit-webrtc tidak tersedia ({type(exc).__name__})")
+        return
+    live_model = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+    try:
+        ensure_whisper(live_model)
+    except Exception as exc:  # noqa: BLE001
+        st.error("Pengenal suara gagal disiapkan. Periksa koneksi internet server, atau pilih kualitas lain di "
+                 f"sidebar. Detail: {exc}")
+        return
+    if "browser_microphone" not in st.session_state:
+        st.session_state["browser_microphone"] = BrowserMicrophone()
+    microphone = st.session_state["browser_microphone"]
+
+    with st.container(key="microphone_panel", border=True, gap="small"):
+        st.subheader("Mikrofon (dari browser)")
+        st.caption("Server ini tidak punya mikrofon, jadi suara diambil dari mikrofon browser Anda (WebRTC) lalu "
+                   "diubah menjadi tulisan secara langsung. Klik Mulai, lalu izinkan akses mikrofon.")
+        try:
+            ctx = webrtc_streamer(
+                key="browser-mic", mode=WebRtcMode.SENDONLY, audio_receiver_size=AUDIO_RECEIVER_SIZE,
+                media_stream_constraints=MEDIA_STREAM_CONSTRAINTS, rtc_configuration=RTC_CONFIGURATION,
+                translations=TRANSLATIONS,
+            )
+        except Exception as exc:  # noqa: BLE001  (komponen WebRTC gagal dimuat di server ini)
+            trace("UI", f"komponen WebRTC gagal: {type(exc).__name__}: {exc}")
+            st.info("Transkrip langsung lewat WebRTC tidak bisa dimulai di server ini. Rekam suara di bawah; "
+                    "setelah rekaman selesai, suara langsung diubah menjadi tulisan dan dinilai.",
+                    icon=":material/info:")
+            browser_recorder_body()
+            return
+        playing = bool(ctx.state.playing) and ctx.audio_receiver is not None
+        if playing and not microphone.active:
+            try:
+                scorer = load_scorer()
+                st.session_state["live_mode"] = getattr(scorer, "mode", "cepat")
+                microphone.start(ctx.audio_receiver, load_whisper(live_model), scorer,
+                                 model_name=f"faster-whisper {live_model}")
+                trace("UI", "mikrofon browser tersambung, sesi live dimulai")
+            except Exception as exc:  # noqa: BLE001
+                st.error(f"Sesi live gagal dimulai: {exc}")
+        elif not playing and microphone.active:
+            microphone.stop()
+        st.session_state["mic_on"] = playing
+        if ctx.state.signalling and not ctx.state.playing:
+            st.caption("Menghubungkan ke browser… Bila tidak tersambung dalam beberapa detik, pakai perekam cepat di "
+                       "bawah.")
+        interval = render_live_meter(microphone, playing)
+
+    render_live_result(microphone, interval)
+
+    with st.expander("Rekam cepat tanpa streaming (bila Mulai tidak tersambung)", icon=":material/keyboard_voice:"):
+        browser_recorder_body()
+        if reason:
+            st.caption(f"Mikrofon komputer server tidak dipakai: {reason}.")
+
+
+def show_microphone():
+    # Deteksi otomatis sumber mikrofon. Pengecekan ini tidak pernah melempar error (tidak ada pesan merah
+    # "PortAudio library not found"). Sumber dikunci selama sesi berjalan agar tidak berpindah di tengah sesi.
+    source = st.session_state.get("mic_source")
+    if not st.session_state.get("mic_on", False) or source is None:
+        if LocalMicrophone is None or microphone_support is None:
+            source, reason = "browser", "modul mikrofon lokal tidak bisa dimuat"
+        else:
+            available, reason, _, _ = microphone_support(refresh=st.session_state.pop("mic_refresh", False))
+            source = "local" if available else "browser"
+        st.session_state["mic_source"], st.session_state["mic_source_reason"] = source, reason
+    if source == "browser":
+        # cloud / tanpa mikrofon fisik: mikrofon browser lewat WebRTC (live), cadangan st.audio_input
+        show_browser_live(st.session_state.get("mic_source_reason"))
+        return
+    if not hasattr(LiveResult(), "updates"):
+        # app/streamlit_app.py lebih baru daripada src/realtime/live_audio.py yang sedang termuat
+        st.error("Versi `src/realtime/live_audio.py` yang sedang termuat sudah lama dan tidak cocok dengan aplikasi. "
+                 "Pastikan file itu sudah diganti dengan versi terbaru, lalu **hentikan Streamlit (Ctrl+C) dan "
+                 "jalankan ulang** `streamlit run app/streamlit_app.py`. Streamlit tidak memuat ulang modul di "
+                 "folder `src/` yang diganti saat aplikasi masih berjalan.")
+        return
+    st.session_state.setdefault("mic_on", False)
+    if "local_microphone" not in st.session_state:
+        st.session_state["local_microphone"] = LocalMicrophone()
+    microphone = st.session_state["local_microphone"]
+    mic_on = st.session_state["mic_on"]
+    live_model = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+    try:
+        ensure_whisper(live_model)  # thread utama; pertama kali: download/muat sekali, setelahnya dari cache
+    except Exception as exc:  # noqa: BLE001  (download gagal, model tidak dikenal, dll.)
+        st.error("Pengenal suara gagal disiapkan. Periksa koneksi internet (hanya diperlukan saat pertama kali), "
+                 f"atau pilih kualitas lain di sidebar. Detail: {exc}")
+        return
+
+    with st.container(key="microphone_panel", border=True, gap="small"):
+        st.subheader("Mikrofon")
+        refresh = st.session_state.pop("mic_refresh", False)
+        try:
+            devices, default = list_input_devices(refresh=refresh)
+        except Exception as exc:  # noqa: BLE001  (sounddevice/PortAudio tidak tersedia)
+            devices, default = [], None
+            st.error(f"Mikrofon tidak bisa dibaca: {exc}. Pastikan `sounddevice` sudah terpasang.")
+
+        if devices:
+            ids = [i for i, _ in devices]
+            labels = dict(devices)
+            st.session_state["local_device_labels"] = labels
+            if st.session_state.get("local_device") not in ids:
+                st.session_state["local_device"] = default if default in ids else ids[0]
+            with st.container(horizontal=True, vertical_alignment="bottom"):
+                st.selectbox("Pilih mikrofon", ids, key="local_device", format_func=labels.get,
+                             disabled=mic_on, width="stretch",
+                             help="Kalau level suara tidak bergerak, coba mikrofon lain. Di Windows, yang berlabel "
+                                  "MME biasanya paling aman.")
+                st.button("Muat ulang", icon=":material/refresh:", key="mic_refresh_btn", disabled=mic_on,
+                          help="Muat ulang daftar mikrofon (mis. setelah headset dicolok).",
+                          on_click=lambda: st.session_state.update(mic_refresh=True))
+        else:
+            st.warning("Tidak ada mikrofon yang terdeteksi. Colokkan mikrofon lalu klik tombol muat ulang.")
+            st.button("Muat ulang daftar mikrofon", icon=":material/refresh:",
+                      on_click=lambda: st.session_state.update(mic_refresh=True))
+
+        st.caption("Suara diproses langsung di komputer Anda dan tidak dikirim ke internet.")
+        if mic_on:
+            st.button("Berhenti", icon=":material/stop_circle:", key="mic_stop", on_click=_stop_microphone)
+        else:
+            st.button("Mulai", type="primary", icon=":material/mic:", key="mic_start",
+                      on_click=_start_microphone, disabled=not devices)
+        if st.session_state.get("mic_error"):
+            st.error(st.session_state["mic_error"])
+
+        interval = render_live_meter(microphone, mic_on)
+
+    render_live_result(microphone, interval)
 
 
 st.html(Path(__file__).with_name("streamlit.css"))
