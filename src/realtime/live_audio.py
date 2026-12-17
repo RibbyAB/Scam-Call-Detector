@@ -87,6 +87,32 @@ def build_backend(model_size: str) -> SharedWhisperBackend:
 
 
 # --------------------------------------------------------------------------- device
+def microphone_support(refresh: bool = False) -> tuple[bool, str | None, list, int | None]:
+    """Cek, TANPA pernah melempar error, apakah mikrofon fisik bisa dipakai lewat sounddevice/PortAudio.
+
+    Mengembalikan (tersedia, alasan_bila_tidak, daftar_mikrofon, indeks_default).
+    Di server cloud (mis. Streamlit Community Cloud) `import sounddevice` gagal dengan OSError
+    "PortAudio library not found", atau PortAudio ada tetapi tidak ada perangkat input sama sekali.
+    """
+    try:
+        import importlib
+
+        importlib.import_module("sounddevice")  # OSError bila library PortAudio tidak ada di sistem
+    except ImportError:
+        return False, "paket sounddevice tidak terpasang", [], None
+    except OSError:  # "PortAudio library not found": umum di server cloud
+        return False, "server ini tidak memiliki PortAudio (akses audio sistem) untuk membaca mikrofon", [], None
+    except Exception as exc:  # noqa: BLE001  (sounddevice yang rusak tidak boleh menjatuhkan aplikasi)
+        return False, f"sounddevice gagal dimuat ({type(exc).__name__}: {exc})", [], None
+    try:
+        devices, default = list_input_devices(refresh=refresh)
+    except Exception as exc:  # noqa: BLE001  (PortAudio gagal membaca perangkat)
+        return False, f"daftar mikrofon tidak bisa dibaca ({exc})", [], None
+    if not devices:
+        return False, "tidak ada mikrofon yang terdeteksi di komputer ini", [], None
+    return True, None, devices, default
+
+
 def list_input_devices(refresh: bool = False):
     """Daftar mikrofon: ([(indeks, label)], indeks_default atau None).
 

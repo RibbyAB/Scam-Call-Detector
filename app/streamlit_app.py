@@ -3,6 +3,7 @@
 Jalankan dari folder root project:
     streamlit run app/streamlit_app.py
 """
+import hashlib
 import html
 import os
 import sys
@@ -79,6 +80,59 @@ def transcribe_upload(uploaded, size: str, on_progress=None):
         return transcribe_file(path, size, on_progress=on_progress)
     finally:
         os.remove(path)
+
+
+def analyze_audio(uploaded, size: str, key: str, threshold: float, auto: bool = False):
+    """Rekaman (file unggahan atau st.audio_input) -> Faster-Whisper -> deteksi penipuan (TF-IDF / IndoBERT).
+
+    auto=True: langsung diproses begitu rekaman baru masuk (perekam browser). auto=False: tunggu tombol (tab Upload).
+    Hasil disimpan per isi rekaman (hash), jadi rerun Streamlit tidak mentranskripsi ulang rekaman yang sama.
+    """
+    if uploaded is None:
+        return
+    data = uploaded.getvalue()
+    digest = hashlib.sha1(data).hexdigest()
+    if auto:
+        run = st.session_state.get(f"{key}_digest") != digest
+    else:
+        st.audio(uploaded)
+        run = st.button("Analisis audio", type="primary", key=f"{key}_analyze")
+    if run:
+        bar = st.progress(0.0, text="Memuat model (hanya lambat pada pemakaian pertama)…")
+        preview = st.empty()
+
+        def on_progress(frac, text):
+            bar.progress(frac, text=f"Mengubah rekaman jadi tulisan… {frac:.0%}")
+            preview.caption(text[-300:])
+
+        try:
+            res = transcribe_upload(uploaded, size, on_progress)
+            st.session_state[f"{key}_transcript"] = res.text
+            st.session_state[f"{key}_stats"] = (res.audio_sec, res.elapsed_sec, res.rtf, res.backend)
+            st.session_state[f"{key}_digest"] = digest
+        except ImportError:
+            st.error("Pasang faster-whisper: pip install faster-whisper")
+        except Exception as e:  # noqa: BLE001  (file rusak, model gagal diunduh, dll.)
+            st.error(f"Gagal memproses rekaman: {e}")
+        finally:
+            bar.empty()
+            preview.empty()
+
+    if st.session_state.get(f"{key}_digest") != digest:
+        return
+    stats = st.session_state.get(f"{key}_stats")
+    if stats:
+        st.caption(f"Selesai diproses dalam {stats[1]:.0f} detik (rekaman {stats[0]:.0f} detik).")
+    transcript = st.session_state.get(f"{key}_transcript", "")
+    if not transcript.strip():
+        st.info("Tidak ada ucapan yang terdengar pada rekaman ini. Coba rekam lagi lebih dekat ke mikrofon.")
+        return
+    text = st.text_area("Transkrip (boleh dikoreksi, hasil dihitung ulang otomatis)", value=transcript, height=150,
+                        key=f"{key}_edit_{digest[:10]}")
+    try:
+        show_result(run_predict(text, threshold))
+    except Exception as e:  # noqa: BLE001
+        st.error(str(e))
 
 
 def run_predict(text: str, threshold: float) -> dict:
@@ -235,9 +289,9 @@ def load_scorer():
 
 
 try:
-    from src.realtime.live_audio import LiveResult, LocalMicrophone, list_input_devices
-except ImportError:  # numpy/faster-whisper belum terpasang
-    LiveResult = LocalMicrophone = list_input_devices = None
+    from src.realtime.live_audio import LiveResult, LocalMicrophone, list_input_devices, microphone_support
+except Exception:  # noqa: BLE001  (numpy/faster-whisper belum terpasang, dsb.): pakai perekam browser
+    LiveResult = LocalMicrophone = list_input_devices = microphone_support = None
 
 
 # --------------------------------------------------------------------------- mikrofon
@@ -267,10 +321,38 @@ def _stop_microphone():
     st.session_state["mic_on"] = False
 
 
+def show_browser_recorder(reason: str | None):
+    """Pengganti tab mikrofon bila sounddevice/PortAudio atau mikrofon fisik tidak ada (mis. Streamlit Cloud).
+
+    Mikrofon PENGUNJUNG direkam oleh browser (st.audio_input), lalu rekamannya diproses dengan pipeline yang sama
+    dengan tab Upload: Faster-Whisper -> deteksi penipuan (TF-IDF / IndoBERT)."""
+    with st.container(key="microphone_panel", border=True, gap="small"):
+        st.subheader("Rekam dari browser")
+        st.info("Transkrip langsung saat Anda berbicara (live streaming) hanya tersedia bila aplikasi dijalankan di "
+                "komputer sendiri. Di sini, rekam suara lewat browser; setelah rekaman selesai, suara langsung "
+                "diubah menjadi tulisan dan dinilai.", icon=":material/info:")
+        rec = st.audio_input("Rekam suara langsung dari browser", key="browser_recording")
+        size = st.session_state.get("live_model", DEFAULT_LIVE_MODEL)
+        analyze_audio(rec, size, key="browser", threshold=st.session_state.get("waspada_min", WASPADA_MIN), auto=True)
+        if reason:
+            with st.expander("Info Teknis"):
+                st.caption(f"Mikrofon komputer tidak dipakai: {reason}.")
+                if "tidak ada mikrofon" in reason:  # dijalankan lokal tapi mikrofon belum dicolok
+                    st.button("Periksa ulang mikrofon komputer", key="mic_recheck",
+                              on_click=lambda: st.session_state.update(mic_refresh=True))
+
+
 def show_microphone():
-    if LocalMicrophone is None:
-        st.error("Pasang dependensi mikrofon dengan `pip install -r requirements.txt`.")
+    # Deteksi otomatis: tanpa sounddevice/PortAudio atau tanpa mikrofon fisik (server cloud), pakai perekam browser.
+    # Pengecekan ini tidak pernah melempar error, jadi tidak ada pesan merah "PortAudio library not found".
+    if LocalMicrophone is None or microphone_support is None:
+        show_browser_recorder("modul mikrofon lokal tidak bisa dimuat")
         return
+    if not st.session_state.get("mic_on", False):
+        available, reason, _, _ = microphone_support(refresh=st.session_state.pop("mic_refresh", False))
+        if not available:
+            show_browser_recorder(reason)
+            return
     if not hasattr(LiveResult(), "updates"):
         # app/streamlit_app.py lebih baru daripada src/realtime/live_audio.py yang sedang termuat
         st.error("Versi `src/realtime/live_audio.py` yang sedang termuat sudah lama dan tidak cocok dengan aplikasi. "
@@ -570,39 +652,7 @@ with tab_live:
 with tab_audio, st.container(key="upload_panel", border=True):
     st.subheader("Analisis rekaman")
     up = st.file_uploader("Rekaman telepon", type=["wav", "mp3", "m4a", "ogg", "flac"])
-    if up is not None:
-        st.audio(up)
-        if st.button("Analisis audio", type="primary"):
-            bar = st.progress(0.0, text="Memuat model (hanya lambat pada pemakaian pertama)…")
-            preview = st.empty()
-
-            def on_progress(frac, text):
-                bar.progress(frac, text=f"Mengubah rekaman jadi tulisan… {frac:.0%}")
-                preview.caption(text[-300:])
-
-            try:
-                res = transcribe_upload(up, whisper_size, on_progress)
-                st.session_state["transcript"] = res.text
-                st.session_state["transcript_src"] = up.name
-                st.session_state["transcript_stats"] = (res.audio_sec, res.elapsed_sec, res.rtf, res.backend)
-            except ImportError:
-                st.error("Pasang faster-whisper: pip install faster-whisper")
-            except Exception as e:  # file rusak, model gagal diunduh, dll.
-                st.error(f"Gagal memproses rekaman: {e}")
-            finally:
-                bar.empty()
-                preview.empty()
-
-    if st.session_state.get("transcript") and st.session_state.get("transcript_src") == getattr(up, "name", None):
-        stats = st.session_state.get("transcript_stats")
-        if stats:
-            st.caption(f"Selesai diproses dalam {stats[1]:.0f} detik (rekaman {stats[0]:.0f} detik).")
-        text = st.text_area("Transkrip (boleh dikoreksi, hasil dihitung ulang otomatis)",
-                            value=st.session_state["transcript"], height=150, key="transcript_edit")
-        try:
-            show_result(run_predict(text, threshold))
-        except Exception as e:
-            st.error(str(e))
+    analyze_audio(up, whisper_size, key="upload", threshold=threshold)
 
 with tab_text, st.container(key="text_panel", border=True):
     st.subheader("Analisis transkrip")
