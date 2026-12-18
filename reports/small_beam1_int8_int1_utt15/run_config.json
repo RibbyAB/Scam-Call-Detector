@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-18T18:06:11",
+  "backend": "auto",
+  "model": "small",
+  "language": "id",
+  "beam_size": 1,
+  "compute_type": "int8",
+  "conditions": [
+    "clean",
+    "phone",
+    "noise10"
+  ],
+  "limit": 12,
+  "interval": 1.0,
+  "endpoint": 0.8,
+  "max_utt": 15.0,
+  "soft_utt": null,
+  "max_duty": null,
+  "manual": "D:\\Clone GitHub\\Scam-Call-Detector\\data\\raw\\manual\\manual_calls.csv",
+  "audio_dir": "D:\\Clone GitHub\\Scam-Call-Detector\\data\\raw\\audio",
+  "reference": "D:\\Clone GitHub\\Scam-Call-Detector\\data\\raw\\manual\\spoken_reference.csv",
+  "out_dir": "D:\\Clone GitHub\\Scam-Call-Detector\\reports",
+  "tag": null,
+  "n_files": 12
+}
